@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amsthm}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{amssymb}
+\usepackage{microtype,booktabs,graphicx}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{accent}{HTML}{006666}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Embedding dimension and type of Frobenius generalized numerical semigroups}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink} Generalized numerical semigroups}
+\fancyhead[R]{\small\color{ink} Embedding dimension and type}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Gaps}{\mathcal H}
+\newcommand{\PF}{\operatorname{PF}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-53pt}\begingroup\centering
+ {\LARGE\bfseries\color{ink} Embedding dimension and type of\\[3pt]
+ Frobenius generalized numerical semigroups\par}
+ \vspace{8pt}
+ {\large On Conjecture 3.5 of Bhardwaj and Cisto\par}
+ \vspace{6pt}
+ {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+{\small Wuhan University\par}
+\vspace{3pt}
+{\small 12 December 2026}
+\par\endgroup
+
+\begin{abstract}
+Let \(S\) be a cofinite submonoid of \(\N^d\), \(d\ge2\), with a unique coordinatewise maximal gap. We prove that the only embedding dimensions at most \(3d\) are \(2d,3d-1,3d\). In the first two cases \(S\) is symmetric. In the third its type is at most two. We classify the pseudo-symmetric semigroups at \(3d\) and compute their genus generating function. The proof uses reflection in a single coordinate plane and, at the upper endpoint, a decomposition of the gaps into two residue classes. Together with the four-generator theorem of Moscariello, for which we give a counting proof, this establishes the conjectured bound of Bhardwaj and Cisto in every dimension.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.} 20M14, 13D02, 05A15.\par}
+\noindent{\small\textit{Keywords.} Generalized numerical semigroup, pseudo-Frobenius element, almost symmetry.}
+
+\section{Introduction}
+
+Write \(\N=\{0,1,2,\ldots\}\). A generalized numerical semigroup is an additive submonoid \(S\subseteq\N^d\) with finite gap set \(\Gaps(S)=\N^d\setminus S\). Its atoms, the nonzero elements that are not sums of two nonzero elements, form its unique minimal generating set by induction on the coordinate sum. The number of atoms is the embedding dimension \(e(S)\). Set
+\[
+  \PF(S)=\{h\in\Gaps(S): h+s\in S\text{ for all }s\in S\setminus\{0\}\},
+  \qquad t(S)=|\PF(S)|.
+\]
+We call \(S\) \emph{Frobenius} if it has a unique coordinatewise maximal gap \(f\). Finiteness then gives \(h\le f\) coordinatewise for every gap \(h\). In particular \(f\in\PF(S)\). We use the characterization in \cite[Section~1]{BC} and \cite[Propositions~2.14 and~3.3]{CT}. A semigroup is \emph{almost symmetric} if it is Frobenius and
+\[
+ p\in\PF(S)\setminus\{f\}\quad\Longrightarrow\quad f-p\in\PF(S).
+\]
+We call a semigroup of type one symmetric. An almost symmetric semigroup of type two is called pseudo-symmetric.
+
+Bhardwaj and Cisto \cite[Theorem~3.1]{BC} proved that for \(d>1\) a Frobenius semigroup of embedding dimension \(2d+1\) is symmetric. They asked whether almost symmetry at \(2d+2\) forces type at most three \cite[Conjecture~3.5]{BC}. We obtain a bound under the Frobenius hypothesis alone throughout a range of embedding dimensions.
+
+\begin{theorem}\label{thm:main}
+Let \(d\ge2\), and let \(S\subseteq\N^d\) be a Frobenius generalized numerical semigroup with \(e(S)\le3d\). Then
+\[
+ (e(S),t(S))\ \in\
+ \big\{(2d,1),\ (3d-1,1),\ (3d,1),\ (3d,2)\big\}.
+\]
+Every pair occurs for every \(d\ge2\).
+\end{theorem}
+
+\begin{corollary}[Bhardwaj--Cisto conjecture]\label{cor:bc}
+Let \(d\ge1\) and let \(S\subseteq\N^d\) be almost symmetric with \(e(S)=2d+2\). Then \(d\le3\) and \(t(S)\le4-d\). Each bound is sharp. In particular \(t(S)\le3\).
+\end{corollary}
+\begin{proof}
+For \(d\ge2\) we have \(2d+2\le3d\). Theorem~\ref{thm:main} leaves \(d=2\) with \(t(S)\le2\) or \(d=3\) with \(t(S)=1\). The examples in Section~\ref{sec:sharp} attain these bounds. The case \(d=1\) is Moscariello's theorem \cite[Theorem~1]{M}, also proved in \cite[Theorem~5.1]{HW}. Section~\ref{sec:one} gives a self-contained argument and an example attaining type three.
+\end{proof}
+
+The distinction between one and several dimensions comes from the number of mixed generators forced by cofiniteness. We first show that two missing standard unit vectors already require at least \(3d\) generators in the Frobenius case. With one missing unit, a single coordinate plane through the missing axis with just one mixed generator forces symmetry. If every such plane requires two mixed generators, the only possible nonsymmetric case has multiplicity three on that axis. Section~\ref{sec:eq} identifies all almost symmetric examples of type two, including those whose greatest gap has zero coordinates.
+
+\section{Reflection and numerical sections}\label{sec:prelim}
+
+Order the gaps by \(h\le_S h'\) if \(h'-h\in S\). The maximal elements are exactly \(\PF(S)\). Thus every gap lies below some pseudo-Frobenius element in this order. In particular, a gap \(f\) gives symmetry as soon as
+\begin{equation}\label{eq:reflection}
+ f-h\in S\qquad\text{for every gap } h.
+\end{equation}
+Indeed no gap other than \(f\) is then maximal for \(\le_S\).
+
+For a proper numerical semigroup \(T\subsetneq\N\), let \(m=\min(T\setminus\{0\})\) and \(F=\max\Gaps(T)\). There is at most one atom other than \(m\) in each nonzero residue class modulo \(m\), and none other than \(m\) in the zero class. Hence \(e(T)\le m\). We recall two classical type bounds (see \cite[p.~1]{M}) and give an elementary proof.
+
+\begin{lemma}\label{lem:small}
+If \(e(T)=2\), then \(t(T)=1\). If \(e(T)=3\), then \(t(T)\le2\).
+\end{lemma}
+\begin{proof}
+Write \(T=\gen{m,b_1,\ldots,b_s}\), with \(s=1\) or \(2\). In each residue class modulo \(m\), choose the vector \(u\in\N^s\) minimizing \(w(u)=\sum_i u_i b_i\), breaking ties by lexicographically smallest \(u\). Its weight is the least element of \(T\) in that class, since such an element cannot use \(m\). The chosen vectors form a finite coordinatewise down-set \(D\). Indeed any improvement of a subvector would improve the whole vector.
+
+If \(p\in\PF(T)\), then \(p+m\) is the least element of \(T\) in its class. Indeed a smaller representative could be increased by multiples of \(m\) to reach \(p\). Its chosen vector is maximal in \(D\), since adding the \(i\)-th unit gives weight \(p+m+b_i\), which can be reduced by \(m\). Distinct \(p\)'s give distinct maximal vectors. This proves the assertion when \(s=1\).
+
+For \(s=2\), a minimal vector \(u\) outside \(D\) with both coordinates positive must have residue zero. Otherwise the preferred vector \(v\) in its class is nonzero, and subtracting a unit in a positive coordinate of \(v\) from both vectors contradicts minimality of \(u\). There is at most one such interior minimal exclusion. Indeed two of them would be incomparable, and subtracting their coordinatewise minimum would leave two nonzero vectors on the axes in the same residue class. Both are proper subvectors of minimal exclusions, so both belong to \(D\), a contradiction. Thus \(D\) is a rectangle of lattice points with at most one upper right rectangle removed, and has at most two maximal elements.
+\end{proof}
+
+In particular, for a two-generated \(T\), every gap \(x\) satisfies \(F-x\in T\). For a three-generated \(T\), at least one of \(F-1,F-2\) belongs to \(T\). Otherwise \(F,F-1,F-2\) would be three pseudo-Frobenius numbers, since \(m\ge3\).
+
+For a proper generalized numerical semigroup, call an axis \emph{missing} if its unit vector does not belong to \(S\). At least one is missing because \(S\) has a gap. A coordinate face inherits precisely the atoms supported on it, since coordinates cannot cancel. Each missing axis therefore contributes at least two atoms, as its section is a proper numerical semigroup.
+
+A \emph{mixed} atom has at least two positive coordinates. We use the mixed generators from the criterion of Cisto, Failla and Utano \cite[Theorem~2.8]{CFU}. For each missing axis \(i\) and each \(j\ne i\), there is an atom of the form \(\ee_i+c\ee_j\), \(c\ge1\). Indeed \(\ee_i+N\ee_j\in S\) for all large \(N\), and exactly one summand in a factorization has positive \(i\)-th coordinate.
+
+\section{Two or more missing unit vectors}\label{sec:two}
+
+Throughout Sections~\ref{sec:two}--\ref{sec:sharp} assume \(d\ge2\), \(S\) is Frobenius and \(e(S)\le3d\).
+
+\begin{proposition}\label{prop:two}
+If at least two axes are missing, then exactly two are missing, \(e(S)=3d\) and \(S\) is symmetric.
+\end{proposition}
+\begin{proof}
+Choose a coordinate \(j\) with \(f_j\ee_j\notin S\). Such a coordinate exists because otherwise summing the axis components would give \(f\in S\). This axis is missing. Take a second missing axis \(i\), and in their plane use \(i,j\) as the first and second coordinates, respectively. Write \(T,U\) for the numerical semigroups on these axes and \(F,G\) for their Frobenius numbers. Then \(f_j=G\).
+
+There must be at least two mixed atoms with first coordinate \(1\) in this plane. If \((1,a)\) were the only one, any expression of \((1,G+a)\) would have to use it and leave \((0,G)\). Thus \((1,G+a)\) would be a gap, contradicting \(f_j=G\). The two axes and the plane now account for at least six atoms. Every other axis contributes one or more axis atoms and at least two distinct mixed atoms, one with each of \(i,j\). Hence
+\[
+ e(S)\ge 6+3(d-2)=3d.
+\]
+Equality forces both \(T,U\) to have two generators, all remaining unit vectors to be present, and exactly two mixed atoms in the plane. Since one must have second coordinate \(1\), the pair is \((1,1),(1,c)\), \(c>1\).
+
+Write \(P\) for the plane section. All gaps project to gaps of \(P\), since we can fill the other coordinates by units. Thus \(\bar f=(f_i,G)\) is the greatest gap of \(P\). It suffices to prove \(\bar f-h\in P\) for each gap \(h\) of \(P\), since the other units lift the reflection.
+
+The point \((F+1,1)\) is a gap by the unique mixed atom with second coordinate \(1\). Also \(G-1\in U\) by Lemma~\ref{lem:small} and reflection of the gap \(1\). Therefore \((x,G)=(1,1)+(x-1,G-1)\in P\) whenever \(x\ge F+2\). This gives
+\[
+ \bar f=(F+1,G).
+\]
+If \(G=1\), consider the pairs \((x,0),(F+1-x,1)\), \(0\le x\le F+1\). If \(x\notin T\) then \(F-x\in T\) and the second point belongs to \(P\) by adding \((1,1)\). The pairs cover the box below \(\bar f\), proving reflection.
+
+If \(G>1\), then \(2\in U\). Otherwise \(G-2\in U\) and \(F-1\in T\), so \(\bar f=2(1,1)+(F-1,G-2)\in P\). Hence \(G\) is odd and at least three. If \(2\notin T\), then \(F-2\in T\) and \(G-3\in U\), giving \(\bar f=3(1,1)+(F-2,G-3)\in P\). Thus \(2\in T\) and \(F\) is odd as well. Every point with equal coordinate parities belongs to \(P\) by \((2,0),(0,2),(1,1)\). Since \(\bar f\) has opposite parities, every gap reflects to a point with equal parities.
+\end{proof}
+
+\section{One missing unit vector}\label{sec:oneaxis}
+
+Write a vector as \((x,z)\in\N\times\N^n\), with \(n=d-1\), so all \((0,\ee_j)\) belong to \(S\). Put
+\[
+ T=\{x:(x,\zero)\in S\},\qquad m=\min(T\setminus\{0\}),\qquad
+ F=\max\Gaps(T),\qquad p=e(T).
+\]
+We have \(p\) axis atoms from \(T\), \(n\) unit vectors and \(n\) required atoms \((1,a_j\ee_j)\), where \(a_j\) is the least possible positive coefficient. In particular \(e(S)\ge p+2n\), and \(2\le p\le m\).
+
+For each \(j\) define the height of the gap column in its plane by
+\[
+ h_j(x)=\min\{y\ge0:(x,y\ee_j)\in S\},
+ \qquad H_j=\max_{x\ge0}h_j(x).
+\]
+These numbers are finite. In this plane the gaps over \(x\) have precisely the heights \(0,\ldots,h_j(x)-1\). Since adding the other unit vectors preserves membership, a gap projects to a gap in each such plane. Conversely each plane gap is a gap of \(S\). Taking coordinate maxima and using the Frobenius hypothesis gives
+\begin{equation}\label{eq:height}
+ f=(F,H_1-1,\ldots,H_n-1),\qquad
+ h_j(F)=H_j,\qquad h_j(x+m)\le h_j(x).
+\end{equation}
+In particular \(H_j=\max_{0\le r<m} h_j(r)\) and \(h_j(1)=a_j\).
+
+We will often use the following consequence. If \(x\equiv r\pmod m\) with \(0\le r<m\), the point \((x,z)\) belongs to \(S\) as soon as \(z_j\ge h_j(r)\) for one \(j\). Add a multiple of \((m,\zero)\) to the point of height \(h_j(r)\), then fill with units.
+
+\subsection{Two situations forcing symmetry}
+
+\begin{lemma}\label{lem:prod}
+If \(p=2\), then \(S\) is symmetric and \(e(S)=2+n m\).
+\end{lemma}
+\begin{proof}
+For any gap \((x,z)\), we have \(x\notin T\) and hence \(F-x\in T\). Thus \eqref{eq:reflection} holds. Moreover the gaps are exactly
+\[
+ \Gaps(T)\times\prod_{j=1}^n\{0,\ldots,H_j-1\}.
+\]
+Indeed for \(x\notin T\) a point inside this product cannot belong to \(S\), since its reflection belongs to \(S\) and their sum is \(f\). All other points belong to \(S\) by \eqref{eq:height} and the definition of \(T\). It follows that the mixed atoms are exactly
+\[
+  (r,H_j\ee_j),\qquad 1\le r<m,\quad 1\le j\le n.
+\]
+For generation, reduce the first coordinate modulo \(m\) whenever \(z_j\ge H_j\). For minimality, any positive first coordinate less than \(m\) requires some transverse coordinate to reach its threshold, leaving no room for another nonzero summand in the displayed vectors. Thus \(e(S)=2+n+n(m-1)\).
+\end{proof}
+
+\begin{lemma}\label{lem:reg}
+If some coordinate plane through the missing axis has only one mixed atom, then \(S\) is symmetric. If \(m\ge3\), at most one such plane exists.
+\end{lemma}
+\begin{proof}
+Let the unique mixed atom in plane \(j\) be \((1,a_j\ee_j)\). Its height function is
+\[
+ h_j(x)=a_j\min\{s\in\N:x-s\in T\}.
+\]
+Indeed \(s\) counts copies of that atom. This is the planar membership test of \cite[Lemma~3.3 and Theorem~3.4]{BCD}. The minimum is at most the residue of \(x\) modulo \(m\), and equals \(m-1\) at \(x=m-1\). By \eqref{eq:height},
+\[
+ H_j=(m-1)a_j,\qquad F\equiv m-1\pmod m.
+\]
+For a gap \((x,z)\) write \(r=x\bmod m\). Then \(z_j<ra_j\). The reflection has first coordinate of residue \(m-1-r\) and \(j\)-th transverse coordinate at least \((m-1-r)a_j\), so belongs to \(S\).
+
+If a second plane \(k\) has just one mixed atom, take \(m-2\) copies of the atom in plane \(j\) and one in plane \(k\). When \(m\ge3\), these fit below \(f\) in the transverse coordinates, since \(H_\ell=(m-1)a_\ell\) for both planes. Their first coordinates sum to \(m-1\). Adding \(F-(m-1)\), a nonnegative multiple of \(m\), on the first axis and filling with units gives \(f\in S\), a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+With one missing axis, \(e(S)=2d\) or \(e(S)\ge3d-1\). If \(S\) is nonsymmetric then \(e(S)=3d\), \(p=3\), and each of the \(n\) coordinate planes through the missing axis has exactly two mixed atoms. In this case no atom is supported on three or more axes.
+\end{proposition}
+\begin{proof}
+For \(p=2\), Lemma~\ref{lem:prod} gives \(2d\) when \(m=2\) and at least \(3d-1\) otherwise. Suppose \(p\ge3\). Then \(m\ge3\) and Lemma~\ref{lem:reg} gives at least \(2n-1\) mixed atoms. Thus \(e(S)\ge p+n+(2n-1)\ge3d-1\). In the nonsymmetric case every plane has at least two mixed atoms. Now \(3d\ge e(S)\ge p+3n\ge3d\), forcing all assertions.
+\end{proof}
+
+\subsection{The nonsymmetric case}\label{sec:three}
+
+Assume \(S\) is nonsymmetric. By Proposition~\ref{prop:count} we have \(p=3\). By Lemma~\ref{lem:small}, either \(F-1\) or \(F-2\) belongs to \(T\). The mandatory mixed atoms therefore give
+\begin{equation}\label{eq:bound}
+ a_j\le H_j=h_j(F)\le2a_j.
+\end{equation}
+
+\begin{lemma}\label{lem:strict}
+For every \(j\) we have \(H_j<2a_j\).
+\end{lemma}
+\begin{proof}
+Suppose \(H_j=2a_j\). Then \(F-1\) is a gap, for otherwise \(h_j(F)\le a_j\). As \(F-1\) is pseudo-Frobenius, we have \(\PF(T)=\{F-1,F\}\). Thus
+\begin{equation}\label{eq:twoPF}
+ x\in\Gaps(T)\quad\Longrightarrow\quad F-x\in T\ \text{ or }\ F-1-x\in T.
+\end{equation}
+Let \((x,z)\) be a gap. If \(z_j<a_j\), its reflection has at least \(a_j\) available in coordinate \(j\), so \eqref{eq:twoPF} places the reflection in \(S\), using at most one \((1,a_j\ee_j)\). If \(z_j\ge a_j\), then neither \(x\) nor \(x-1\) belongs to \(T\). Were \(F-x\) a gap, applying \eqref{eq:twoPF} to it would contradict these two exclusions. Hence \(F-x\in T\), and again the reflection is in \(S\). This proves symmetry, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:mult}
+We have \(m=3\). In each plane \(j\) the second mixed atom is \((2,b_j\ee_j)\), where \(b_j=h_j(2)<2a_j\).
+\end{lemma}
+\begin{proof}
+Fix \(j\) and suppress its index. Since \(m\ge3\) and \(H<2a\), the point \((2,H)\) cannot be formed with the axis elements and \((1,a)\) alone. No other atom with first coordinate \(1\) can occur in the plane, by minimality of \(a\) and the vertical unit. Hence the second atom is \((2,b)\), with \(1\le b=h(2)\le H\).
+If \(m\ge4\), the first coordinate \(3\) forces
+\[
+ h(3)=\min\{3a,a+b\}=a+b.
+\]
+But \(H=h(F)\le\max\{a,b\}\), since \(F-1\) or \(F-2\) belongs to \(T\). This contradiction proves \(m=3\).
+\end{proof}
+
+For \(r=1,2\) let \(g_r\) be the last gap of \(T\) in residue class \(r\) modulo three. Both exist since \(1,2\) are gaps. Put \(c_{1j}=a_j,\ c_{2j}=b_j\).
+
+\begin{proposition}\label{prop:rect}
+In the nonsymmetric case with one missing axis the full gap set is
+\begin{equation}\label{eq:rect}
+ \Gaps(S)=\bigsqcup_{r=1,2}
+ \left\{(x,z): x\equiv r\pmod3,\ x\le g_r,\ 0\le z_j<c_{rj}\ \text{for all }j\right\}.
+\end{equation}
+Its two pseudo-Frobenius elements are \(P_r=(g_r,(c_{rj}-1)_{j=1}^n)\), \(r=1,2\).
+\end{proposition}
+\begin{proof}
+In residue class \(r\) the gaps of \(T\) are exactly the nonnegative numbers up to \(g_r\) in that class, by addition of \(3\). Each gap of \(S\) projects to such a gap, and \(z_j\ge c_{rj}\) would ensure membership by the plane test. This proves one inclusion.
+
+Let \(s=F\bmod3\). Since \(h_j(F)=H_j\) and heights do not increase along a residue, \(c_{sj}=H_j=\max(a_j,b_j)\) for every \(j\). In the \(s\)-part of the displayed union, membership would allow us to add \((F-x,\zero)\) and units to reach \(f\). In the other part, every \(z_j\) is strictly below \(\min(a_j,b_j)\). No mixed generator can occur, while \(x\notin T\). This proves the reverse inclusion.
+
+Each gap in the \(r\)-part lies below \(P_r\) for \(\le_S\), by adding copies of \((3,\zero)\) and transverse units. Only the two indicated points can be maximal. Both must be maximal because \(S\) is nonsymmetric.
+\end{proof}
+
+Propositions~\ref{prop:two}, \ref{prop:count} and~\ref{prop:rect} give the restrictions in Theorem~\ref{thm:main}. We next verify their sharpness.
+
+\section{Sharpness in all dimensions}\label{sec:sharp}
+
+For a proper numerical semigroup \(T\) of multiplicity \(m\) put
+\[
+ S_T=(T\times\{\zero\})\ \cup\
+ \{(x,z)\in\N\times\N^{d-1}:z\ne\zero\}.
+\]
+Its gaps and pseudo-Frobenius elements are precisely those of \(T\) on the first axis. Besides its first-axis atoms, the atoms of \(S_T\) are \((r,\ee_j)\) for \(0\le r<m\) and \(1\le j\le d-1\). Indeed a transverse sum at least two allows subtraction of a unit, and \(x\ge m\) off the axis allows subtraction of \((m,\zero)\). For each listed point any proper split would need a positive axis summand of size less than \(m\). Thus \(e(S_T)=e(T)+(d-1)m\). Taking successively
+\[
+ T=\gen{2,3},\quad \gen{3,4},\quad \gen{3,4,5}
+\]
+gives the pairs \((2d,1),(3d-1,1),(3d,2)\). The respective axis gap sets are \(\{1\}\), \(\{1,2,5\}\), \(\{1,2\}\). The last example is almost symmetric since \(1+1=2\). At the same embedding dimension \(3d\), taking \(T=\gen{3,7,8}\) gives axis gaps \(1,2,4,5\) with pseudo-Frobenius numbers \(4,5\). This example has type two and fails almost symmetry because \(5-4=1\) is not pseudo-Frobenius.
+
+For the remaining pair, remove just \(\ee_1,\ee_2,2\ee_1+\ee_2\) from \(\N^d\). In any split of the last point into two nonzero summands one is \(\ee_1\) or \(\ee_2\), so the complement of these three points is a monoid. Subtracting any gap from \(2\ee_1+\ee_2\) gives a member. The plane atoms are
+\[
+ (2,0),(3,0),(0,2),(0,3),(1,1),(1,2).
+\]
+To see generation, the axes contain zero and all integers at least two. The row with second coordinate \(1\) uses \((1,1)\) and the first axis. The column with first coordinate \(1\) uses \((1,1),(1,2)\) and the second axis. The six displayed points admit no proper split into members. For each \(k\ge3\) the further atoms are \(\ee_k,\ee_1+\ee_k,\ee_2+\ee_k\). Indeed a point with at least two units outside the plane splits off one such unit. With exactly one, its plane part is either a member, a unit gap, or the last gap, in which case it splits off \(2\ee_1\). This gives \((3d,1)\) and completes Theorem~\ref{thm:main}.
+
+\section{Pseudo-symmetry at the upper endpoint}\label{sec:eq}
+
+Under the bound \(e(S)\le3d\), every pseudo-symmetric example has all its gaps in one coordinate plane. After relabelling, any vector with a positive coordinate beyond the first two therefore belongs to the semigroup.
+
+\begin{theorem}\label{thm:class}
+Let \(d\ge2\). A generalized numerical semigroup in \(\N^d\) is almost symmetric of type two with \(e(S)\le3d\) if and only if, up to a permutation of coordinates, it has the following minimal generating set. Choose \(u,c\ge1\) with
+\[
+ 3\nmid u,\qquad \big(c=1\ \text{or}\ u\in\{1,2\}\big),
+ \qquad r=u\bmod3,\quad s=2u\bmod3.
+\]
+In the first two coordinates take
+\begin{equation}\label{eq:gens}
+ (3,0),\ (u+3,0),\ (2u+3,0),\ (0,1),\ (r,c),\ (s,2c-1).
+\end{equation}
+For each \(3\le k\le d\), add \(\ee_k,\ee_1+\ee_k,2\ee_1+\ee_k\).
+Then \(e(S)=3d\), and, suppressing zero coordinates,
+\[
+ \PF(S)=\{(u,c-1),\ (2u,2c-2)\}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:main} gives \(e(S)=3d\). Proposition~\ref{prop:two} gives a single missing axis. By Proposition~\ref{prop:rect} both indicated pseudo-Frobenius elements occur. Almost symmetry forces \(f=2P\) for the smaller one, since \(f-P\) must be pseudo-Frobenius and cannot be \(f\). Write \(P=(u,(c_j-1)_{j=1}^n)\). The last gaps of \(T\) in its two nonzero classes are \(u,2u\), so \(T=\gen{3,u+3,2u+3}\). The mixed atoms in plane \(j\) have first coordinates \(r,s\) and costs \(c_j,2c_j-1\), respectively.
+
+If \(c_j,c_k\ge2\) for two distinct transverse directions, both \((u,c_j\ee_j)\) and \((u,c_k\ee_k)\) belong to \(S\) by adding a multiple of \(3\) on the axis. Their sum has first coordinate \(2u\) and fits below \(f\) in every transverse coordinate. Filling with units would put \(f\in S\). Thus at most one \(c_j\) exceeds one. Move that direction to the second coordinate if it exists, and call its cost \(c\), taking \(c=1\) otherwise.
+
+If \(u>2\), then \(2u-r\) lies in the same residue class as \(u\) and exceeds \(u\), so belongs to \(T\). Adding it to \((r,c)\) gives \(2c-1=h_1(2u)\le c\), forcing \(c=1\). This proves necessity, including the unit-cost directions.
+
+For the converse take the semigroup generated as stated. Its first-axis section \(T\) has least elements \(u+3,2u+3\) in classes \(r,s\), respectively. Indeed the two residues differ and \(2(u+3)>2u+3\). The axis generators are therefore minimal. The mixed generators in the first plane are minimal because the one of first coordinate \(2\) costs strictly less than twice the one of first coordinate \(1\), in either order of \(r,s\). In each other plane the three generators have transverse coordinate one and first coordinate less than three, so are minimal as well.
+
+Any point outside the first plane is generated by selecting the generator in an available transverse direction with the required first residue, then adding multiples of three and units. In the plane all points of height at least \(2c-1\) are generated, so the complement is finite. The exact planar gaps are
+\begin{equation}\label{eq:holes}
+ \begin{split}
+ &\{(x,y):x\equiv u\pmod3,\ x\le u,\ y<c\}\\
+ {}\cup{}&\{(x,y):x\equiv2u\pmod3,\ x\le2u,\ y<2c-1\}.
+ \end{split}
+\end{equation}
+Indeed for \(c=1\) only axis gaps remain. For \(u=1\) the axis gaps \(1,2\) have heights \(c,2c-1\). For \(u=2\) the gaps \(1,2,4\) have heights \(2c-1,c,2c-1\). At \(4\) the two lowest competing costs are \(2c-1\) from \(3+1\) and \(2c\) from \(2+2\).
+
+Adding \((3,0)\) and \((0,1)\) takes each gap to the endpoint of its part in \eqref{eq:holes}. The two endpoints \(P,2P\) are incomparable for \(\le_S\), since their difference is the gap \(P\). Hence both are pseudo-Frobenius. The point \(2P\) is the greatest gap and \(2P-P=P\), proving almost symmetry.
+\end{proof}
+
+The choice \(d=2,\ u=1,\ c=4\) gives \cite[Example~3.3]{BC} after exchanging coordinates.
+
+\begin{corollary}\label{cor:series}
+Let \(N_d(g)\) count the semigroups in Theorem~\ref{thm:class} of genus \(g=|\Gaps(S)|\), with coordinates labelled. Then
+\[
+ \sum_{g\ge1}N_d(g)z^g
+   =d\,\frac{z^2+z^3}{1-z^3}
+    +d(d-1)\left(\frac{z^5}{1-z^3}+\frac{z^8}{1-z^5}\right).
+\]
+\end{corollary}
+\begin{proof}
+Counting the two progressions in \eqref{eq:holes} gives
+\[
+ g=(\lfloor u/3\rfloor+1)c+(\lfloor2u/3\rfloor+1)(2c-1).
+\]
+When \(c=1\) this is \(u+1\), with \(3\nmid u\), and only the missing axis matters. When \(c\ge2\), the cases \(u=1,2\) give \(3c-1,5c-2\), respectively. The missing axis and the second positive coordinate of \(f\) specify an ordered pair of distinct axes. In all cases \(f\) then recovers \(u,c\), so the counts have no overlap. Summing these three progressions gives the formula.
+\end{proof}
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\linewidth]{figures/genus8.pdf}
+ \caption{The three gap sets of genus eight in Theorem~\ref{thm:class}, up to coordinate permutation. The diamonds mark \(P\) and \(2P\). The first two shapes each give \(d(d-1)\) labelled semigroups and the last gives \(d\). In dimension two these account for the six examples of type two in \cite[Table~1]{BC} at genus eight.}
+ \label{fig:genus}
+\end{figure}
+
+\section{Four-generated numerical semigroups}\label{sec:one}
+
+We prove the one-dimensional case of Corollary~\ref{cor:bc} using the row factorizations of Moscariello \cite[Propositions~4--5 and Lemmas~7--9]{M}. We orient pairs of rows to obtain an injection into the pairs of zero entries.
+
+Let \(S=\gen{n_1,n_2,n_3,n_4}\subset\N\) be minimally generated and almost symmetric, let \(F\) be its Frobenius number, and write
+\[
+ P=\PF(S)\setminus\{F\},\qquad s=|P|,\qquad p^*=F-p\quad(p\in P).
+\]
+The map \(p\mapsto p^*\) is an involution on \(P\). For each \(p\in P\) and \(i\in\{1,2,3,4\}\), choose one factorization of \(p+n_i\). Call this row \((p,i)\). It cannot use \(n_i\), since \(p\) is a gap. A position \((p,i,k)\), \(k\ne i\), is occupied if the row uses \(n_k\).
+
+Pair the \(12s\) positions by
+\[
+ (p,i,k)\ \longleftrightarrow\ (p^*,k,i).
+\]
+This has no fixed position, even for \(p=p^*\). Both positions of a pair cannot be occupied, since adding the factorizations and cancelling \(n_i+n_k\) would put \(F\) in \(S\). Let \(D\) count pairs with both positions empty. Let \(r_j\) count rows using only \(n_j\), and \(r=\sum_j r_j\). Counting occupied positions gives
+\begin{equation}\label{eq:rowupper}
+ 6s-D\ \ge\ r+2(4s-r),\qquad D\le r-2s.
+\end{equation}
+
+We claim that
+\begin{equation}\label{eq:rowlower}
+ D\ \ge\ \sum_{j=1}^4\binom{r_j}{2}\ \ge\ r-4.
+\end{equation}
+For fixed \(i,j\), at most one row \((p,i)\) uses only \(n_j\). Two distinct such \(p\)'s would differ by a nonzero multiple of \(n_j\), contrary to their maximality for \(\le_S\). Thus two distinct rows counted by \(r_j\) can be written
+\[
+ p+n_i=\lambda n_j,\qquad q+n_k=\mu n_j,\qquad
+ i\ne k,\qquad \lambda\ge\mu.
+\]
+Here \(j\) differs from both \(i,k\). In case of a tie \(\lambda=\mu\), order the rows so that \(i<k\). The position \((p,i,k)\) is empty, and its mate is empty too. Otherwise \(p^*+n_k=n_i+u\) with \(u\in S\), so
+\[
+ F=q+(\lambda-\mu)n_j+u.
+\]
+A positive increment from \(S\) takes \(q\) into \(S\), and a zero increment gives \(q=F\), contrary to \(q\in P\).
+
+Send the unordered pair of rows to the empty pair containing the position \((p,i,k)\) just selected. The position determines the rows uniquely. Indeed its row determines \(j\), and \(k\) together with \(j\) determines the other row.
+
+It remains to rule out a collision in which the opposite position \((p^*,k,i)\) is also selected. This would require rows
+\[
+ p^*+n_k=\alpha n_\ell,\qquad q'+n_i=\beta n_\ell,\qquad
+ \alpha\ge\beta,\quad q'\in P.
+\]
+Adding the two differences gives
+\[
+ F=q+q'+(\lambda-\mu)n_j+(\alpha-\beta)n_\ell.
+\]
+If the last two terms have positive sum \(v\), then \(q'+v\in S\setminus\{0\}\) and \(q+(q'+v)\in S\), a contradiction. Hence both comparisons are ties, requiring \(i<k\) and \(k<i\) simultaneously. This proves the first inequality of \eqref{eq:rowlower}. The second follows from \(\binom{u}{2}\ge u-1\) for \(u\ge0\). Combining \eqref{eq:rowupper} and \eqref{eq:rowlower} yields \(2s\le4\), so \(t(S)=1+s\le3\). \hfill\(\square\)
+
+The bound is attained by \(S=\gen{4,5,6,7}=\{0\}\cup\{u\in\N:u\ge4\}\). Its gaps \(1,2,3\) are all pseudo-Frobenius, and \(1+2=3\).
+
+\section{Verification and computational checks}\label{sec:verification}
+
+The accompanying Lean~4.19.0 development proves the restrictions in Theorem~\ref{thm:main}, Corollary~\ref{cor:bc} including sharpness, and both directions of Theorem~\ref{thm:class}. It works with arbitrary predicates on \(\operatorname{Fin}(d)\to\N\) and explicitly identifies atoms with minimal generators. The declarations in the namespace \texttt{BC.GNS} are \texttt{threshold}, \texttt{conjecture\_3\_5} and \texttt{typeTwo\_iff}. The examples at \(2d+2\) are checked in \texttt{BC.Sharpness.attained}. The proofs import only Lean's standard library. The genus series and the uniform examples in Section~\ref{sec:sharp} are proved here by hand.
+
+We also enumerated semigroups by their greatest gap. For \(B=[0,f]\cap\N^d\), at least one point of each pair \(x,f-x\) is a gap, including any fixed point. Hence \(|B|\le2g\). For each such box one can choose the positive members in an order extending the coordinatewise order, forcing the sums of earlier members. All points outside \(B\) belong to \(S\). To count atoms outside \(B\), it suffices to test \((f_j+1)\ee_j+x\) for \(x\in B\). Every other outside point allows subtraction of such an axis vector with a nonzero outside remainder. Pseudo-Frobenius membership requires testing only sums inside \(B\).
+
+\begin{table}[ht]
+\centering
+\caption{Labelled semigroups with a greatest gap and \(e=2d+2\), summed over genera 1 through 31. AS denotes almost symmetry. A dash denotes an empty family.}
+\label{tab:exact}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ \(d\) & \(e\) & Frobenius & Almost symmetric & \(\max t\) & \(\max t\) among AS\\
+\midrule
+1 & 4 & 8404 & 1106 & 6 & 3\\
+2 & 6 & 978 & 268 & 2 & 2\\
+3 & 8 & 591 & 591 & 1 & 1\\
+4 & 10 & 0 & 0 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:exact} extends the finite comparison in \cite[Table~1]{BC}. The genus-by-genus counts reproduce all 75 nonblank numerical entries for the three symmetry classes in that table. A separate enumeration using ordered boxes tested every \(e\le3d\) through genus 12 for \(d=2,3,4\) and genus 8 for \(d=5\). The type-two almost symmetric subfamilies in Table~\ref{tab:range} agree with both \eqref{eq:holes} and Corollary~\ref{cor:series} genus by genus. These finite checks are independent of the proofs.
+
+\begin{table}[ht]
+\centering
+\caption{Frobenius semigroups with \(e\le3d\) and \(1\le g\le G\). At \(e=3d\) the two columns of type two distinguish failure of almost symmetry from pseudo-symmetry.}
+\label{tab:range}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ & & \(e=2d\) & \(e=3d-1\) & \multicolumn{3}{c}{\(e=3d\)} &\\
+\cmidrule(lr){5-7}
+ \(d\)&\(G\)&\(t=1\)&\(t=1\)&\(t=1\)&\(t=2\), non-AS&\(t=2\), AS& Total\\
+\midrule
+2 &12& 70 & 42 & 48 & 78 & 24 & 262\\
+3 &12&222 &138 &114 &198 & 48 & 720\\
+4 &12&532 &340 &312 &396 & 80 &1660\\
+5 & 8&480 &180 &180 &185 & 85 &1110\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility.}
+In the public \href{https://github.com/HenryWu0728/math/tree/main/type-bound}{\texttt{type-bound} directory}, use Lean~4.19.0 to run\par
+\noindent{\small\texttt{lean -t0 -j1 -DwarningAsError=true TypeBound.lean}}\par
+\noindent This checks the formal results listed above. It does not regenerate
+the numerical tables. The same directory contains the \LaTeX{} source and figure.
+
+\paragraph{AI disclosure.} This research was conducted using OpenAI Codex, which played a substantial role in developing the mathematical arguments, generating proofs, preparing the manuscript, and implementing verification procedures. Independent AI agents performed additional checks. The manuscript has not undergone human peer review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BC}
+O.~P. Bhardwaj and C.~Cisto,
+\emph{Symmetric generalized numerical semigroups in \(\N^d\) with embedding dimension \(2d+1\)},
+\href{https://doi.org/10.1080/00927872.2025.2513490}{Comm. Algebra \textbf{53} (2025), 5367--5376},
+\arxiv{2505.11091}.
+
+\bibitem{BCD}
+O.~P. Bhardwaj, C.~Cisto and P.~Deshpande,
+\emph{Structure of gaps and generalized Wilf's conjecture},
+preprint (2026), \arxiv{2611.20086}.
+
+\bibitem{CFU}
+C.~Cisto, G.~Failla and R.~Utano,
+\emph{On the generators of a generalized numerical semigroup},
+\href{https://doi.org/10.2478/auom-2019-0003}{An. \c Stiin\c t. Univ. Ovidius Constan\c ta Ser. Mat. \textbf{27} (2019), 49--59}.
+
+\bibitem{CT}
+C.~Cisto and W.~Ten\'orio,
+\emph{On almost-symmetry in generalized numerical semigroups},
+\href{https://doi.org/10.1080/00927872.2020.1870998}{Comm. Algebra \textbf{49} (2021), 2337--2355},
+\arxiv{2006.04626}.
+
+\bibitem{HW}
+J.~Herzog and K.-i.~Watanabe,
+\emph{Almost symmetric numerical semigroups},
+\href{https://doi.org/10.1007/s00233-019-10007-2}{Semigroup Forum \textbf{98} (2019), 589--630},
+\arxiv{1807.00134}.
+
+\bibitem{M}
+A.~Moscariello,
+\emph{On the type of an almost Gorenstein monomial curve},
+\href{https://doi.org/10.1016/j.jalgebra.2016.02.019}{J. Algebra \textbf{456} (2016), 266--277},
+\arxiv{1507.05949}.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,4 @@
-name: TypeBound Lean, certificates and files
+name: LaTeX builds, TypeBound Lean, certificates and files
 
 on:
   push:
@@ -9,6 +9,42 @@ permissions:
   contents: read
 
 jobs:
+  manuscripts:
+    name: Compile all four manuscripts with pdfLaTeX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install TeX Live and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-extra texlive-fonts-recommended lmodern cm-super-minimal
+
+      - name: Build from source and check references
+        shell: bash
+        run: |
+          pdflatex --version
+          for paper in flandrin-wigner multiple-curve type-bound trace-index; do
+            echo "::group::$paper"
+            (
+              cd "$paper"
+              out=$(mktemp -d)
+              for pass in 1 2 3; do
+                pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error \
+                  -file-line-error -output-directory="$out" "$paper.tex"
+              done
+              test -s "$out/$paper.pdf"
+              if grep -E 'undefined references|undefined citations|multiply defined|Rerun to get' "$out/$paper.log"; then
+                exit 1
+              fi
+            )
+            echo "::endgroup::"
+          done
+
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -1,0 +1,1288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,graphicx}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{28,52,77}
+\definecolor{link}{RGB}{15,82,112}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,citecolor=link,
+  pdftitle={Canonical powers one step below the extremal trace index},
+  pdfsubject={Hoang--Matsuoka Conjecture 4.7 for numerical semigroup rings},
+  pdfkeywords={canonical ideal, numerical semigroup, trace, fiber cone},
+  bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Canonical powers and the trace index}}
+\fancyhead[R]{\small\textcolor{ink}{Numerical semigroup rings}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist[enumerate]{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=1pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\V}{\mathcal V}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\PF}{PF}
+\DeclareMathOperator{\Ap}{Ap}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rowA}{\textup{A}}
+\newcommand{\rowB}{\textup{B}}
+\newcommand{\rowC}{\textup{C}}
+\newcommand{\rowD}{\textup{D}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Canonical powers one step below\\[4pt] the extremal trace index\par}
+\medskip
+{\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+{\small Wuhan University\par}
+\vspace{3pt}
+{\small 12 December 2026}
+\end{center}
+
+\begin{abstract}
+For a numerical semigroup ring $R=k[[H]]$, let $\sigma$ be the supremum
+of exponents for which the trace of a canonical power contains the maximal
+ideal $\m$. We classify the rings with $\sigma=v-2$ and embedding
+dimension $v\ge4$. A least missing exponent forces $v-1$ minimal
+generators into arithmetic progression. Two Ap\'ery calculations then
+give four families, of type two or three. Type three occurs exactly
+when $K^{v-2}\cong_R\m$, proving Hoang--Matsuoka Conjecture~4.7.
+We determine all canonical powers, their traces and the fiber cone.
+For arbitrary $2\le\sigma<\infty$ we prove $e\ge v+2$ and, at equality,
+the sharp bound $r+\sigma\le v+1$ on the type $r$. An intrinsic test
+for arithmetic progression generation answers Question~4.8.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 13H10, 20M14. Secondary 13A30.\\
+\textit{Keywords.} Numerical semigroup ring, canonical ideal, trace, Ap\'ery set, fiber cone.}
+
+\section{Introduction and main results}\label{sec:main}
+
+The ring $R$ is nearly Gorenstein when the trace of its canonical
+module contains its maximal ideal. Hoang and Matsuoka \cite{HM}
+asked how long this containment persists
+along the powers of a canonical ideal. We study the first case below
+their sharp finite bound, where the dimension count in their proof
+leaves one generator unaccounted for.
+
+Let $H$ be a cofinite additive submonoid of $\N=\{0,1,\ldots\}$.
+Set $M=H\setminus\{0\}$ and let $G=M\setminus(M+M)$ be its atoms.
+Write $R=k[[t^h:h\in H]]$ over any field $k$, with maximal ideal
+$\m=(t^g:g\in G)$, multiplicity $e=\min M$ and embedding dimension
+$v=|G|$. We write $\mu_R$ for the minimal number of generators. Put
+\[
+ F=\max(\Z\setminus H),\quad
+ \PF(H)=\{f\in\Z\setminus H:f+M\subset H\},\quad
+ \B=\{F-f:f\in\PF(H)\}.
+\]
+The normalized monomial canonical ideal and the type are
+$K=\sum_{\beta\in\B}Rt^\beta$ and $r=|\B|$~\mbox{\cite[\S4]{HM}}.
+Thus $1\in K$. Put $S=R[K]$, $K^0=R$ and
+\[
+ \sigma(R)=\sup\{j\ge0:\tr_R(K^j)\supseteq\m\},\qquad
+ \tr_R(K^j)=(R:K^j)K^j.
+\]
+Scaling $K$ preserves the isomorphism classes of its powers and hence
+their traces. Literal monomial equalities below use the displayed $K$.
+
+Hoang and Matsuoka proved that the largest finite value is $v-1$ and
+characterized it by an arithmetic progression of type two with $e>v$
+\cite[Theorem~1.3 and Corollary~4.2]{HM}. They asked what happens one
+step earlier. For $v=4$, the type bound alone follows from Moscariello
+and Strazzanti \cite[Theorem~2.4]{MS}. The following statement treats
+all $v\ge4$ and both directions of the proposed equality criterion.
+
+\begin{theorem}[Hoang--Matsuoka Conjecture 4.7]\label{thm:conj}
+If $q=v-2\ge2$ and $\sigma(R)=q$, then $r\in\{2,3\}$ and
+\[
+ r=3\quad\Longleftrightarrow\quad K^q\cong_R\m
+       \quad\Longleftrightarrow\quad \m=t^eK^q.
+\]
+Moreover $\mu_R(K^j)=j+r-1$ for $1\le j\le q$.
+\end{theorem}
+
+\begin{theorem}[Four families]\label{thm:class}
+Fix $q\ge2$. The conditions $v=q+2$ and $\sigma(R)=q$ hold exactly
+when
+\begin{equation}\label{eq:run}
+ G=\C\cup\{b\},\qquad
+ \C=\{a,a+d,\ldots,a+qd\}
+\end{equation}
+with the parameters in Table~\ref{tab:class}. Every listed set is minimal.
+All parameters are integers, $d\ge1$ and $\gcd(a,d)=1$. In rows
+\rowA, \rowB\ take $h,n\ge2$. In rows \rowC, \rowD\ take $p\ge2$
+and put $N=pq+1$. The parameters are unique. In particular
+$d=\min(\B\setminus\{0\})$ and $a=e$ except possibly in row \rowA.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{The complete list. The third canonical exponent $c$, when present,
+equals $b-a$ in B and $(p-1)a+((p-1)q+2)d$ in C.}\label{tab:class}
+\smallskip
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Row & Additional conditions & $a$ & $b$ & $\B$\\
+\midrule
+A & $s\ge1,\ h+d=n(s+1)$ & $(h-1)q+s+3$ & $na-d$ & $\{0,d\}$\\
+B & $h+d=2n-1$ & $(h-1)q+4$ & $na-d$ & $\{0,d,c\}$\\
+C & & $2((p-1)q+2)$ & $pa+Nd$ & $\{0,d,c\}$\\
+D & $L\ge1$ & $LN+(p-1)q+3$ & $pa+Nd$ & $\{0,d\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four rows occur for every $q\ge2$. For A take $h=3$, $s=1$,
+$n=2$, $d=1$. For B take $h=n=2$, $d=1$. For C and D take $p=2$,
+$d=1$ and $L=1$ in D. Row C at $q=2$ recovers $\langle8,9,10,21\rangle$
+from \cite[Example~4.6]{HM}.
+
+The proof reduces the trace condition to two special cases of almost
+arithmetic sequences. The general study of their Ap\'ery sets and
+pseudo-Frobenius numbers goes back to Patil--Singh and Patil--Sengupta
+\cite{PS,PSg}. See also \cite[\S\S2--4]{BGS}. We give short, direct
+calculations for the two cases needed here. They keep track of ties and
+also determine the entire sequence of traces.
+
+The argument has three parts. In Section~\ref{sec:fil} the least
+exponent in $\m K$ outside $\m$ determines a progression. The
+remaining atom can arise from a decomposable exponent of $R:K^q$.
+Retaining that possibility leads to row D.
+Sections~\ref{sec:apery} and~\ref{sec:runs} prove the classification
+and describe the full filtration of $\m S/\m^2S$.
+Sections~\ref{sec:powers} and~\ref{sec:fiber} recover the generators
+of the actual powers and identify the information lost in the quotient.
+
+Two related results hold beyond the four families.
+Theorem~\ref{thm:boundary} treats every finite $q\ge2$ at the smallest
+possible multiplicity $e=v+2$. There $r+q=v+1$ is equivalent to
+$K^q\cong_R\m$. Theorem~\ref{thm:ap} characterizes arithmetic
+progression generation for $r\ge2$ and $e>v$ using the radical
+filtration of $R[K]$. No proof depends on the finite checks in
+Appendix~\ref{sec:checks}.
+
+\section{The filtration and its first missing exponent}\label{sec:fil}
+
+For a monomial module $U$, write $\V(U)=\{i:t^i\in U\}$. For a finite
+set $X$, let $jX$ denote its $j$-fold sumset, with $0X=\{0\}$. Put
+\[
+ I_j=\{x\in H:x+j\B\subseteq H\},\qquad
+ T_j=I_j+j\B .
+\]
+Then $\V(K^j)=j\B+H$, $\V(R:K^j)=I_j$ and
+$\V(\tr_R(K^j))=T_j$. Indeed, homomorphisms from a fractional ideal
+to $R$ are multiplications, as one sees by tensoring with the fraction
+field. Each monomial generator tests the support of a multiplier term
+by term. Conversely, a series supported on a finite union of translates
+of $H$ can be partitioned into series on those translates. This proves
+the assertions for power series as well as for monomials. For earlier
+trace descriptions see \cite{HHS,HM,MS}.
+
+Since $I_{j+1}+\B\subseteq I_j$, we have $T_{j+1}\subseteq T_j$.
+Distinct elements of $\B$ have difference outside $H$, since a
+pseudo-Frobenius number plus a positive element of $H$ cannot still be
+a gap. Thus if $r>1$ then $I_j,T_j\subseteq M$ for $j\ge1$. Type one
+gives $\sigma=\infty$. So does $M+\B=M$.
+
+\subsection{The dimension argument}
+Suppose $1\le q=\sigma(R)<\infty$. Set $I=R:K^q$ and
+$J=IS=\m S$, where the last equality follows from $IK^q=\m$.
+Hoang and Matsuoka \cite[Lemma~2.2]{HM} use the subspaces
+\[
+ \F_i=(IK^i+\m J)/\m J\quad(0\le i\le q)
+       \qquad\text{of }J/\m J.
+\]
+They increase strictly. Indeed $K\F_i=\F_{i+1}$, and $\F_0$ generates
+$J/\m J$ over $S$. Equality at any step would force $\F_q=J/\m J$,
+hence $J=\m+\m J$, giving $J=\m$ by Nakayama's lemma on $J/\m$.
+This contradicts $M+\B\ne M$. Also $\F_0\ne0$. Consequently
+\begin{equation}\label{eq:dimension}
+ q+1\le\dim_k\F_q=\dim_k\m/(\m\cap\m^2 S)\le v.
+\end{equation}
+For $q=v-1$ every dimension is forced. The proof of
+\cite[Lemmas~3.1--3.2]{HM} then passes to the powers modulo a parameter
+of $S$ and uses the socle of the parameter quotient of $R$ to control
+generators lost in that passage. For $q=v-2$ there is one dimension
+of freedom. We can localize the count at a specific exponent.
+
+\begin{lemma}[The least missing exponent]\label{lem:escape}
+Suppose $1\le q=\sigma(R)<\infty$. Let
+$g=\min((M+\B)\setminus M)$ and write
+\[
+ g=a+d_1+\cdots+d_{q+1},\qquad a\in I_q,\quad d_i\in\B.
+\]
+Such a representation exists. Each $d_i$ is positive. Every proper
+subsum, with $a$ included, is an atom. Values coming from different
+numbers of summands are disjoint. If two steps differ, then $v\ge2q+1$.
+Thus, whenever $2q\ge v$, all steps are a single $d$ and
+\[
+ \{a+i d:0\le i\le q\}\subseteq G,\quad
+ g=a+(q+1)d\notin H,\quad
+ jd\notin\B\quad(2\le j\le q+1).
+\]
+\end{lemma}
+
+\begin{proof}
+Existence follows from $M=I_q+q\B$. If a step were zero then $g\in M$.
+Each proper subsum with $a$ lies in $M$. If it were $x+y$ with
+$x,y\in M$, add the remaining steps one by one to $x$. Through the
+last addition all the values are at most $g-y<g$, so minimality of
+$g$ keeps them in $M$. Adding $y$ gives a contradiction.
+
+An equality of two subsums of different sizes would let us replace the
+larger by the smaller in the full sum, obtaining $g$ in at most $q$
+steps from $a$. Repetitions are allowed. For two distinct steps and
+each $1\le i\le q$, choose $i-1$ of the other $q-1$ terms and append
+either distinguished step. This gives two atoms at each size, in
+addition to $a$. Finally $jd\in\B$ with $2\le j\le q+1$ would shorten
+the representation of $g$.
+\end{proof}
+
+These subsums survive in the filtration. In fact $g\notin\V(\m^2 S)$,
+since a representation as two positive elements of $H$ plus terms of
+$\B$ gives the same contradiction by adding to the first element.
+The same holds for every preceding point, since $\m^2 S$ is $S$-stable.
+Nor can a point of size $i\ge1$ lie in $\V(IK^{i-1})$, even with a different
+start, since that too would shorten the representation of $g$.
+
+For $q=v-1$ and $v\ge3$ this proves directly that all atoms form a
+progression. Its first atom is $e$, and $e>v$ since $e=v$ would put
+$g=e+vd$ in $H$. The progression formula \cite[Lemma~4.1]{HM} and the
+exclusion of $2d$ force type two and $e\equiv3\bmod(v-1)$. Conversely
+such a progression has $K=R+Rt^d$, and $e+[0,v-1]d$ covers the atoms
+while $e+vd$ is a gap. Indeed, in any representation $e+vd=ke+id$
+with $0\le i\le k(v-1)$, coprimality and $v<e$ force $i\ge v$,
+hence $k\le1$, which is impossible. This recovers the semigroup part of the
+extremal theorem. Here and below an interval of indices denotes integers.
+
+\subsection{The remaining atom}
+Assume now $\sigma(R)=q=v-2\ge2$. The lemma gives \eqref{eq:run} and the gap
+$g=a+(q+1)d$. The start $a$ belongs to $I_q$. We use repeatedly that a
+sum of $m$ members of $\C$ is precisely $ma+i d$ with $0\le i\le mq$.
+
+\begin{lemma}\label{lem:sign}
+Exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $b+d\in H$ and $b=na-d$ for some $n\ge1$.
+\item $b+d\notin H$ and $b=pa+(pq+1)d$ for some $p\ge2$.
+\end{enumerate}
+In both cases $\gcd(a,d)=1$.
+\end{lemma}
+
+\begin{proof}
+If $b+d\in H$, no expression for it can use $b$ since $d$ is a gap.
+Writing $b+d=na+i d$ with $0\le i\le nq$, a positive $i$ would express
+$b$ using $\C$. Hence $i=0$.
+
+Otherwise write $b=x+\beta_1+\dots+\beta_q$ with $x\in I_q$ and
+$\beta_i\in\B$. A zero term could be replaced by $d$, so all terms
+are positive. If some $\beta_i=d$, then $b-d\in H$ and $b-d<b$.
+Writing $b-d=pa+i d$ using $\C$, we must have $i=pq$, since otherwise
+we can increase the index by one. The case $p=1$ gives $b=g$.
+
+Suppose no $\beta_i=d$. The start $x<b$ is a sum $u a+w d$ from
+$\C$, so $u\ge1$ and $x\ge a$. Since $q\ge2$, for every $i$ we have
+$a+\beta_i<b$, and this number belongs to $H$. Write
+\[
+ a+\beta_i=m_i a+j_i d,\qquad 0\le j_i\le m_iq .
+\]
+Both $\beta_i$ and $\beta_i-d$ are outside $H$. Therefore
+$j_i\ge(m_i-1)q+2$. Also $m_i\ge2$, since otherwise $\beta_i$ would
+be an excluded multiple of $d$. Substitution yields
+\[
+ b=\ell a+k d,\qquad
+ \ell=u+\sum_i(m_i-1)\ge m_i+1,\qquad k=w+\sum_i j_i.
+\]
+It follows that $\gcd(a,d)=1$ because $H$ is cofinite. Reducing $k$
+modulo $a$ gives $b=\ell' a+k'd$ with $0\le k'<a$, $\ell'\ge\ell$.
+Minimality of $b$ forces $k'>\ell'q$. In particular $m_iq+1<a$.
+Put $t_i=m_iq+1-j_i\in[1,q-1]$. Then
+\[
+ a+\beta_i+t_i d=m_i a+(m_iq+1)d\in H
+\]
+by $a\in I_q$. This is smaller than $b$ because another $\beta_j$
+exceeds $(q-1)d$. It must be a sum from $\C$. Its index must be
+at least $m_iq+1$ by reduction modulo $a$, forcing its coefficient
+of $a$ to be at most $m_i$. This is impossible. In either surviving
+case $b$ is an integral combination of $a,d$, giving coprimality.
+\end{proof}
+
+\begin{example}\label{ex:composite}
+The proof allows a composite $x$. Consider $\langle10,11,12,25\rangle$,
+studied in \cite[Example~3.19(3)]{DS}. Here $\PF(H)=\{38,39\}$ and
+$\B=\{0,1\}$. The only start in $I_2$
+reaching $25$ is $23=11+12$ since $23,24,25\in H$ but $26\notin H$.
+Restricting starts to atoms would discard this example and all of D.
+Indeed in D one has $\B=\{0,d\}$ and $b+d$ is a gap. A start $b-jd$
+with $j<q$ would have to reach that gap. The sole start $b-qd$ is a
+sum of $p$ progression terms since its index is $(p-1)q+1$.
+\end{example}
+
+\section{Two Ap\'ery calculations}\label{sec:apery}
+
+For $a\in M$, $\Ap(H,a)=\{x\in H:x-a\notin H\}$ consists of the
+least elements in the $a$ residue classes. It is downward closed in
+the order $x\le_H y$ defined by $y-x\in H$. Thus to test maximality
+it suffices to try adding the atoms. The maximal elements minus $a$
+are exactly $\PF(H)$ by definition. In particular, $\B$ is the list
+of differences of the largest element from all the maximal elements.
+We use the modulus $a$ even when $a>e$. The inequality $a\ge e\ge v$
+follows since the atoms have distinct residues modulo $e$.
+
+\subsection{When \texorpdfstring{$b=na-d$}{b = na - d}}
+Write $A_i=\ceil{i/q}a+i d$ for $i\ge0$. In residue $i d\bmod a$,
+$1\le i<a$, the Ap\'ery element is
+\begin{equation}\label{eq:two}
+ \min\{A_i,(a-i)b\}.
+\end{equation}
+In fact any sum mixing $b$ with a member of $\C$ is outside the
+Ap\'ery set, since $b+(a+j d)-a=na+(j-1)d$ for $1\le j\le q$,
+and $j=0$ is immediate. The two pure minima follow from coprimality
+and the strict increase of $A_i$.
+
+Assign ties to the $A_i$ side. Let $P$ be its last index and set
+\[
+ s=a-1-P,\qquad h=\ceil{P/q},\qquad T=P-(h-1)q,\qquad
+ \Delta=n(s+1)-d-h.
+\]
+We have $P\ge q+1$, because $A_{q+1}-a=g$ is a gap, and $s\ge1$
+since $b$ is an atom outside $\C$. Thus $h\ge2$ and $1\le T\le q$.
+Comparing at $P$ and $P+1$ gives
+\begin{equation}\label{eq:delta}
+ A_P=(s+1)b-\Delta a,\qquad
+ 0\le\Delta<n+\ind{T=q}.
+\end{equation}
+
+\begin{lemma}\label{lem:minus}
+The maximal Ap\'ery elements are
+\[
+ A_i\quad ((h-1)q<i\le P),
+ \qquad\text{together with }s b\text{ if }\Delta>0 .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le i\le(h-1)q$, one can add a member of $\C$ to $A_i$ to
+reach $A_{\ceil{i/q}q+1}$. For an index in the last block, adding
+$a+j d$ with $1\le j\le q$ gives a value above the minimum. Indeed,
+if $i+j\le P$ the coefficient of $a$ on that block is constant. If
+$P<i+j<a$, the second entry of \eqref{eq:two} is strictly cheaper than
+$A_{i+j}$. For $i+j\ge a$, reducing the index by $a$ gives a cheaper
+pure representative. Adding $b$ is mixed. Finally each $kb$ with
+$1\le k<s$ extends by $b$, and $s b$ extends by $b$ exactly at
+the tie $\Delta=0$.
+\end{proof}
+
+If $\Delta=0$, the canonical exponents are $0,d,\ldots,(T-1)d$.
+We have $d\in\B$ and $2d\notin\B$, so $T=2$. If $n=1$ then $b+d=a$
+and $b+[0,q+1]d$ covers the atoms inside $H$, giving
+$\sigma\ge q+1$. Thus $n\ge2$, yielding row A.
+
+Suppose $\Delta>0$. The two endpoints have distinct residues. If
+$s b>A_P$, then $s b-d$ is a maximal element, and by its residue
+it must be $A_P$. This gives $\Delta=n$ and then $T=q$ by
+\eqref{eq:delta}. Consequently $s b-A_{P-1}=2d$ belongs to $\B$,
+a contradiction even when $q=2$.
+
+It follows that $c=A_P-s b=b-\Delta a>0$ belongs to $\B$. Since
+$a+c\in H$ and $b$ is the residue minimum, $\Delta=1$. Also $c=d$
+would imply $a\mid 2$ by coprimality. Hence the occurrence of $d$
+and the exclusion of $2d$ again give $T=2$. Now
+$a+2c=2b-a\in H$ since $q\ge2$. Thus $2b$ is outside the Ap\'ery
+set, forcing $s=1$. This gives row B.
+
+\subsection{When \texorpdfstring{$b=pa+Nd$}{b = pa + Nd}, with
+\texorpdfstring{$N=pq+1$}{N = pq + 1}}
+Here $p\ge2$ and $N<a$. Indeed, if $N\ge a$, using index $N-a$
+would express $b$ as a sum of $p+d$ members of $\C$. Define
+\[
+ D(i)=p\floor{i/N}+\ceil{(i\bmod N)/q},\qquad W_i=D(i)a+i d
+ \quad(i\ge0),
+\]
+where $i\bmod N\in[0,N-1]$. For fixed index $i$, the least
+coefficient of $a$ using $k$ copies of $b$ is
+$pk+\ceil{(i-kN)/q}$, for $0\le k\le\floor{i/N}$. This is
+nonincreasing in $k$, so its minimum is $D(i)$. The steps of $D$
+are zero or one, with a zero step into every positive multiple of $N$.
+Hence $W_i$ strictly increases, and $\Ap(H,a)=\{W_i:0\le i<a\}$.
+
+\begin{lemma}\label{lem:plus}
+An index $0\le i<a$ gives a maximal Ap\'ery element if and only if
+\begin{equation}\label{eq:test}
+ i\ge a-N,\qquad D(\min(i+q,a-1))=D(i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Adding $b$ extends the point when $i+N<a$, since $D(i+N)=D(i)+p$.
+Adding $a+j d$ with $1\le j\le q$ extends it exactly when
+$i+j<a$ and $D(i+j)=D(i)+1$. Thus any increase among the next $q$
+indices through $a-1$ suffices, by taking the first increase. An index
+at least $a$ never extends the point, since reducing the index gives a
+strictly smaller representative.
+\end{proof}
+
+Write $a-1=LN+z$ with $0\le z<N$ and $L\ge1$. Since $d\in\B$,
+the element $W_{a-1}-d$ is maximal, necessarily $W_{a-2}$. Thus
+the final constant block of $D$ through $a-1$ has size at least two.
+Each of its members satisfies \eqref{eq:test}, since every block has
+size at most $q+1\le N$. The absence of $2d$ forces its size to be
+exactly two. In particular $z\ne0$, since a full block ending at $LN$
+has size $q+1$. We have
+\[
+ z=(u-1)q+2,\qquad 1\le u\le p.
+\]
+An earlier maximal index needs a full block of at least $q+1$ equal
+values. The only possible one in the last $N$ positions starts at
+$LN-q$. It qualifies exactly if $z<N-q$, equivalently $u\le p-1$.
+
+If $u=p$ this is row D. Otherwise the extra canonical exponent is
+\begin{equation}\label{eq:extra}
+ c=W_{a-1}-W_{LN-q}=u a+(u q+2)d.
+\end{equation}
+We have $a+c+(q-1)d\in H$. If $u<p-1$, this has index
+$(u+1)q+1<N<a$ and coefficient $u+1$, one less than the required
+$D((u+1)q+1)$. Hence $u=p-1$. Next $a+2c+(q-2)d\in H$ has index
+$2N-q$ and coefficient $2p-1$, whereas $D(2N-q)=2p$. It follows
+that $a\le2N-q$, forcing $L=1$. This is row C. Neither of the two
+tests requires $q>2$.
+
+\section{Sufficiency and all the traces}\label{sec:runs}
+
+We now start with the parameters of any row of Table~\ref{tab:class}
+and form $H=\langle\C,b\rangle$. Coprimality makes $H$ cofinite.
+First we verify minimality and the formulas for $\B$, without any
+trace hypothesis.
+
+In A and B set $P=(h-1)q+2$, with $s=1$ in B. Then
+$a=P+s+1$, $b=nP+h+\Delta>1$, and \eqref{eq:delta} holds with
+$\Delta=0,1$ respectively, giving both endpoint comparisons in
+\eqref{eq:two}. The element $a$ is an atom since $\gcd(a,b)=1$ and
+all other members of $\C$ exceed $a$. At $1\le i\le q$, $A_i$
+is strictly cheaper than the other pure representative, and its
+cost of one forces a single summand. The comparison giving $b$ at
+$i=a-1$ is also strict. Lemma~\ref{lem:minus} applies and gives the
+stated $\B$. In B one has $c=b-a>d$ since
+$2(c-d)=(h-1)a+(a-4)d>0$, so $A_P$ is the largest element.
+
+In C and D we have $N<a$. The first $q$ positive indices are
+strict one-term minima and $b$ is cheaper than the pure $\C$ value
+at $N$. As $a$ is the least generator, this proves minimality.
+Lemma~\ref{lem:plus} gives the displayed $\B$, with $L=1$, $u=p-1$
+in C and $u=p$ in D.
+
+\subsection{Removing the extra canonical exponent}
+Write $U=R+Rt^d$ and $E=\m:\m$. The shifts in $E$ preserve $\m$.
+The next observation explains why the trace by itself does not
+distinguish the two types.
+
+\begin{lemma}\label{lem:absorb}
+For all four rows $EU=EK$. For every $j\ge1$,
+\[
+ R:K^j=R:U^j,\qquad
+ \tr_R(K^j)=\tr_R(U^j),\qquad
+ \m K^j=\m U^j .
+\]
+\end{lemma}
+\begin{proof}
+Only B and C need the first assertion. In B we have $F=2c$ since
+$A_P=2b-a$. Thus $c=F-c\in\PF(H)$. In C, $F=W_{a-1}-a=2c-d$,
+so $c-d=F-c\in\PF(H)$. Hence $t^c$ belongs to $E$ in B and to
+$t^dE$ in C. This proves $EK=EU$.
+
+Both colons into $R$ are colons into $\m$, since the powers contain
+$1$ and $t^d\notin R$, so every multiplier into $R$ is in $\m$ and
+all products have positive order. A colon into $\m$ is unchanged by
+extending its second argument by $E$, and is itself an $E$-module.
+Now $EK^j=EU^j$ gives both colon and trace equalities. The last
+assertion follows from $\m E=\m$.
+\end{proof}
+
+Call a maximal string of elements of $M$ spaced by $d$ a
+\emph{run}. A run can extend indefinitely to the right. By the
+lemma, $T_j$ is the union of the runs containing at least $j+1$
+terms. Indeed, $x\in\V(R:U^j)$ exactly when $x+[0,j]d\subseteq M$,
+and these intervals cover every such run.
+
+\begin{theorem}[Trace at every exponent]\label{thm:runs}
+The finite runs are precisely the sets $V_\ell$ indexed by
+$1\le\ell<H_0$ in the following list.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In A and B, use $H_0=h$ and $s=1$ in B. Then
+\[
+ V_\ell=\{\ell a+i d:-\min(s,\floor{\ell/n})\le i\le\ell q\}.
+\]
+\item In C and D, use $H_0=D(a-1)$, where $D$ is the function in
+Section~\ref{sec:apery}. Then
+\[
+ V_\ell=\{\ell a+i d:0\le i\le\ell q+\floor{\ell/p}\}.
+\]
+\end{enumerate}
+Thus, for every $j\ge1$,
+\begin{equation}\label{eq:missing}
+ M\setminus T_j=\bigsqcup_{|V_\ell|\le j}V_\ell .
+\end{equation}
+In particular $\sigma(R)=q$ and
+\[
+ \tr_R(K^j)=\m^2+(t^b)\qquad(q+1\le j\le2q).
+\]
+\end{theorem}
+
+\begin{proof}
+In A and B use unique coordinates $\ell a+i d$ with
+$-s\le i\le P$. Formula~\eqref{eq:two} makes membership equivalent
+to $\ell\ge\ceil{i/q}$ for $i\ge0$ and $\ell\ge -ni$ for $i<0$.
+The level $\ell=0$ contributes just zero. For $1\le\ell<h$ these
+conditions give the indicated interval. It ends before $P$. There
+is no predecessor from the preceding level across the boundary,
+since that would require $\ell-d\ge h$. At every $\ell\ge h$ the
+interval reaches $P$, and one more step takes it to index $-s$ at
+level $\ell+d$. That point belongs to $H$ since
+$\ell+d\ge n(s+1)-\Delta\ge ns$. All these levels therefore belong
+to infinite runs.
+
+In C and D use indices $0\le i<a$. The membership test is
+$\ell\ge D(i)$. At level $\ell\ge0$ the largest allowable index
+before imposing the bound $i<a$ is $\ell q+\floor{\ell/p}$,
+as is seen by writing $\ell$ modulo $p$. The levels below $H_0$ end
+before index $a-1$ and cannot have a predecessor across the boundary.
+All higher levels reach the boundary and continue indefinitely,
+at each crossing increasing $\ell$ by $d$. This proves the list.
+Now $V_1=\C$ and $|V_\ell|\ge2q+1$ for $\ell\ge2$. The assertions
+follow from the run description and $M\setminus\C=(M+M)\cup\{b\}$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:class}]
+Necessity was proved in Sections~\ref{sec:fil} and \ref{sec:apery},
+and sufficiency follows from Theorem~\ref{thm:runs}. In all rows the
+least positive canonical exponent is $d$. Two different progressions
+of $q+1$ atoms with this step would share at least $q$ members, forcing
+$b=a-d$ or $b=a+(q+1)d$. The first is excluded by $n\ge2$ in A and B,
+and by $b>a$ in C and D. The second is a gap. This determines $a,b,d$.
+The sign test in Lemma~\ref{lem:sign} determines $n$ or $p$, and the
+Ap\'ery endpoints determine the other parameters.
+\end{proof}
+
+\begin{cor}[Multiplicity]\label{cor:mult}
+Every row has $e\ge q+4=v+2$. For fixed $q\ge2$ the type-three
+semigroups in the classification correspond bijectively to pairs
+\[
+ (e,d),\qquad e=\ell q+4\ (\ell\ge1),\qquad
+ d\ge1\text{ odd},\quad \gcd(e,d)=1.
+\]
+\end{cor}
+\begin{proof}
+The bound follows from the table, using also $b=nP+h\ge2q+6$
+in A. In B, odd $h$ would force both $d$ and $e$ even. Thus $h$
+is even, $d$ odd and $\ell=h-1$ odd. In C, $\ell=2(p-1)$ is even
+and coprimality forces $d$ odd. Conversely, for odd $\ell$ take
+$h=\ell+1$ and $n=(h+d+1)/2$ in B. For even $\ell$ take
+$p=1+\ell/2$ in C. These choices are forced.
+\end{proof}
+
+\begin{cor}[The full trace filtration]\label{cor:fil}
+Continue $\F_i=(IK^i+\m J)/\m J$ for all $i\ge0$, with $I=R:K^q$
+and $J=\m S$. Let $\epsilon=1$ in A and B when $n\le d+1$, and
+$\epsilon=0$ otherwise. Put
+\[
+ w=\begin{cases}
+ a-\floor{(d+1)/n} & \text{in A},\\
+ a-\epsilon & \text{in B, C and D}.
+ \end{cases}
+\]
+The basis consists of the classes of $t^{a+j d}$ for $0\le j\le i$,
+$j<w$, with the additional class of $t^b$ if $\epsilon=1$. In particular
+\[
+ \dim_k\F_i=\min(i+1,w)+\epsilon,\qquad
+ \dim_k\big((\m\cap\m^2S)/\m^2\big)=1-\epsilon.
+\]
+The first $i$ with $IK^i=J$ is $w-1$.
+\end{cor}
+\begin{proof}
+For $0\le i\le q$, Lemma~\ref{lem:escape} and uniqueness show that the terms of $\C$
+survive and occur first at their stated indices. Only $b$ is left
+since $\m^2\subseteq\m^2 S$. In C and D we have
+$b-2a=(p-2)a+Nd\in\V(S)$. In A and B we have $b\in I_q$ by
+$b+d=na$, the shifts up to $q$, and Lemma~\ref{lem:absorb}.
+In these two rows, $b\in\V(\m^2 S)$ exactly when
+$b-2a\in\langle a,d\rangle$. Indeed both atoms in such an expression
+must lie in $\C$, and neither $b$ nor the possible $c=b-a$ can
+contribute to $b-2a$. The converse uses $a,d\in\V(S)$. Since
+$b-2a=(n-2-d)a+(a-1)d$, the test is $n\ge d+2$.
+
+For $i\ge q$ we have $IK^i=\m K^{i-q}=\m U^{i-q}$. Thus the only
+new candidates are $a+j d$ for $q<j\le i$. Indeed $b+d=na$ in A
+and B, and $b$ already vanishes in C and D. Once a term $a+j d$
+vanishes or equals $b$, all higher terms vanish. In B, C and D
+we have $J=t^a S$, by the formulas for $b-a$. Hence $\dim_k J/\m J=a$
+by counting residues of the oversemigroup modulo $a$. Since $IK^i=J$
+for large $i$, this determines $w=a-\epsilon$.
+
+In A, $\V(S)=\langle a,b,d\rangle$. A term $a+j d$ vanishes or
+equals $b$ precisely if
+\[
+ a+j d=u a+v' b+k d,\qquad u,v',k\ge0,\quad
+ u+v'\ge2\ \text{or}\ (u,v')=(0,1).
+\]
+Here $b+k d$ vanishes when $k>0$. Substituting $b=na-d$ gives
+$j=k+\lambda a-v'$ and $u+nv'=1+\lambda d$ for an integer
+$\lambda\ge1$. Thus $j\ge\lambda a-\floor{(1+\lambda d)/n}$.
+This bound increases with $\lambda$, since $b=na-d>n$. Equality
+at $\lambda=1$ holds for $k=0$, $v'=\floor{(1+d)/n}$ and
+$u=1+d-nv'$. This proves the formula, including the coincidence
+with $b$ when $d=n-1$. In A one has $w=P+\ceil{(h-1)/n}$, so
+$w>q+1$ in all rows. The second dimension follows by taking the
+kernel of $\m/\m^2\to\F_q$. Finally Nakayama's
+lemma gives $IK^i=J$ exactly when $\F_i=J/\m J$.
+\end{proof}
+
+\begin{example}\label{ex:contrast}
+The two semigroups in Figure~\ref{fig:runs} have the same $v=4$,
+$e=10$, $d=1$ and $\sigma=2$. The dimensions for $0\le i\le2$
+are $1,2,3$. Their types differ. In B the exponent $29$ comes from
+$10+19$ with $19\in\B$. In D the exponent $25$ requires the composite
+start of Example~\ref{ex:composite}. At $j=5$, the entire run starting
+at $20$ is lost in B and still present in D.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{runs.pdf}
+\caption{Runs in $\langle10,11,12,29\rangle$ (B) and
+$\langle10,11,12,25\rangle$ (D). Filled circles mark atoms.
+A finite run of size $w$ first disappears from the trace at $j=w$.}
+\label{fig:runs}
+\end{figure}
+
+\section{Minimal generators up to stabilization}\label{sec:powers}
+
+Write $\mathcal P_j$ for the set of minimal monomial exponents of $K^j$
+and $P(k)=\{i d:0\le i\le k\}$. The first stable exponent
+$\rho=\min\{j:K^j=S\}$ is the canonical reduction number in this
+normalization. The powers stabilize since $K$ contains $1$ and
+$S$ is finite over $R$. The following formulas in particular
+distinguish the filtration of actual powers from their images after
+passage to the overring.
+
+\begin{theorem}\label{thm:powers}
+For $j\ge1$ the complete lists by row are as follows.
+\begin{enumerate}[label=\textup{\Alph*.}]
+\item $\rho=a-1-\floor{d/n}$ and
+$\mathcal P_j=P(\min(j,\rho))$.
+\item Put $\theta=n-1-d$.
+If $\theta\le0$, then $\rho=a-2$ and
+$\mathcal P_j=P(\min(j,a-2))\cup\{c\}$.
+If $\theta>0$, then $\rho=a-1$ and
+\[
+ \mathcal P_j=P(\min(j,a-1))\ \cup\
+ \begin{cases}
+  \{c\}& j<(n-1)q+3,\\
+  \varnothing& j\ge(n-1)q+3 .
+ \end{cases}
+\]
+\item $\rho=a-1$ and
+\[
+ \mathcal P_j=P(\min(j,a-1))\ \cup\
+ \begin{cases}
+  \{c+(j-1)d\}& j\le a/2,\\
+  \varnothing& j>a/2 .
+ \end{cases}
+\]
+\item $\rho=a-1$ and $\mathcal P_j=P(\min(j,a-1))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A finite exponent list is made minimal by removing entries whose
+difference from a smaller entry belongs to $H$. For $U^j$ the list
+is $P(j)$, and it stops growing just before the first $k>0$ with
+$kd\in H$. Indeed, after that point subtracting $kd$ removes each
+new term. In A, for $0<k<a$, \eqref{eq:two} shows that $kd\in H$
+precisely if $(a-k)b\le kd$, or $(a-k)n\le d$. In C and D no such
+$k<a$ works since $D(k)>0$. In every case $ad\in H$. This proves
+the two type-two assertions and treats the pure multiples in C.
+
+In B, $P(j)\cup\{c\}$ generates $K^j$. Mixed pairs disappear using
+$c+d=(n-1)a$, and a pair of $c$'s can be replaced by two $d$'s
+modulo $H$, since
+\[
+ 2c-2d=(h-1)(a+qd).
+\]
+For $1\le k\le a-2=P$, neither $kd$ nor $kd-c$ lies in $H$.
+For the second assertion use $kd-c=(k+1)d-(n-1)a$ and the pure
+minimum up to $P$. At $k=P$ the difference is $b-ha$, below the
+minimum $b$. Now $c=(a-1)d+\theta a$. Thus $(a-1)d$ is redundant
+in the presence of $c$ precisely when $\theta\le0$. When $\theta>0$,
+$(a-1)d<b$, so this last pure term is also needed. For $1\le k<a$,
+the test for dropping $c$ using $kd$ is
+\[
+ c-kd\in H\quad\Longleftrightarrow\quad
+ \theta\ge\ceil{(a-1-k)/q}
+\]
+by the pure minimum at index $a-1-k\le P$. If $\theta=0$ the
+coincident term is kept under the name $c$. If $\theta>0$ the first
+such $k$ equals $a-1-q\theta=(n-1)q+3$.
+
+In C use $2c=(2p-2+d)a$ and $c-2d=(p-1)(a+qd)$. The first relation
+removes pairs of $c$'s, and the second absorbs every $c+i d$ with
+$0\le i\le j-2$ into $P(j)+H$. Only $c+(j-1)d$ remains. It exceeds
+$jd$ and, for $j\le a/2$, its difference from any member of $P(j)$
+has coefficient $p-1$ and index between $(p-1)q+1$ and $a-1$. The
+required coefficient $D$ is at least $p$, so this term is necessary.
+For $j>a/2$ it equals
+$(p-1+d)a+(j-1-a/2)d$, which belongs to $P(j)+H$.
+
+These lists stabilize at the indicated $\rho$. The last pure term
+appearing there was absent from the preceding power. In B with
+$\theta\le0$ this term is $(a-2)d$, and in C the extra term has
+already disappeared before $a-1$. Thus these are the first stable
+exponents, since equality at any two consecutive powers persists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj}]
+The lists give $|\mathcal P_j|=j+r-1$ for $1\le j\le q$. In A this
+also follows from $id\notin H$ for $1\le i\le q$, since otherwise
+$a+id$ would decompose. In A and D, $\mu_R(K^q)=q+1<v$, which
+excludes an isomorphism to $\m$. In B and C the additional exponent
+at $j=q$ is $b-a$, and $a=e$. Translating $\mathcal P_q$ by $e$
+gives exactly $G$, proving $\m=t^eK^q$.
+\end{proof}
+
+More generally, whenever a normalized monomial $K^j$ is isomorphic to
+$\m$, the isomorphism is given by a multiplier of order $e$. The
+orders of nonzero elements in a monomial module are precisely its
+monomial exponents. Equality of the translated order sets already
+implies $\m=t^eK^j$.
+
+\begin{cor}[Equality without a trace hypothesis]\label{cor:any}
+For any numerical semigroup ring with $q=v-2\ge2$, the condition
+$K^q\cong_R\m$ holds precisely in rows B and C and in the additional
+case $e=v$, $\m K=\m$. The latter case has infinite trace index.
+\end{cor}
+\begin{proof}
+An isomorphism excludes type one since $\m$ is not principal. By the
+order argument $\m=t^eK^q$, so $\sigma\ge q$. If $\sigma=q$, apply
+Theorems~\ref{thm:conj} and~\ref{thm:class}. Otherwise $e\in T_{q+1}$
+forces $e\in I_{q+1}$ since $I_{q+1}\subseteq M$ and all shifts are
+nonnegative. Thus $\m K=t^eK^{q+1}=\m$, and
+$\m^2=t^e\m K^q=t^e\m$. This means
+$G=\{e\}\cup(\Ap(H,e)\setminus\{0\})$, so $e=v$.
+
+Conversely, if $e=v$, the $e-1$ other atoms exhaust the nonzero
+Ap\'ery elements. All of them are maximal for $\le_H$. Therefore
+$\PF(H)=(G\setminus\{e\})-e$ consists of positive integers and
+$M-e=H\cup\PF(H)$. When $\m K=\m$, every positive member of $\B$
+is a pseudo-Frobenius number smaller than $F$. By cardinality,
+$\B\setminus\{0\}=\PF(H)\setminus\{F\}$. Taking any $f$ in this
+nonempty set gives $F=f+(F-f)\in2\B$. Hence
+$M-e\subseteq q\B+H$ since $q\ge2$, and the reverse inclusion follows
+from $M+\B=M$.
+\end{proof}
+
+\begin{remark}[Normalization]
+The equality $\m=t^eK^q$ should be read with the monomial choice of
+\cite[\S4]{HM}. For example take $H=\langle8,9,10,21\rangle$ over a
+field of characteristic zero. The alternative canonical ideal
+$K'=(1+t)^{-1}K$ also satisfies $R\subseteq K'\subseteq k[[t]]$,
+but $t^8(K')^2=(1+t)^{-2}\m$ contains $t^{10}(1+t)^{-2}$, whose
+coefficient at the gap $11$ is $-2$. The isomorphism persists.
+\end{remark}
+
+\section{The fiber cone and the two filtrations}\label{sec:fiber}
+
+The passage from $K^i/\m K^i$ to $(K^i+\m S)/\m S$ can lose
+generators. This loss has a simple algebraic description. Write
+\[
+ \Phi=\bigoplus_{i\ge0} K^i/\m K^i,\qquad
+ D_i=\ker\big(K^i/\m K^i\longrightarrow S/\m S\big).
+\]
+The graded $k$-algebra $\Phi$ is the fiber cone of any canonical ideal
+obtained by clearing denominators. Let $X,Y$ denote the degree-one
+classes of $1,t^d$, and use $Z$ for $t^c$ in type three. Multiplication
+by $X$ is induced by the inclusions of powers. No power of $X$ is
+zero, since $1$ has order zero. Since $K^\rho=S$,
+$\Phi$ is finite over $k[X]$ and
+\[
+ \bigoplus_i D_i=0:_{\Phi}X^\infty .
+\]
+Indeed a class maps to zero in $S/\m S$ precisely when its image in
+a sufficiently high degree vanishes. For the general theory of fiber
+cones of analytic spread one see \cite{CZ}.
+
+\begin{theorem}\label{thm:fiber}
+The defining ideals of $\Phi$ in $k[X,Y]$ or $k[X,Y,Z]$ are
+\[
+\begin{array}{c@{\quad}l}
+ \text{A, D} & (Y^{\rho+1})\\[2pt]
+ \text{B},\ \theta<0 & (YZ,Z^2,Y^{a-1})\\[2pt]
+ \text{B},\ \theta=0 & (YZ,Z^2,Y^{a-1}-X^{a-2}Z)\\[2pt]
+ \text{B},\ \theta>0 & (YZ,Z^2,Y^a,X^\tau Z),\quad \tau=(n-1)q+2\\[2pt]
+ \text{C} & (XZ,Z^2,Y^a,Y^\tau Z),\quad \tau=a/2 .
+\end{array}
+\]
+Here $\theta=n-1-d$ in B. Set $\tau=0$ in the first three lines.
+Then $\dim_k D_i=1$ for $1\le i\le\tau$ and is zero otherwise.
+In particular $\Phi$ is Cohen--Macaulay exactly when $\tau=0$.
+In type three we have
+\[
+ \Phi\text{ is Cohen--Macaulay}
+ \quad\Longleftrightarrow\quad \m\cap\m^2 S=\m^2
+ \quad\Longleftrightarrow\quad \rho=e-2 .
+\]
+\end{theorem}
+\begin{proof}
+An exponent in $\V(\m K^i)$ represents zero in degree $i$. In A and D
+this gives $Y^{\rho+1}=0$. In B, $c+d,2c-2d\in M$ give $YZ=Z^2=0$.
+The identity $c=(a-1)d+\theta a$ kills $Y^{a-1}$ for $\theta<0$ and
+gives the binomial relation for $\theta=0$. When $\theta>0$,
+$ad\in M$ and $c-(\tau+1)d=\theta(a+qd)\in M$ give the other two
+relations. In C we use $c-2d,2c,ad\in M$ and
+$c+\tau d=(p-1+d)a\in M$.
+
+These relations suffice. In degree $i$ the remaining pure monomials
+are $X^{i-j}Y^j$ with $0\le j\le\min(i,\rho)$, using the binomial
+relation to replace $Y^{a-1}$ at the tie. In B the only possible
+addition is $X^{i-1}Z$ for $i\ge1$, restricted to $i\le\tau$ when
+$\theta>0$. In C it is $Y^{i-1}Z$ for $1\le i\le\tau$. These
+monomials map bijectively to the basis of Theorem~\ref{thm:powers}.
+The torsion assertion now follows by multiplying by powers of $X$.
+When torsion is absent, the normal forms exhibit a free module over
+$k[X]$. Otherwise the last torsion class is killed by the homogeneous
+maximal ideal. This proves the Cohen--Macaulay criterion.
+
+In type three, multiplication by $t^e$ identifies $D_q$ with
+$(\m\cap\m^2 S)/\m^2$, because $t^eK^q=\m$ and $t^eS=\m S$.
+Every positive $\tau$ is at least $q$, so $D_q=0$ detects the vanishing
+of all torsion. The formula for $\rho$ completes the proof.
+\end{proof}
+
+\begin{cor}\label{cor:cones}
+In the four families $\Phi$ is Gorenstein if and only if $r=2$.
+When $r=3$, multiplication by $t^e$ gives exact sequences
+\[
+ 0\longrightarrow D_i\longrightarrow\Phi_i
+ \xrightarrow{\ t^e\ }\F_i\longrightarrow0
+ \qquad(i\ge1).
+\]
+In degree zero the cokernel has dimension $\epsilon$.
+\end{cor}
+\begin{proof}
+Rows A and D give hypersurfaces. For the general two-generator result
+over an infinite residue field see \cite[Proposition~4.6]{CZ}.
+The only Cohen--Macaulay case in type three is B with $\theta\le0$.
+Its reduction by the regular element $X$ has socle basis $Y^{a-2},Z$,
+so it is not Gorenstein.
+
+For the sequences, $t^e\in I$ gives the map, and
+$\m J=t^e\m S$ gives its kernel. The progression classes in
+Corollary~\ref{cor:fil} come from $t^{jd}$. When $t^b$ also occurs
+we are in B, where $b-e=c$ and $t^c\in K^i$ for $i\ge1$. The formula
+in degree zero follows from the same basis.
+\end{proof}
+For the two examples in Figure~\ref{fig:runs}, $\rho=9$ in both
+cases. In B the torsion spans one dimension in each of degrees
+$1$ through $6$. In D the cone is a hypersurface. Thus the filtration
+$\F_i$ can agree in every degree while the fiber cones differ.
+
+\section{The lower bound for multiplicity}\label{sec:boundary}
+
+In this section $q$ may be any finite trace index at least two.
+We retain the notation $I=R:K^q$, $J=\m S$ and
+$\F_i=(IK^i+\m J)/\m J$. The next result gives a second setting in
+which both the type and the equality question are controlled by the
+canonical powers.
+
+\begin{theorem}\label{thm:boundary}
+Suppose $2\le q=\sigma(R)<\infty$. Then
+\[
+ 1\le |(M+\B)\setminus M|\le e-v-1 .
+\]
+In particular $e\ge v+2$. If $e=v+2$, then
+\begin{align*}
+ \rho&=q+2,\qquad \mu_R(K^i)=r-1+\min(i,q+2)\quad(i\ge1),\\
+ \dim_k\F_i&=v-q+\min(i,q+2)\quad(i\ge0).
+\end{align*}
+The fiber cone of $K$ is Cohen--Macaulay. Moreover $r+q\le v+1$, and
+\[
+ r+q=v+1\quad\Longleftrightarrow\quad K^q\cong_R\m
+ \quad\Longleftrightarrow\quad \m=t^eK^q
+ \quad\Longleftrightarrow\quad \m S=t^eS .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Counting decomposable elements.}
+The Ap\'ery set $A=\Ap(H,e)$ has exactly $e-v$ nonzero decomposable
+elements, since the $v-1$ atoms other than $e$ all lie in $A$.
+Write $Z=(M+\B)\setminus M$, which is nonempty by finiteness of $q$.
+Since $e$ is the least element of $I_q+q\B=M$, we have $e\in I_q$.
+For $z=x+\beta\in Z$, where $x\in M$ and $\beta\in\B$, the element
+$e+z=x+(e+\beta)$ is decomposable in $A$. Moreover $F\notin Z$,
+since $F-\beta$ is a gap for every $\beta\in\B$.
+
+The largest element $W=e+F$ of $A$ is also decomposable. In fact,
+extend $z$ to a pseudo-Frobenius number $f=z+h$ with $h\in H$ by
+taking a maximal gap in $z+H$. With $\delta=F-f\in\B$ we have
+\[
+ W=(x+h)+(e+\beta+\delta).
+\]
+The second summand belongs to $M$ since $q\ge2$. This proves the bound.
+
+\emph{The two gaps.}
+Assume now $e=v+2$. The set $Z$ is a singleton $\{f\}$, with
+$f\in\PF(H)$ since every gap in $f+H$ belongs to $Z$. The only
+nonzero decomposable elements of $A$ are $e+f$ and $W$. Put $d=F-f$.
+If a positive $\beta\in\B$ is not pseudo-Frobenius, then
+$x+\beta=f$ for some $x\in M$. The element
+\[
+ W-\beta=x+(e+d)
+\]
+belongs to $A$ and is decomposable and smaller than $W$. Hence
+$W-\beta=e+f$ and $\beta=d$. Such a $\beta$ exists since $Z\ne\varnothing$.
+Consequently $d\notin\PF(H)$ and
+\[
+ \B=\{0,d\}\ \sqcup\ P,\qquad P=\PF(H)\setminus\{f,F\}.
+\]
+Indeed the remaining $r-2$ positive offsets belong to $\PF(H)$,
+and neither $F$ nor $f$ is an offset, since $0,d\notin\PF(H)$.
+
+With $U=R+Rt^d$ and $E=\m:\m$ we have $EK=EU$, so the proof of
+Lemma~\ref{lem:absorb} applies. There is exactly one finite run in
+$M$ with step $d$, ending at $x=f-d$. Write it as
+$\C=\{a,a+d,\ldots,a+qd\}$. Its size is $q+1$ by the trace description
+in Section~\ref{sec:runs}. Its elements are atoms by
+Lemma~\ref{lem:escape}, since all steps in that lemma must be $d$
+by considering each one as the last step. Thus
+\[
+ f=a+(q+1)d,\qquad F=a+(q+2)d,\qquad a-d\notin H.
+\]
+The last assertion uses $a\ne d$ since $d$ is a gap. In particular
+$T_i=M$ for $1\le i\le q$ and $T_i=M\setminus\C$ for $i>q$.
+
+\emph{The two filtrations.}
+Since $\m K^i=\m U^i$, the only new exponent in $\m K$ is $f$.
+Adding another step gives
+$F$ and all larger steps stay in $M$. Thus
+\[
+ \V(\m K)=M\cup\{f\},\qquad
+ \m K^i=J\ (i\ge2),\qquad \V(J)=M\cup\{f,F\}.
+\]
+The two decomposable Ap\'ery elements give $\m^2=t^eJ$, since the
+other elements of $M+M$ belong to $e+M$. Extending this equality
+to $S$ gives $\m J=\m^2$.
+For $0\le i\le q$, the exponent set of $IK^i=IU^i$ consists of all
+infinite runs and the first $i+1$ points of $\C$. Indeed $I$ is an
+$E$-module and its exponents are exactly the starts of intervals
+of size $q+1$. For $i\ge q$ use $IK^i=\m K^{i-q}$. Counting modulo
+$\m^2$ proves the asserted dimensions.
+
+For the powers, recall that $z\in\V(K)$ if and only if $F-z\notin H$.
+This follows by extending a gap to a pseudo-Frobenius number as above,
+and conversely from $\B+H=\V(K)$. If $p\in P$ and $\gamma\in\B$,
+then $p+\gamma\in\V(K)$ unless $p+\gamma=F$. Indeed if
+$F-p-\gamma\in M$, then $F-p\in Z$, forcing $p=d$.
+The exceptional value $F=x+2d$ belongs to $\V(U^2)$.
+It follows that for $i\ge1$
+\[
+ K^i=K+U^i .
+\]
+To see this directly, combine any pair involving a member of $P$
+into a single canonical offset modulo $H$, or replace it by $2d$
+modulo $H$ in the exceptional case. Each operation reduces the number
+of summands or, at the same length, the number from $P$.
+
+For $2\le j\le q+2$, the exponent $jd$ lies outside $\V(K)$ since
+$F-jd\in\C$, whereas $(q+3)d\in\V(K)$ since $a-d\notin H$.
+The exponents $jd$ in this range are outside $\V(J)$ as well, since
+$f=x+d\in\V(K)$ and $F>(q+2)d$. Hence through degree $q+2$
+the minimal generators have exponents $\B$ together with
+$2d,\ldots,id$ in degree $i\ge1$. Indeed none of $\B$ belongs to
+$\V(J)$ and $\m K^i\subseteq J$. The next power adds nothing.
+This gives both $\rho$ and $\mu_R(K^i)$. All these bases remain
+independent modulo $J$, so the fiber cone is free over $k[X]$ by
+the degreewise inclusions, with $X$ as in Section~\ref{sec:fiber}.
+
+Finally, $t^e\m K^q=\m^2$ and $t^eK^q\subseteq\m$. Thus
+$\mu_R(K^q)=r+q-1\le v$, with equality precisely when
+$t^eK^q=\m$, equivalently when $K^q\cong_R\m$. Also $t^eS\subseteq J$
+and $\dim_k S/J=\mu_R(S)=r+q+1$. Comparing with
+$\dim_k S/t^eS=e=v+2$ proves the last equivalence.
+\end{proof}
+
+The proof gives the free decomposition
+\[
+ \Phi\cong k[X]\oplus k[X](-1)^{r-1}
+       \oplus\bigoplus_{j=2}^{q+2}k[X](-j)
+\]
+as graded $k[X]$-modules. Also $\V(K^2)\setminus\V(K)=\{2d,F\}$,
+since $\V(J)\setminus\V(K)=\{F\}$. Here $2d=F-x$ with $x=f-d$
+an atom. Thus these semigroups are
+generalized almost symmetric in the sense of
+D'Anna and Strazzanti \cite[Definition~3.2]{DS}.
+
+\begin{cor}\label{cor:shift}
+Under the hypotheses of Theorem~\ref{thm:boundary} with $e=v+2$,
+if the unique finite run starts at $a>e$, then
+\[
+ v\ge2q+4,\qquad r+q\le v-q-2.
+\]
+In particular equality in $r+q\le v+1$ requires $a=e$.
+\end{cor}
+\begin{proof}
+The run containing $e$ is infinite. The $q+3$ elements
+$e,e+d,\ldots,e+(q+2)d$ and the $q+1$ elements of $\C$ are disjoint.
+Each element except $e$ is a proper summand of $e+f$ or $e+F$.
+Indeed $(e+jd)+(a+(q+1-j)d)=e+f$ for $1\le j\le q+1$, and
+$(e+(q+2)d)+a=e+F$. No nonzero decomposable element of $\Ap(H,e)$
+lies strictly below another in the $H$-order, since the only two
+have difference $d\notin H$. Thus the paired summands are atoms,
+all nonmaximal in $\Ap(H,e)$. The other $r-2$ maximal elements of
+that set are atoms as well. Hence $v\ge2q+4+(r-2)$, as required.
+\end{proof}
+
+\begin{example}[Sharpness in every admissible dimension]\label{ex:sharp}
+Take $q\ge2$, $d\ge1$, $0\le s<d$, $L=s+(q+2)d$ and $e>L$. Put
+\[
+ f=e+L-d,\qquad F=e+L,\qquad
+ H=\{0\}\cup\big([e,\infty)\setminus\{f,F\}\big).
+\]
+Since $F<2e$, this is a semigroup. Its atoms are $H\cap[e,2e-1]$.
+Indeed every larger integer lies in $e+M$ except $e+f,e+F$.
+We have $e+f=(e+1)+(f-1)$ and $e+F=(e+1)+(F-1)$ for $d>1$.
+For $d=1$ retain the first decomposition and use
+$e+F=(e+2)+(F-2)$. Thus $v=e-2$.
+
+The pseudo-Frobenius numbers are $[L+1,e-1]\cup\{f,F\}$, with an
+empty interval allowed. For $1\le z\le L$ one has $F-z\in M$ unless
+$z=d$, in which case $f-d\in M$. Hence
+$\B=\{0,d\}\cup[L+1,e-1]$. All the shifts in the interval preserve
+$M$. There is exactly one finite run with step $d$, from $e+s$
+to $f-d=e+s+qd$. Therefore
+\[
+ \sigma=q,\qquad v+1-r-q=s+(q+2)(d-1).
+\]
+Taking $d=1$ realizes $r+q=v+1$ for every $v\ge q+1$.
+Taking $(d,s)=(2,1)$ realizes $r+q=v-q-2$ for every $v\ge2q+4$.
+For $e\ge L+2$ the generating sets have the form $S(e,L-d,L)$
+in the notation of \cite{BCJ}.
+\end{example}
+
+\begin{example}[Why the multiplicity hypothesis matters]\label{ex:outside}
+For $\langle8,9,10,11,12\rangle$, the gaps above $8$ are $13,14,15$.
+They are the pseudo-Frobenius numbers, so $\B=\{0,1,2\}$.
+Thus $\m=t^8K^2$ and $13\notin H$ gives $\sigma=2$, yet $r+2<v+1$.
+
+Conversely, take $\langle17,18,19,22,23,24\rangle$. Its sums of two
+atoms fill $[34,48]$, and sums of three fill $[51,72]$. Hence the
+positive gaps are $[1,16]$, $[20,21]$, $[25,33]$ and $[49,50]$.
+Testing addition by the six atoms gives $\PF(H)=\{20,21,29,49,50\}$
+and $\B=\{0,1,21,29,30\}$. Both $17,22$ lie in $I_2$, covering
+the two triples of atoms, and $20\notin H$ gives $\sigma=2$.
+Here $r+2=v+1$, but $22\notin17+2\B+H$, so $K^2\not\cong_R\m$.
+\end{example}
+
+\section{An intrinsic test for arithmetic progressions}\label{sec:test}
+
+We return to the filtration in Section~\ref{sec:fil}, now without a
+hypothesis on $\sigma$. Given a one-dimensional Cohen--Macaulay local
+ring with a canonical fractional ideal $R\subseteq K\subseteq\overline R$,
+put $S=R[K]$ and $\n=\Jac(S)$. Consider the two ring conditions
+\begin{equation}\label{eq:aptest}
+ \m S\ \text{is principal},\qquad
+ \m S=\m+\m^2 S+\m\n^v.
+\end{equation}
+The second condition says that $\m$ maps onto the indicated quotient
+of $\m S$. Equivalently $\m S=\m+\m\n^v$, by Nakayama's lemma applied
+over $R$ to $\m S/(\m+\m\n^v)$.
+
+\begin{theorem}[A criterion for Hoang--Matsuoka Question 4.8]\label{thm:ap}
+For a numerical semigroup ring of type $r\ge2$ and multiplicity
+$e>v$, conditions \eqref{eq:aptest} hold if and only if the minimal
+generators of $H$ form an arithmetic progression. In particular the
+criterion applies in type three.
+\end{theorem}
+\begin{proof}
+We can use the normalized monomial $K$. Indeed, if $K'=\alpha K$
+also lies between $R$ and $k[[t]]$, then $\ord_t\alpha=0$,
+$\alpha\in R[K']$ and $\alpha^{-1}\in R[K]$. Each finite intermediate
+ring is local with residue field $k$ and its elements of order zero
+are units. For instance, a series with zero constant term has powers
+eventually in the conductor $t^{F+1}k[[t]]\subset R$, so the geometric
+series gives the needed inverses. It follows that $R[K']=R[K]$.
+
+For an arithmetic progression with step $d$, the canonical formula
+\cite[Lemma~4.1]{HM} gives $\B=\{0,d,\ldots,(r-1)d\}$. Hence
+$S=k[[t^e,t^d]]$ and $\m S=t^eS$. Modulo $t^{2e}S$ and $t^e\n^v$,
+the classes of $t^{e+i d}$ for $0\le i<v$ span, proving
+\eqref{eq:aptest}.
+
+Conversely, $S=k[[t^s:s\in\langle H,\B\rangle]]$ is monomial.
+Since $\m S$ is principal and its least order is $e$, its element
+$t^e$ is a generator. Put $A=S/t^eS$, with maximal ideal
+$\mathfrak r=\n/t^eS$. The dimension of $A$ over $k$ is $e$ by the
+Ap\'ery set of the oversemigroup. Since
+$\m\n^v=(\m S)\n^v=t^e\n^v$, multiplication by $t^e$ identifies
+$A/\mathfrak r^v$ with $\m S/(\m^2S+\m\n^v)$. The second condition
+in \eqref{eq:aptest} therefore gives
+\[
+ \dim_k A/\mathfrak r^v\le\dim_k\m/\m^2=v.
+\]
+As $\dim_k A=e>v$, one has $\mathfrak r^v\ne0$. Each of the first
+$v$ successive quotients of the radical filtration is nonzero by
+Nakayama's lemma, so all have dimension one. In particular
+$\mathfrak r/\mathfrak r^2$ is generated by the class of a single
+monomial $t^d$, since all the ideals in this filtration are monomial.
+It generates $\mathfrak r$ and the classes of $1,t^d,\ldots,t^{(v-1)d}$
+are a basis of $A/\mathfrak r^v$. Surjectivity and monomiality force
+$t^{e+i d}\in\m$ for $0\le i<v$. None belongs to $\m^2$, since their
+classes survive in the displayed quotient. These are all $v$ atoms.
+\end{proof}
+
+The restriction $e>v$ matters. For $H=\langle4,6,7,9\rangle$ of
+type three one has $e=v=4$ and $\m S=\m=t^4 S$
+\cite[Example~4.5]{HM}. Both tests hold although the atoms do not
+form an arithmetic progression.
+
+\appendix
+\section{Exact computations and certificates}\label{sec:checks}
+
+The arguments above are independent of computation. We describe the
+finite checks to make the scope of the evidence precise. All arithmetic
+in the tests is integral. The public repository includes a standalone
+checker and the $174$ certificates from the first row below.
+
+\medskip\noindent\textbf{Census.}
+Starting at $\N$, remove one atom larger than the current Frobenius
+number at a time. This visits each semigroup once, since its unique
+parent is obtained by adjoining its largest gap. If the removed atom
+is $x>e$, the only possible new atom is $x+e$. Indeed a new atom has
+an old decomposition $x+y$, and for $y>e$ one can use
+$e+(x+y-e)$ instead. Removing $e$ is possible only for the ordinary
+semigroup $\{0\}\cup[e,\infty)$. At genus $g\ge1$ one has
+$F\le2g-1$ by pairing integers about $F/2$, and $e\le g+1$.
+All atoms are at most $F+e\le3g$. Thus $128$ bits suffice for
+the gaps and atoms through genus $40$. Colon complements are unions
+of right shifts of the gaps. Trace tests shift the complement of that
+mask to the left, and only bits up to the largest atom matter.
+
+The census included $1{,}998{,}799{,}015$ semigroups of genera zero
+through $40$. We tested the $1{,}998{,}796{,}843$ with $v\ge4$ at
+both $v-2$ and $v-1$. The first row counts those with $\sigma=v-2$.
+\[
+ \begin{array}{@{}lrrrrr@{}}
+ \toprule
+ &\text{A}&\text{B}&\text{C}&\text{D}&\text{Total}\\ \midrule
+ \text{Genus at most }40&81&71&15&7&174\\
+ \text{Parameter grid}&941&93&215&1968&3217\\
+ \bottomrule
+ \end{array}
+\]
+The first row was reproduced by enumerating the parameters under the
+same genus bound. Enumeration by Kunz coordinates confirmed every
+genus through~$18$. The second row uses a
+different sampling rule. In Table~\ref{tab:class} restrict $q$ to $2,\ldots,7$.
+In A take $h,n,s\le7$. In B, C and D take $d\le12$, with $h\le7$ in B,
+$p\le8$ in C and $p,L\le7$ in D. The grid checks $235{,}080$ positive powers including one
+step past stabilization and $33{,}490{,}230$ multiplications by
+degree-one classes in the fiber cone. The rows may overlap.
+
+\medskip\noindent\textbf{Verification.}
+For an exponent set stable under addition of $e$, record its least
+member $w_i$ in each residue $i$. For a finite offset set $D$,
+translation by $D$ and the colon by $D$ have respective minima
+\[
+ \min_{\delta\in D}(w_{i-\delta}+\delta),\qquad
+ \max_{\delta\in D}(w_{i+\delta}-\delta)
+\]
+with subscripts modulo $e$. These formulas test entire infinite
+ideals. We used the checker on $174$ census certificates
+and ten additional illustrative records. It checks closure and descending
+predecessors for the semigroups, then confirms each claimed ideal
+minimum by acceptance at $w_i$ and rejection at $w_i-e$.
+
+Among all semigroups of genus at most $18$, $1{,}080$ have finite
+$\sigma\ge2$. Of these, $425$ have $e=v+2$ and $156$ also attain
+$r+\sigma=v+1$. The tests include six cases of embedding dimension
+three at the multiplicity boundary. A further $1{,}156$ parameter
+choices check Example~\ref{ex:sharp}. We also tested the equality
+and arithmetic progression criteria independently.
+
+\medskip\noindent\textbf{Reproduction.}
+In the public \href{https://github.com/HenryWu0728/math/tree/main/trace-index}{\texttt{trace-index} directory}, use Python~3.9 or later to run\par
+\noindent{\small\texttt{python3 verify\_certificates.py census-certificates.json}}\par
+\noindent The checker reports \texttt{Verified 174 records.} on success.
+It checks individual examples without rerunning the census or the parameter grid.
+
+\medskip\noindent\textbf{AI disclosure.} This research was conducted using OpenAI Codex, which played a substantial role in developing the mathematical arguments, generating proofs, preparing the manuscript, and implementing verification procedures. Independent AI agents performed additional checks. The manuscript has not undergone human peer review.
+
+\phantomsection
+\pdfbookmark[1]{References}{biblio}
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{.42ex}
+\setlength{\parsep}{0pt}
+\bibitem{BCJ}
+O.~P. Bhardwaj, T. Chau and O. Javadekar,
+\emph{Projective monomial curves associated to numerical semigroups
+with multiplicity $e$, width $e-1$, and embedding dimension $e-2$},
+\arxiv{2511.06482}.
+\bibitem{BGS}
+O.~P. Bhardwaj, K. Goel and I. Sengupta,
+\emph{On row-factorization relations of certain numerical semigroups},
+Int. J. Algebra Comput. \textbf{32} (2022), 1275--1305. \arxiv{2105.00383}.
+\bibitem{CZ}
+T. Cortadellas and S. Zarzuela,
+\emph{On the structure of the fiber cone of ideals with analytic spread one},
+J. Algebra \textbf{317} (2007), 759--785. \arxiv{math/0603042}.
+\bibitem{DS}
+M. D'Anna and F. Strazzanti,
+\emph{Almost canonical ideals and GAS numerical semigroups},
+Comm. Algebra \textbf{49} (2021), 3534--3551. \arxiv{2003.13061}.
+\bibitem{HHS}
+J. Herzog, T. Hibi and D.~I. Stamate,
+\emph{Canonical trace ideal and residue for numerical semigroup rings},
+Semigroup Forum \textbf{103} (2021), 550--566. \arxiv{2008.01428}.
+\bibitem{HM}
+L.~T. Hoang and N. Matsuoka,
+\emph{Traces of powers of canonical ideals},
+\arxiv{2610.05150v1} (4 October 2026).
+\bibitem{MS}
+A. Moscariello and F. Strazzanti,
+\emph{Nearly Gorenstein vs almost Gorenstein affine monomial curves},
+Mediterr. J. Math. \textbf{18} (2021), Paper No.~127. \arxiv{2003.05391}.
+\bibitem{PSg}
+D.~P. Patil and I. Sengupta,
+\href{https://doi.org/10.1080/00927879908826778}{\emph{Minimal set of
+generators for the derivation module of certain monomial curves}},
+Comm. Algebra \textbf{27} (1999), 5619--5631.
+\bibitem{PS}
+D.~P. Patil and B. Singh,
+\href{https://doi.org/10.1007/BF02568767}{\emph{Generators for the
+derivation modules and the relation ideals of certain curves}},
+Manuscripta Math. \textbf{68} (1990), 327--335.
+\end{thebibliography}
+\end{document}

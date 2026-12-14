@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{accent}{HTML}{006666}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,
+  pdftitle={A polylogarithmic bound for convex Wigner integrals in four dimensions},
+  pdfsubject={Question 11.4 of Bennett, Gutiérrez, Nakamura and Oliveira in spatial dimension two},
+  pdfkeywords={Wigner distribution, Weyl quantization, convex functions, Flandrin conjecture}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink} Convex Wigner integrals}
+\fancyhead[R]{\small\color{ink} Four-dimensional phase space}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} A polylogarithmic bound for convex\\[3pt]
+  Wigner integrals in four dimensions\par}
+  \vspace{8pt}
+  {\large On Question 11.4 of Bennett, Gutiérrez, Nakamura and Oliveira\par}
+  \vspace{10pt}
+  {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+  {\small Wuhan University\par}
+  \vspace{3pt}
+  {\small 14 December 2026}
+\end{center}
+
+\begin{abstract}
+For a convex body of volume $V$ in four-dimensional phase space,
+we bound the absolute value of the Wigner integral of an $L^2$-normalized
+function by $C\log^6(2+V)$. Integrating first in one momentum
+coordinate reduces the problem to one-dimensional Weyl operators
+with convex phases. We approximate each phase by its tangent planes
+on symmetric sections. Cyclic monotonicity confines the centers of
+competing sections to a strip. Variation of a directional derivative
+then controls the number of sections transverse to the strip, giving
+a Bessel estimate for the input and output wave packets.
+\end{abstract}
+
+\section{The Wigner integral}\label{sec:main}
+
+Write $e(t)=\exp(2\pi i t)$. For $f\in\mathcal S(\mathbb R^2)$ we use
+\[
+ W_f(x,\xi)=\int_{\mathbb R^2} f(x+y/2)\overline{f(x-y/2)}\,e(-\xi\cdot y)\,dy.
+\]
+How fast can the integral of $W_f$ over a convex body grow with its volume?
+For one spatial variable, Delourme, Duyckaerts and Lerner \cite{DDL}
+disproved Flandrin's proposed upper bound with constant one.
+Bennett, Gutiérrez, Nakamura and Oliveira \cite[Theorem~10.1]{BGNO}
+obtained a bound with an arbitrarily small power loss in the area.
+Their Question~11.4 asks about higher spatial dimensions.
+We treat the case of two spatial variables.
+
+\begin{theorem}\label{thm:main}
+For every convex body $K\subset\mathbb R^4$ and every
+$f\in\mathcal S(\mathbb R^2)$,
+\[
+ \left|\int_K W_f(x,\xi)\,dx\,d\xi\right|\lesssim \log^6(2+|K|)\,\|f\|_2^2.
+\]
+\end{theorem}
+
+The absolute value is taken after integration. For each $\varepsilon>0$
+we obtain a bound of $C_\varepsilon(1+|K|)^\varepsilon\|f\|_2^2$.
+For $0<\varepsilon\le1$ we may replace $1+|K|$ by $|K|$.
+Indeed, for $|K|\le1$ use $|W_f|\le4\|f\|_2^2$ by Cauchy--Schwarz
+in $y$. The same argument with two functions gives
+$|W_f-W_g|\le4(\|f\|_2+\|g\|_2)\|f-g\|_2$,
+so the theorem extends to $L^2$ by density.
+
+The obstruction in \cite[Remark~10.2]{BGNO} already occurs for a ball.
+Its planar section indicators fail to have the Sobolev regularity
+required by the direct extension of the one-variable argument.
+We retain the oscillation of one frequency integral instead.
+The resulting planar estimate, Theorem~\ref{thm:phase}, uses
+only convexity and size bounds on the phase and its domain.
+
+The proof uses the geometry of two-dimensional phase space after
+slicing. In particular, the area of a triangle of patch centers
+can be recovered from the same alternating form that describes the
+frequency shifts. This identity enters the counting argument in
+Section~\ref{sec:count}.
+
+\newpage
+\section{Reduction to a planar Weyl estimate}\label{sec:slice}
+In the plane write $z=(q,p)$ and $J(q,p)=(-p,q)$. The constants in $\lesssim$ are independent of the body, phase and scale. Auxiliary bounds may depend on fixed cutoffs. Use the one-dimensional Weyl convention
+\[
+ A_b u(t)=\iint e((t-s)p)b((t+s)/2,p)u(s)\,ds\,dp .
+\]
+For the bounded, compactly supported symbols used here, its operator norm is at most $\|b\|_2$ by Plancherel in the difference variable and the unit Jacobian of the midpoint and difference coordinates. It is also at most $2\|b\|_1$, by changing to the midpoint and using the isometry of modulated reflections.
+
+\begin{theorem}[Planar phase estimate]\label{thm:phase}
+Suppose $R\ge2$, $D\subset[-R,R]^2$ is open and convex, and $\phi:D\to\mathbb R$ is convex with $|\phi|\le R$. Then
+\[
+ \|A_{1_D e(\phi)}\|_{2\to2}\lesssim \log^5(2+R). \tag{1}
+\]
+\end{theorem}
+
+Taking adjoints gives the same estimate for concave phases.
+Sections~\ref{sec:sections}--\ref{sec:kernel} prove Theorem~\ref{thm:phase}.
+In Section~\ref{sec:sections} we group the patches by height and two
+length scales. Lemma~\ref{lem:count} controls the directions of patches
+with nearby input or output frequencies. We use this fact twice,
+once on each side of the Weyl kernel.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Theorem~\ref{thm:phase}]
+\textbf{Normalization.} Up to translation and a linear symplectic transformation, we may suppose that
+\[
+ |x_j|, |\xi_j|\le R_j,\qquad R_1\ge R_2>0,\qquad R_1^2 R_2^2\lesssim V=|K|.
+\]
+The zero-volume case is immediate. For positive volume choose a maximal volume simplex in $K$ with edge matrix $P$ from one vertex. Replacing any other vertex by a point of $K$ shows by determinants that $K$ lies in the translated $P[-1,1]^4$. In paired coordinates let $J_4$ be block diagonal with two copies of $J$. An orthogonal change $O$ puts $P^tJ_4 P$ in blocks $d_jJ$ with $d_1\ge d_2>0$. This follows by taking a unit eigenvector of the negative square of the skew matrix and its normalized image, then using the orthogonal complement. Thus $PO\operatorname{diag}(d_j^{-1/2} I_2)$ is symplectic. Take $R_j=2\sqrt{d_j}$, since the cube lies in the ball of radius two and $d_1d_2=|\det P|\le 24V$.
+
+\textbf{Covariance.} Phase-space translations come from translation and modulation of $f$. The linear covariance used here follows by substitution for $L^2$-normalized changes of variables and multiplication by $e(x^t C x/2)$, $C$ symmetric, and by Fourier inversion for the Fourier transform. These realize $(x,\xi)\mapsto (A x,A^{-t}\xi)$, lower symmetric shears and the quarter turn up to sign. They generate the symplectic group. In position-first block order, write a symplectic matrix as
+\[
+ S=\begin{pmatrix} A & B\\ C & D\end{pmatrix}.
+\]
+The matrix $A+iC$ is invertible since its Gram matrix is $A^tA+C^tC>0$. Upper shears follow by conjugating the lower ones by the quarter turn. A left upper scalar shear therefore makes $A$ invertible by choosing a real $t$ with $\det(A+tC)\ne0$. With $A$ invertible, block elimination gives
+\[
+ S=\begin{pmatrix} I&0\\ CA^{-1}&I\end{pmatrix}
+   \begin{pmatrix} A&0\\ 0&A^{-t}\end{pmatrix}
+   \begin{pmatrix} I&A^{-1}B\\ 0&I\end{pmatrix}.
+\]
+The two shear blocks are symmetric by symplecticity. All operations preserve the Schwartz class, the norm and phase-space volume.
+
+\newpage
+\textbf{Slicing.} Write $t=x_1-y_1/2$ and $s=x_1+y_1/2$ for the first spatial coordinates of the conjugated and unconjugated factors, $d=t-s$, $m=(t+s)/2$, and $z=(x_2,\xi_2)$. At fixed $m$, the first momentum runs over an interval $[l_m(z),u_m(z)]$ on a convex planar domain $D_m$. Its lower endpoint is convex and its upper endpoint concave by convexity of $K$. We take the interior of the projection as $D_m$ and ignore null boundaries and empty or zero-area sections. Integration in that momentum gives a symbol
+\[
+ b_{m,d}(z)=1_{D_m}(z)\int_{l_m(z)}^{u_m(z)}e(d p)\,dp .
+\]
+In fact, writing $f_s=f(s,\cdot)$, Fubini gives
+\[
+  \int_K W_f=\iint_{\mathbb R^2}
+   \langle A_{b_{m,d}} f_s,f_t\rangle\,ds\,dt ,
+\]
+where the inner product is linear in its first entry.
+The symbol vanishes for $|m|>R_1$. The elementary bounds give
+\[
+ \|A_{b_{m,d}}\|\lesssim R_2^2\min(R_1,1/|d|).
+\]
+For $d\ne0$ the symbol has the exact expression
+\[
+ b_{m,d}=\frac{1_{D_m}}{2\pi i d}\big[e(d u_m)-e(d l_m)\big].
+\]
+Applying Theorem~\ref{thm:phase} and its concave counterpart gives
+\[
+ \|A_{b_{m,d}}\|\lesssim |d|^{-1}\log^5(2+R_2+R_1|d|)
+\]
+with $R=2+R_2+R_1|d|$.
+
+\textbf{Schur's test.} For fixed $t$ the allowed $s$ lie in an interval of length at most $4R_1$, and the reverse bound holds too. If $R_2<1$ the elementary row and column integrals are $O(R_2^2[1+\log(1+R_1^2)])=O(1+\log(2+V))$ since $r\log(1/r)$ is bounded for $0<r<1$.
+
+If $R_2\ge1$, use the elementary bound for $|d|\le (R_1 R_2^2)^{-1}$. Up to $4R_1$ integrate the endpoint bound, using $R_1^2\lesssim V$ and $R_1^2R_2^2\lesssim V$. Beyond that, each shell $2^kR_1<|d|\le 2^{k+1}R_1$, $k\ge2$, contributes at most $C2^{-k}(k+\log(2+V))^5$ by the interval length. This gives row and column integrals $O(\log^6(2+V))$. Schur's test applied to the scalar norms with input $\|f(s,\cdot)\|_2$ finishes the reduction.
+\end{proof}
+
+\section{Symmetric sections and affine approximation}\label{sec:sections}
+
+We now work towards Theorem~\ref{thm:phase}. The goal of this section
+is to write the symbol as a sum of smooth localized amplitudes times
+linear phases, up to an error bounded in $L^2$.
+The empty domain is trivial. We may work with a smooth convex phase on $D$. For the general case take an interior point, shrink the argument toward it by a factor tending to one, and convolve at a sufficiently small radius tending to zero. The shrunken domain has positive distance to the boundary, by convexity and an interior ball. These phases are smooth, convex, bounded by $R$ and converge pointwise on $D$ by interior continuity. The Hilbert--Schmidt bound passes the result to the limit.
+
+Write $g_z=\nabla\phi(z)$, $\ell_z(v)=\phi(z)+g_z\cdot(v-z)$, and $F_z=\phi-\ell_z$, taking value $+\infty$ outside $D$. For $0<h\le1$ let
+\[
+ S_h(z)=\{v:F_z(z+v)<h,\ F_z(z-v)<h\}.
+\]
+This is an open bounded symmetric convex neighborhood of zero. If $v\in cS_h(z)$, $0<c<1$, then $F_z(z+v)\le ch$. The following comparisons use only convexity.
+
+\begin{lemma}[Comparison of sections]\label{lem:sections}
+If $z'\in z+\tfrac14 S_h(z)$, then
+$\tfrac18 S_h(z)\subset S_h(z')\subset 4S_h(z)$ and
+\[
+ \sup_{v\in S_h(z)} |(g_{z'}-g_z)\cdot v|\le 2h .
+\]
+\end{lemma}
+\begin{proof}
+Test the supporting plane of $F_z$ at $z'$ on $z'\pm v/2$. This gives the gradient bound and inclusion of a small multiple of $S_h(z)$ in $S_h(z')$, since $F_{z'}(z'\pm v/2)\le 2h$ and one may contract by a factor of four. Conversely for $v\in S_h(z')$, the sum of $F_z(z'\pm v)$ is less than $2h+2F_z(z')\le 5h/2$. Both summands are nonnegative. Average each point with $2z-z'$ and then contract toward $z$ to get $v/4\in S_h(z)$.
+\end{proof}
+
+We have $S_h(z)\subset S_{2h}(z)\subset 2S_h(z)$ by convexity, where the definition also makes sense at $2h$. Thus sets $z+c S_h(z)$ with $0<c\le1/4$ that intersect at the same or adjacent levels have comparable shapes, by comparison at the intersection point. Their tangent planes differ by $O(h)$ there, and their gradient difference tested on either shape is $O(h)$.
+
+\subsection{A partition at each height}
+Choose a closed inner set $E=\{z\in D:\operatorname{dist}(z,D^c)\ge R^{-4}\}$. The area left out is $O(R^{-3})$. For instance a point within distance $\rho$ of the boundary has distance at most $2\rho$ to an endpoint of a horizontal or vertical chord through it, using a supporting line at a nearest boundary point and the larger normal component. Integrate over the other coordinate. An empty $E$ is therefore harmless.
+
+Use levels $h=1,1/2,\ldots,2^{-j_*}$ with $R^{-2}/2<2^{-j_*}\le R^{-2}$. For centers in $E$ all axis lengths of the sections are bounded above and below by fixed powers of $R$ up to constants. In fact $S_h(z)$ lies in a disk of radius $3R$ and contains a disk of radius $c h R^{-5}$ by the bound on $\phi$ and convexity on the ball of radius $R^{-4}$.
+
+At each level take a maximal disjoint family of sufficiently small homothets $z_i+\delta S_h(z_i)$ with centers in $E$. It is finite by the size bounds. Its fixed enlargements to $z_i+C\delta S_h(z_i)$ cover $E$ by the comparisons above, with $C$ absolute. Use nonnegative smooth cutoffs supported on slightly larger homothets, equal to one on this cover and with uniformly bounded derivatives in coordinates of the corresponding section. Throughout, $\delta$ is chosen sufficiently small that all these supports are within $z_i+\tfrac1{16} S_h(z_i)$. Such cutoffs follow by enclosing and inscribing comparable ellipses. One elementary construction takes two vectors in the closure of the symmetric section maximizing their absolute determinant. In this basis the section is between the open unit diamond and the closed unit square, so the image of the unit disk works up to fixed factors.
+
+The supports have bounded overlap, and each meets boundedly many at the same or an adjacent level. Indeed all meeting shapes are comparable and their disjoint smaller copies at a given level fit into one fixed enlargement. Divide the cutoffs by their sum where it is at least one, using globally a smooth function of the sum equal to its reciprocal there and bounded with bounded derivatives near zero. Denote the resulting weights by $\theta_{hi}$. They sum to one on $E$, are bounded in sum of absolute values everywhere and still have the indicated derivative bounds by comparability.
+
+\subsection{Differences between adjacent heights}
+Set $P_h=\sum_i \theta_{hi}e(\ell_{z_i})$. On $E$, $P_h=e(\phi)+O(h)$. Use $P_1$ and at each finer level use the sum
+\[
+ \sum_{i,j}\theta_{hi}\theta_{2h,j}
+       [e(\ell_{z_i})-e(\ell_{z_j})] , \tag{2}
+\]
+where $j$ indexes the coarser family.
+\newpage
+On $E$ this telescopes to $P_{2^{-j_*}}$. Off $E$ the resulting sum vanishes outside $D$ and is $O(1)$ inside, since each level (2) is $O(h)$ by the tangent plane comparison. The $L^2$ error is $O(R^{-2}|D|^{1/2})=O(R^{-1})$ on $E$ and
+$O(R^{-3/2})$ on $D\setminus E$. Thus its Weyl operator has bounded norm. Each finer center in (2), after summing over its neighbors, contributes
+\[
+ h e(\ell_{z_i})\,\beta_i,
+\]
+where $\beta_i$ has uniformly bounded derivatives of all fixed orders in section coordinates. Indeed after removing the finer exponential, the difference divided by $h$ has these bounds by the affine comparisons on the overlap. The same description applies at $h=1$.
+
+\subsection{Rectangular coordinates and subdivision}
+Separate the sections by the dyadic sizes $L_0,w$ of the long and short semiaxes of the comparable ellipses, taking $L_0\ge w$. There are $O(\log^2(2+R))$ groups per height. Split each in two according to whether the long axes are closer to horizontal or vertical. A quarter turn in the second case is allowed by Fourier covariance. Write $s_i$ for the slope of a long axis, so $|s_i|\le1$. In the coordinates $(q,p-s_i q)$ the section is between two fixed multiples of an axis-parallel box of half sides $L_0,w$. This follows by resolving the long and short unit vectors in these coordinates, since the horizontal component of the long unit vector has magnitude at least $1/\sqrt2$.
+
+Put
+\[
+ L=\min(L_0,1/w),\quad a=Lw,\qquad T=1/w,\quad W=1/L,\quad B=TW=1/a.
+\]
+If $L<L_0$, subdivide along the $q$ coordinate with a smooth translated partition of unity of spacing $cL$ and support radius $2cL$, where $c$ is a sufficiently small absolute constant. Use centers on the long axis through the parent center, at these spaced $q$ coordinates, retaining only pieces meeting the cutoff support. Use the \emph{vertical} direction as the other coordinate even when $L<w$. The centers lie within the quarter sections of the parents by the small initial cutoffs (take $\delta$ and $c$ small relative to the box comparison constants). If $L=L_0$, retain the parent center.
+
+Reindex the pieces by $i$ and take $z_i=(q_i,p_i)$ and $g_i=\nabla\phi(z_i)$ at their actual centers. The symbols have the form
+\[
+ b_i(q,p)=h e(g_i\cdot(q,p))\,
+  \gamma_i\left(\frac{q-q_i}{L},\frac{p-p_i-s_i(q-q_i)}{w}\right), \tag{3}
+\]
+where all $\gamma_i$ have fixed bounded support and uniform bounds on every fixed derivative. Indeed, replacing the parent affine phase by the center gradient only adds a constant and a linear phase whose oscillation in the parent coordinates is $O(h)$ by Section~\ref{sec:sections}.
+
+Here are the properties of this group used below.
+
+\noindent (i) The small cores
+\[
+ |q-q_i|<c_0 L,\qquad |p-p_i-s_i(q-q_i)|<c_0 w
+\]
+have bounded overlap. They fit inside the parent quarter sections for small $c_0$, with bounded overlap within each parent by the spacing. The parent quarter sections have bounded overlap by comparison and packing as in Section~\ref{sec:sections}.
+
+\noindent (ii) The symmetric section $S_h(z_i)$ contains the centered core shape and is contained in
+\[
+ |v_q|\le C L_0,\qquad |v_p-s_i v_q|\le C w . \tag{4}
+\]
+This follows from the parent comparison. We can and do take the core sufficiently small to give $0\le F_{z_i}\le h/16$ there, even on twice the core.
+
+\newpage
+\section{Counting directions by convexity}\label{sec:count}
+
+The two shifts below describe the output and input in (9). Fix one sign throughout and set
+\[
+ u_i=z_i\pm Jg_i/2,\qquad x_i=u_{i,q}/T,\qquad
+ r_i=s_i T/W,\qquad b_i^*=u_{i,p}/W-r_i(x_i-x_0).
+\]
+Here $b_i^*$ is the frequency at reference time $x_0$ on the line of slope $r_i$ through the normalized endpoint $(x_i,u_{i,p}/W)$. Put $N=1/(ah)$.
+
+\begin{lemma}[Counting directions]\label{lem:count}
+Fix $D_0\ge1$. Suppose $|x_i-x_0|\le P$, $P\ge1$, and $r_i,b_i^*$ each range over intervals of length at most $D_0 M$, $M\ge1$. For $M=1$ there are at most $C(1+P)^C N$ indices. For general $M$, with at most $C(1+P)^C N$ exceptions all $r_i$ lie in a single interval of length $M/2$. Constants may depend on $D_0$.
+\end{lemma}
+\begin{proof}
+Let $r_0,b_0$ be the two interval centers. Transform the plane by
+\[
+ (q,p)\longmapsto
+ \left(\frac qT-x_0,\frac{p/W-b_0-r_0(q/T-x_0)}M\right).
+\]
+Denote the affine map by $U$ with linear part $A$ and determinant $a/M$. Put $Z_i=Uz_i$, $U_i=Uu_i$, $\psi=(a/M)(\phi\circ U^{-1})$, $G_i=\nabla\psi(Z_i)$, $H=ah/M$. Since $A J=(\det A) J A^{-t}$,
+\[
+ U_i=Z_i\pm JG_i/2,\qquad |U_i|\le C_{D_0}(1+P)=:Q.
+\]
+The cores now have horizontal half size $c_0 a$ and vertical half size $c_0 a/M$ in coordinates sheared by $\sigma_i=(r_i-r_0)/M$, where $|\sigma_i|\le D_0$. The symmetric sections at height $H$ satisfy
+\[
+ |v_p-\sigma_i v_q|\le C a/M \tag{5}
+\]
+and for $M=1$, $L=L_0$ they also have $|v_q|\le C a$. These follow from (4). The error above the supporting plane at $Z_i$ is at most $H/16$ on twice the core.
+
+For any triangle of centers, summing the three supporting-plane inequalities cyclically gives
+$\sum_{i=1}^3 G_i\cdot(Z_{i+1}-Z_i)\le0$ with $Z_4=Z_1$.
+Substitute $G_i=\pm 2J(Z_i-U_i)$ with the common sign and use the
+reverse cycle as well. We obtain
+\[
+ 2\,\mathrm{Area}(\triangle Z_1Z_2Z_3)
+ =\left|\sum_{i=1}^3 JZ_i\cdot Z_{i+1}\right|
+ \le Q\sum_{i=1}^3 |Z_{i+1}-Z_i|.
+\]
+Taking a diameter pair as base bounds every altitude to that base
+by $3Q$. Hence all $Z_i$ lie in a strip of width at most $6Q$
+parallel to a unit vector $e_0$. For coincident centers use any
+direction. By the formula for $G_i$, the numbers $G_i\cdot e_0$
+lie in an interval of length $O(Q)$. Subtract a common affine
+function from $\psi$ so that these components are bounded by $C Q$.
+This leaves all deviations from supporting planes unchanged.
+
+Fix a small constant $\kappa>0$ depending only on $D_0$. Count first the indices for which
+\[
+ |e_{0,p}-\sigma_i e_{0,q}|\ge\kappa . \tag{6}
+\]
+By (5) the symmetric section in direction $e_0$ has radius at most $C_\kappa a/M$. The projection of the half core perpendicular to $e_0$ has length at least $c_\kappa a$, since its long vector is proportional to $(1,\sigma_i)$. In the case $M=1$, $L=L_0$, both conclusions hold for \emph{every} index without (6), by the additional horizontal bound and an inscribed disk.
+
+\textbf{Variation on a line.} On a line parallel to $e_0$ meeting the half core, choose a point $y$ in that intersection. Let $F$ be the deviation from the supporting plane of $\psi$ at $Z_i$, extended by $+\infty$ outside the transformed domain. For $d=C'_{\kappa}a/M$ exceeding twice the radius bound, $\max_{\pm}F(y\pm d e_0)\ge H$. Otherwise averaging each point with $2Z_i-y$ would place $\pm (d/2)e_0$ inside the symmetric section. Since $0\le F(y)\le H/16$, the two secant slopes, when finite, differ by at least $7H/(8d)$.
+
+\newpage
+On this line take the nondecreasing directional derivative of $\psi$, extended by $-\infty$ to the left of its domain interval and $+\infty$ to the right, and clip to $[-C'(Q+1),C'(Q+1)]$. The slope of the supporting plane at $Z_i$ in this direction is bounded by $C Q$. Relative to this slope the right secant is at least $-H/(16d)$, the left secant at most $H/(16d)$, and one of these improves to $\ge 15H/(16d)$ on the right or $\le-15H/(16d)$ on the left. The same inequalities hold for the derivatives at the respective outer ends by convexity, including infinite ends. As $H/d\lesssim h\le1$, a sufficiently large absolute clipping constant preserves a difference $\gtrsim_\kappa h$.
+
+The intervals of radius $d$ so obtained have bounded overlap on this line. Indeed, each $y$ is surrounded in its core by an interval of radius $c a/M$, and the cores have bounded overlap. Integrating the variation of the clipped monotone derivative, or summing its increments over boundedly overlapping intervals, gives at most $C_\kappa (Q+1)/h$ such indices on the line. Their half cores project into an interval of length $O(Q+1)$ perpendicular to the line. Integrating the count in that coordinate and using the lower projection length gives at most
+\[
+ C_\kappa (Q+1)^2/(ah)
+\]
+indices. The other indices lie in a slope interval of length at most $M/2$, since failure of (6) requires $|e_{0,q}|$ bounded below in terms of $D_0$ and $\kappa$ can be chosen sufficiently small. Indeed, $1\le(1+D_0)|e_{0,q}|+\kappa$ in this case, so $\kappa\le1/(5+4D_0)$ suffices.
+
+\textbf{Subdivided sections at unit scale.} It remains to count all indices for $M=1$ in the subdivided case $a=1$. Return to $\psi$ before the affine subtraction. The map $Z\mapsto Z\pm J\nabla\psi(Z)/2$ is injective. Indeed equality of images forces the gradient difference to be perpendicular to the point difference. Both supporting inequalities must then be equalities, so differentiability gives the same gradient at both points and hence equal points. The Jacobian determinant is $1+\det(\nabla^2\psi)/4\ge1$. Each half core has area bounded below and its image lies in a disk of radius $O(Q+1)$ about zero, since the gradient varies by $O(H)$ there by the section comparison or by testing on a fixed disk in the core. Bounded overlap and change of variables now give $O((Q+1)^2)$ indices. \end{proof}
+
+\section{A Bessel estimate for both endpoint families}\label{sec:bessel}
+
+\begin{lemma}\label{lem:bessel}
+Continue with one group and one sign. Restrict to $|x_i-x_0|\le P$ as in Lemma~\ref{lem:count}. Suppose $v_i$ are arbitrary smooth functions supported in $|X|\le C_0$ with
+\[
+ \|v_i^{(j)}\|_2\le B^j,\qquad 0\le j\le 6.
+\]
+Then
+\[
+ \left\|\sum_i c_i e\left(B(b_i^* X+r_i X^2/2)\right)v_i(X)\right\|_2
+ \lesssim (1+P)^C\sqrt N\log(2+R)\|c\|_{\ell^2}. \tag{7}
+\]
+Here $C_0$ is any fixed support constant.
+\end{lemma}
+
+\begin{proof}
+The slopes satisfy $|r_i|\le T/W=L/w\lesssim R^C$ by Section~\ref{sec:sections}.
+Write $A_*$ for the synthesis norm on the left for the actual fixed packets. This norm is finite since there are finitely many packets. It also bounds the norm on any subset. Put $N'=C(1+P)^C N$ with constants sufficient for the boxes below. Expand the squared norm into ordered pairs. Use the following disjoint partition of slope pairs, with half-open intervals.
+
+\par\noindent$\bullet$\enspace Take first pairs in equal or neighboring unit intervals.
+\par\noindent$\bullet$\enspace Otherwise take the largest dyadic length $M\ge1$ for which the two dyadic intervals of length $M$ containing the slopes are nonadjacent and distinct. Their parents are neighbors. The slope difference has size between $M$ and $4M$.
+
+In the first case set $M=1$ and keep this case separate. There are $O(\log(2+R))$ scales, with a bounded number of partner intervals per interval at each scale. Partition the intercepts into intervals of length $M$ too. Each pair of resulting boxes under consideration contributes a complete product of two index sets.
+
+For intercept intervals whose indices differ by at most a sufficiently large fixed constant (depending on $C_0$), the boxes fit together in a box of side $D_0 M$ with fixed $D_0$. In the unit case the count is at most $N'$. In the separated case at least one of the two boxes contains at most $N'$ indices, since the interval of length $M/2$ in Lemma~\ref{lem:count} cannot meet both slope intervals. The synthesis norm on that box is at most $\sqrt{N'}$ by Cauchy--Schwarz. The other norm is at most $A_*$. Writing $c_I$ for the coefficients in box $I$ and $I\sim J$ for such pairs, we bound their total contribution by
+\[
+  \sqrt{N'} A_* \sum_{I\sim J}\|c_I\|_2\|c_J\|_2
+  \lesssim \sqrt{N'} A_*\|c\|_2^2,
+\]
+since each box has boundedly many partners.
+
+For the other intercept pairs, $|\Delta b^*|\gtrsim M$ and $|\Delta b^*+X\Delta r|\ge |\Delta b^*|/2$ on the support. Six integrations by parts give absolute inner product at most $C|\Delta b^*|^{-6}$. Indeed the product amplitude has $j$th derivative bounded in $L^1$ by $C_j B^j$, and each application of the integration-by-parts operator contributes $(B|\Delta b^*|)^{-1}$ with derivatives of the normalized inverse phase derivative uniformly bounded, since $|\Delta r|\lesssim M$. In any unit intercept interval the partner slopes fit in $O(M)$ unit intervals, each unit box containing at most $N'$ indices. The absolute row and column sums at this scale are $O(N' M^{-4})$. Schur's test and summation now give
+\[
+ A_*^2\lesssim N'+\log(2+R)\sqrt{N'} A_*,
+\]
+which proves (7). The estimate also holds for compactly supported Sobolev functions with these derivative bounds by approximation.
+\end{proof}
+
+\section{Reconstruction of the Weyl operator}\label{sec:kernel}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+We prove for the group (3) that
+\[
+ \left\|\sum_i A_{b_i}\right\|\lesssim \log^2(2+R). \tag{8}
+\]
+Use the unitary rescaling $u(t)\mapsto T^{1/2}u(TX)$. Denote the endpoints $z_i\pm Jg_i/2$ by $(t_i^\pm,\eta_i^\pm)$ in the original plane, with plus for output and minus for input. Write $x_i^\pm=t_i^\pm/T$. In scaled output and input coordinates $X,Y$, let $X'=X-x_i^+$, $Y'=Y-x_i^-$. Define the unit modulus factors
+\[
+ C_i^\pm(X)=e\left(T\eta_i^\pm(X-x_i^\pm)+s_i T^2 (X-x_i^\pm)^2/2\right).
+\]
+The rescaled kernel is, up to a constant of modulus one,
+\[
+ C_i^+(X)\,\overline{C_i^-(Y)}\,
+ h\, k_i\left(\frac{X'+Y'}{2a}, X'-Y'\right),
+ \qquad k_i(v,d)=\int e(d\rho)\gamma_i(v,\rho)\,d\rho . \tag{9}
+\]
+In fact put $p=p_i+s_i((t+s)/2-q_i)+w\rho$ in the Weyl formula. The coefficient of $p$ in the phase is $t-s+g_{i,p}=T(X'-Y')$. The midpoint shift is $T(X'+Y')/2$. This gives (9), including the factor $Tw=1$. The functions $k_i$ have uniformly bounded first-variable support and rapid second-variable decay with all derivatives.
+
+Choose $\chi\in C^\infty_c(\mathbb R)$ whose integer translates sum to one.
+Localize the residual kernel by the factors $\chi(X'-n)\chi(Y'-m)$, summed over $n,m\in\mathbb Z$. After removing both phase factors denote the localized operator by $D_{i,n,m}$. Set $\mathcal L=(1-B^{-2}\partial_X^2)^3$. For every fixed~$j$,
+\[
+ \|\mathcal L D_{i,n,m}\mathcal L\|_{2\to2}
+ \lesssim_j a h (1+|n|+|m|)^{-j}. \tag{10}
+\]
+Indeed the differentiated kernel, with input derivatives transferred by integration by parts, is bounded by $C_j h(1+|n|+|m|)^{-j}$. Each derivative costs at most $O(B)$ before normalization. On support $|X'+Y'|\lesssim a$, so $1+|X'-Y'|$ controls $1+|n|+|m|$. Each row and column has support length $O(a)$, proving (10).
+
+Let $\widetilde\chi$ be a fixed real smooth compactly supported function equal to one on the support of $\chi$. For either sign and any integer $n$ put
+\[
+ E_{i,n}^\pm u=\mathcal L^{-1}
+ \left[\widetilde\chi(\cdot-x_i^\pm-n)\overline{C_i^\pm}\,u\right].
+\]
+The localized dual estimate from Lemma~\ref{lem:bessel} is
+\[
+ \sum_i\|E_{i,n}^\pm u\|_2^2
+ \lesssim (1+|n|)^C N\log^2(2+R)\|u\|_2^2 . \tag{11}
+\]
+To estimate the adjoint sum, group indices by $k=\lfloor x_i^\pm\rfloor$ and translate the common time origin to $x_0=k+n$. The outputs of different groups have bounded overlap. In each group the adjoint applied to $v_i$ is $C_i^\pm$ times the translated cutoff times $\mathcal L^{-1}v_i$. The last two factors together, after translation, have fixed compact support and derivative norms at most $C B^j\|v_i\|_2$ through order six by Plancherel. The translated phase agrees up to a constant with that of (7), since $B=TW$ and $r_i=s_i T/W$. Take $P=1+|n|$, apply (7) after normalizing by $C\|v_i\|_2$ for nonzero inputs, and sum the squared estimates. This proves (11).
+
+Insert the extra cutoffs on the input and output of (9), where they are one on the respective supports for fixed $n,m$. The absolute bilinear form at these offsets is bounded using (10) by
+\[
+ C_j ah(1+|n|+|m|)^{-j}
+ \sum_i \|E_{i,m}^- u\|_2\,\|E_{i,n}^+ v\|_2 .
+\]
+This follows from $D_{i,n,m}=\mathcal L^{-1}(\mathcal L D_{i,n,m}\mathcal L)\mathcal L^{-1}$, first on smooth functions and then by boundedness. Apply Cauchy--Schwarz and (11). Since $ahN=1$, summing the offsets for sufficiently large $j$ gives (8).
+
+There are $O(\log(2+R))$ heights, $O(\log^2(2+R))$ size pairs per height
+and two axis choices. Adding (8) over these groups and including the
+bounded error from Section~\ref{sec:sections} proves (1).
+\end{proof}
+
+\medskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to developing the arguments,
+writing the proofs and preparing the manuscript. Separate Codex instances
+reviewed the mathematical arguments. The manuscript has not undergone
+human peer review.
+
+\begin{thebibliography}{BGNO}
+\small
+\bibitem[BGNO]{BGNO} J. Bennett, S. Gutiérrez, S. Nakamura and I. Oliveira,
+\href{https://doi.org/10.1017/fms.2025.10127}{A phase-space approach to weighted Fourier extension inequalities},
+\emph{Forum Math. Sigma} \textbf{13} (2025), e181.
+\bibitem[DDL]{DDL} B. Delourme, T. Duyckaerts and N. Lerner,
+\href{https://arxiv.org/abs/1901.07262}{On integrals over a convex set of the Wigner distribution},
+arXiv:1901.07262 (2019).
+\end{thebibliography}
+\end{document}

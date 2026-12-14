@@ -1,19 +1,42 @@
 # Mathematics
 
-[![TypeBound Lean, certificates and files](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
+[![LaTeX builds, TypeBound Lean, certificates and files](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
 
 Four research manuscripts on harmonic analysis, algebraic geometry and numerical semigroups.
 
 ## Manuscript directory
 
-| Problem | Manuscript | Proof and verification |
-| --- | --- | --- |
-| [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | Theorem 1.1 · Counting directions in §4 |
-| [Brevik–Nollet 5.1](multiple-curve/) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | Theorem 1.1 · Direct descent argument in §5 |
-| [Bhardwaj–Cisto 3.5](type-bound/) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [Lean 4.19.0 proof](type-bound/TypeBound.lean) |
-| [Hoang–Matsuoka 4.7](trace-index/) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [174 certificates](trace-index/census-certificates.json) · [Python 3.9+ checker](trace-index/verify_certificates.py) |
+| Problem | Manuscript | LaTeX source | Proof and verification |
+| --- | --- | --- | --- |
+| [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | [TeX](flandrin-wigner/flandrin-wigner.tex) | Theorem 1.1 · Counting directions in §4 |
+| [Brevik–Nollet 5.1](multiple-curve/) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | [TeX](multiple-curve/multiple-curve.tex) | Theorem 1.1 · Direct descent argument in §5 |
+| [Bhardwaj–Cisto 3.5](type-bound/) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [TeX](type-bound/type-bound.tex) · [Figure](type-bound/figures/genus8.pdf) | [Lean 4.19.0 proof](type-bound/TypeBound.lean) |
+| [Hoang–Matsuoka 4.7](trace-index/) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [TeX](trace-index/trace-index.tex) · [Figure](trace-index/runs.pdf) | [174 certificates](trace-index/census-certificates.json) · [Python 3.9+ checker](trace-index/verify_certificates.py) |
 
-The problem links open the project folders. The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) lists checksums for the manuscripts and verification files.
+The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) covers the manuscripts, sources, figures and verification files.
+
+## Rebuild a manuscript
+
+Each paper has one TeX file with an embedded bibliography. Keep [genus8.pdf](type-bound/figures/genus8.pdf) in `type-bound/figures/` and [runs.pdf](trace-index/runs.pdf) beside `trace-index.tex`. The other two papers need no external figures.
+
+With pdfLaTeX installed, set `paper` to the folder name and run the following in Bash. Three passes resolve cross-references. The output goes to a temporary directory.
+
+~~~sh
+paper=type-bound
+out=$(mktemp -d)
+(
+  set -e
+  cd "$paper"
+  for pass in 1 2 3; do
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$out" "$paper.tex"
+  done
+  echo "$out/$paper.pdf"
+)
+~~~
+
+The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamps can change the PDF bytes. To check the distributed files, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS.
+
+The [workflow](.github/workflows/verify.yml) lists the Ubuntu packages and compiles all four sources on pushes and pull requests. It also checks file hashes, local links, the TypeBound Lean proof and the 174 trace-index certificates. Compilation checks typesetting only.
 
 ## A polylogarithmic bound for convex Wigner integrals in four dimensions
 
