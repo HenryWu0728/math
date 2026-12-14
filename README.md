@@ -1,5 +1,7 @@
 # Mathematics
 
+[![TypeBound Lean, certificates and files](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
+
 Four research manuscripts on harmonic analysis, algebraic geometry and numerical semigroups.
 
 ## Manuscript directory
