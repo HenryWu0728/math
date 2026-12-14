@@ -1,0 +1,67 @@
+name: TypeBound Lean, certificates and files
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check manuscript and verification file hashes
+        run: sha256sum --check --strict SHA256SUMS
+
+      - name: Check relative README paths and source line ranges
+        run: |
+          python3 -I - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          count = 0
+          for link in re.findall(r"\]\(([^)\s]+)\)", Path("README.md").read_text()):
+              url = urlsplit(link)
+              if url.scheme or url.netloc or not url.path:
+                  continue
+              target = (root / unquote(url.path)).resolve()
+              if root not in target.parents or not target.exists():
+                  raise SystemExit(f"Invalid README path: {link}")
+              if url.fragment.startswith("L"):
+                  lines = re.fullmatch(r"L(\d+)(?:-L(\d+))?", url.fragment)
+                  if not lines or not target.is_file():
+                      raise SystemExit(f"Invalid line anchor: {link}")
+                  start, end = lines.groups()
+                  if not 1 <= int(start) <= int(end or start) <= len(target.read_text().splitlines()):
+                      raise SystemExit(f"Out-of-range line anchor: {link}")
+              count += 1
+          print(f"Checked {count} local README links.")
+          PY
+
+      - name: Verify the 174 trace-index examples
+        run: |
+          python3 -B trace-index/verify_certificates.py trace-index/census-certificates.json \
+            | tee "$RUNNER_TEMP/certificates.log"
+          tail -n 1 "$RUNNER_TEMP/certificates.log" | grep -Fx 'Verified 174 records.'
+
+      - name: Check TypeBound.lean with Lean 4.19.0
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst \
+            -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          "$lean" --version | grep -F 'version 4.19.0,'
+          "$lean" -t0 -j1 -DwarningAsError=true type-bound/TypeBound.lean
