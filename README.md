@@ -1,16 +1,32 @@
 # Mathematics
 
-Three research manuscripts on algebraic geometry and numerical semigroups.
+Four research manuscripts on harmonic analysis, algebraic geometry and numerical semigroups.
 
 ## Manuscript directory
 
-| Conjecture | Manuscript | Proof and verification |
+| Problem | Manuscript | Proof and verification |
 | --- | --- | --- |
+| [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | Theorem 1.1 · Counting directions in §4 |
 | [Brevik–Nollet 5.1](multiple-curve/) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | Theorem 1.1 · Direct descent argument in §5 |
 | [Bhardwaj–Cisto 3.5](type-bound/) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [Lean 4.19.0 proof](type-bound/TypeBound.lean) |
 | [Hoang–Matsuoka 4.7](trace-index/) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [174 certificates](trace-index/census-certificates.json) · [Python 3.9+ checker](trace-index/verify_certificates.py) |
 
-The conjecture links open the project folders. The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) lists checksums for the manuscripts and verification files.
+The problem links open the project folders. The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) lists checksums for the manuscripts and verification files.
+
+## A polylogarithmic bound for convex Wigner integrals in four dimensions
+
+**Project** [`flandrin-wigner/`](flandrin-wigner/) · [Bennett, Gutiérrez, Nakamura and Oliveira, Question 11.4](https://doi.org/10.1017/fms.2025.10127)
+
+How fast can the integral of a Wigner distribution over a convex body grow with its volume? **Theorem 1.1** and density give the following bound for every convex body $K\subset\mathbb R^4$ and $f\in L^2(\mathbb R^2)$.
+
+$$
+\left|\int_K W_f(x,\xi)\,dx\,d\xi\right|
+\le C\log^6(2+|K|)\,\|f\|_2^2.
+$$
+
+The absolute value is taken after integration. This gives a loss of $(1+|K|)^\varepsilon$ for every $\varepsilon>0$ in spatial dimension two.
+
+Section 2 reduces the problem to a one-dimensional Weyl operator with a convex phase. Lemma 4.1 counts directions using cyclic monotonicity and variation along lines. Sections 5–6 apply the resulting Bessel estimate to both sides of the operator.
 
 ## Picard groups of surfaces through a multiple curve
 
@@ -56,10 +72,11 @@ python3 -B trace-index/verify_certificates.py trace-index/census-certificates.js
 
 ## Review status
 
-OpenAI Codex contributed to the mathematical arguments, writing, software and formalization. Separate Codex instances reviewed the arguments internally. The Lean proof covers the results specified under [type-bound](type-bound/). The proof in [multiple-curve](multiple-curve/) uses no computer calculations. None of the manuscripts has undergone external peer review. No claim of priority is made.
+OpenAI Codex contributed to the mathematical arguments, writing, software and formalization. Separate Codex instances reviewed the arguments internally. The Lean proof covers the results specified under [type-bound](type-bound/). The proofs in [flandrin-wigner](flandrin-wigner/) and [multiple-curve](multiple-curve/) use no computer calculations. None of the manuscripts has undergone external peer review. No claim of priority is made.
 
 ## Version history
 
+- [14 December 2026 · A polylogarithmic bound for convex Wigner integrals in four dimensions](https://github.com/HenryWu0728/math/blob/5b03917d43fa4401ce82fe9d5a4d720d16990020/flandrin-wigner/flandrin-wigner.pdf) treats Question 11.4 of Bennett, Gutiérrez, Nakamura and Oliveira in spatial dimension two.
 - [14 December 2026 · Picard groups of surfaces through a multiple curve](https://github.com/HenryWu0728/math/blob/9a4fc052be5530ed7a331c2d5a76849142246ada/multiple-curve/multiple-curve.pdf) gives a proof of Brevik–Nollet Conjecture 5.1 with an explicit degree bound.
 - [14 December 2026 · Revised PDFs](https://github.com/HenryWu0728/math/commit/c184f550eaade28f3006e3bd83c6f231d178ce8f) identify the project initiator and describe AI use in both projects. The mathematical content is unchanged.
 - [14 December 2026 · First public version](https://github.com/HenryWu0728/math/tree/c109c786f7ecffc4635a600c9f325753950165cb) includes both manuscripts, the Lean proof, the census certificates and the checker.
