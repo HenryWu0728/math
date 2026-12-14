@@ -1,15 +1,30 @@
 # Mathematics
 
-Two research manuscripts on numerical semigroups and their rings, dated 12 December 2026. Each studies how the number of minimal generators constrains the type.
+Three research manuscripts on algebraic geometry and numerical semigroups.
 
 ## Manuscript directory
 
-| Conjecture | Manuscript | Verification files |
+| Conjecture | Manuscript | Proof and verification |
 | --- | --- | --- |
+| [Brevik–Nollet 5.1](multiple-curve/) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | Theorem 1.1 · Direct descent argument in §5 |
 | [Bhardwaj–Cisto 3.5](type-bound/) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [Lean 4.19.0 proof](type-bound/TypeBound.lean) |
 | [Hoang–Matsuoka 4.7](trace-index/) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [174 certificates](trace-index/census-certificates.json) · [Python 3.9+ checker](trace-index/verify_certificates.py) |
 
-The conjecture links open the project folders. The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) lists checksums for both manuscripts and their verification files.
+The conjecture links open the project folders. The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) lists checksums for the manuscripts and verification files.
+
+## Picard groups of surfaces through a multiple curve
+
+**Project** [`multiple-curve/`](multiple-curve/) · [Brevik and Nollet, Conjecture 5.1](https://doi.org/10.1017/nmj.2026.10139)
+
+Let $C=V(f,g)$ be a smooth complete intersection curve in $\mathbb P^3_{\mathbb C}$, and fix integers $r,s\ge 2$. Which line bundles occur on a very general surface $Y$ of degree $d$ containing $Z=V(f^r,g^s)$?
+
+**Theorem 1.1** shows that for $d\ge\max(r\deg f,s\deg g)+3$, the scheme $Z$ is Cartier on $Y$ and
+
+$$
+\operatorname{Pic}(Y)=\mathbb Z[\mathcal O_Y(1)]\oplus\mathbb Z[\mathcal O_Y(Z)].
+$$
+
+Section 2 proves independence modulo every prime. Sections 3–4 bound the rank using the normalized blowup. Section 5 gives a separate proof for equal powers on a line. For $Z=V(x^2,y^2)$ and even $d\ge 6$, a nontrivial line bundle of order two on the exceptional curve rules out index two.
 
 ## Embedding dimension and type of Frobenius generalized numerical semigroups
 
@@ -41,9 +56,10 @@ python3 -B trace-index/verify_certificates.py trace-index/census-certificates.js
 
 ## Review status
 
-OpenAI Codex assisted with the manuscripts, software and formalization. Separate Codex instances reviewed the arguments internally. The Lean verification covers the specified results in the first manuscript. Neither manuscript has undergone external peer review. No claim of priority is made.
+OpenAI Codex contributed to the mathematical arguments, writing, software and formalization. Separate Codex instances reviewed the arguments internally. The Lean proof covers the results specified under [type-bound](type-bound/). The proof in [multiple-curve](multiple-curve/) uses no computer calculations. None of the manuscripts has undergone external peer review. No claim of priority is made.
 
 ## Version history
 
+- [14 December 2026 · Picard groups of surfaces through a multiple curve](https://github.com/HenryWu0728/math/blob/9a4fc052be5530ed7a331c2d5a76849142246ada/multiple-curve/multiple-curve.pdf) gives a proof of Brevik–Nollet Conjecture 5.1 with an explicit degree bound.
 - [14 December 2026 · Revised PDFs](https://github.com/HenryWu0728/math/commit/c184f550eaade28f3006e3bd83c6f231d178ce8f) identify the project initiator and describe AI use in both projects. The mathematical content is unchanged.
 - [14 December 2026 · First public version](https://github.com/HenryWu0728/math/tree/c109c786f7ecffc4635a600c9f325753950165cb) includes both manuscripts, the Lean proof, the census certificates and the checker.
