@@ -2,12 +2,13 @@
 
 [![LaTeX builds, TypeBound Lean, certificates and files](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
 
-Four research manuscripts on harmonic analysis, algebraic geometry and numerical semigroups.
+Five research manuscripts on algebraic number theory, harmonic analysis, algebraic geometry and numerical semigroups.
 
 ## Manuscript directory
 
 | Problem | Manuscript | LaTeX source | Proof and verification |
 | --- | --- | --- | --- |
+| [Daans–Gajović–Man–Yatsyna §4 (3), (5)](integral-pythagoras/) | [Integral Pythagoras numbers and root discriminants](integral-pythagoras/integral-pythagoras.pdf) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) | [Paper](integral-pythagoras/integral-pythagoras.tex) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.tex) | [Proof guide](integral-pythagoras/README.md) · [Python and C++ checks](integral-pythagoras/verify.py) |
 | [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | [TeX](flandrin-wigner/flandrin-wigner.tex) | Theorem 1.1 · Counting directions in §4 |
 | [Brevik–Nollet 5.1](multiple-curve/) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | [TeX](multiple-curve/multiple-curve.tex) | Theorem 1.1 · Direct descent argument in §5 |
 | [Bhardwaj–Cisto 3.5](type-bound/) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [TeX](type-bound/type-bound.tex) · [Figure](type-bound/figures/genus8.pdf) | [Lean 4.19.0 proof](type-bound/TypeBound.lean) |
@@ -17,16 +18,17 @@ The titles open the PDFs. Run the commands below from the repository root. [SHA2
 
 ## Rebuild a manuscript
 
-Each paper has one TeX file with an embedded bibliography. Keep [genus8.pdf](type-bound/figures/genus8.pdf) in `type-bound/figures/` and [runs.pdf](trace-index/runs.pdf) beside `trace-index.tex`. The other two papers need no external figures.
+Each paper and the supplement have separate TeX files with embedded bibliographies. Keep [genus8.pdf](type-bound/figures/genus8.pdf) in `type-bound/figures/` and [runs.pdf](trace-index/runs.pdf) beside `trace-index.tex`. The other documents need no external figures.
 
-With pdfLaTeX installed, set `paper` to the folder name and run the following in Bash. Three passes resolve cross-references. The output goes to a temporary directory.
+With pdfLaTeX installed, set `source` to the path of any TeX file and run the following in Bash. Three passes resolve cross-references. The output goes to a temporary directory.
 
 ~~~sh
-paper=type-bound
+source=type-bound/type-bound.tex
+paper=$(basename "$source" .tex)
 out=$(mktemp -d)
 (
   set -e
-  cd "$paper"
+  cd "$(dirname "$source")"
   for pass in 1 2 3; do
     pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$out" "$paper.tex"
   done
@@ -36,7 +38,27 @@ out=$(mktemp -d)
 
 The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamps can change the PDF bytes. To check the distributed files, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS.
 
-The [workflow](.github/workflows/verify.yml) lists the Ubuntu packages and compiles all four sources on pushes and pull requests. It also checks file hashes, local links, the TypeBound Lean proof and the 174 trace-index certificates. Compilation checks typesetting only.
+The [workflow](.github/workflows/verify.yml) lists the Ubuntu packages and compiles all six sources on pushes and pull requests. It also checks file hashes, local links, the integral Pythagoras certificates, the TypeBound Lean proof and the 174 trace-index certificates. Compilation checks typesetting only.
+
+## Integral Pythagoras numbers and root discriminants
+
+**Project** [`integral-pythagoras/`](integral-pythagoras/) · [Daans, Gajović, Man and Yatsyna, §4, Questions (3) and (5)](https://arxiv.org/pdf/2502.11222#page=9)
+
+Are there infinitely many pairwise non-isomorphic totally real number fields $K$ with $P(\mathcal O_K)=3$? Here $P$ measures how many integral squares suffice to represent every sum of integral squares. **Question (5) remains open.**
+
+**Theorem A** gives an absolute constant $D_0$ such that
+
+$$
+P(\mathcal O_K)\le 3 \quad\Longrightarrow\quad |\operatorname{disc}(K)|^{1/[K:\mathbb Q]}\le D_0.
+$$
+
+**Theorem B** gives finiteness for fixed bounds on both $[K:E]$ and the derived length of the solvable Galois group of the normal closure of $E/\mathbb Q$, where $E$ may be any subfield of $K$. **Theorem C(ii)** answers Question (3) negatively. Every infinite totally real algebraic extension of $\mathbb Q$ of finite degree over its maximal abelian subfield has infinite integral Pythagoras number.
+
+The [supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) contains the proof of Theorem C(ii) and the local results of Theorem D. Part III is provisional and independent of the main theorems. The [reproduction guide](integral-pythagoras/README.md) explains the scope of the seven finite checks. Run them with Python 3.9+ and a C++17 compiler supporting `__int128` and `-ftrapv`.
+
+~~~sh
+python3 -B integral-pythagoras/verify.py
+~~~
 
 ## A polylogarithmic bound for convex Wigner integrals in four dimensions
 
@@ -101,6 +123,7 @@ OpenAI Codex contributed to the mathematical arguments, writing, software and fo
 
 ## Version history
 
+- [15 December 2026 · Integral Pythagoras numbers and root discriminants](https://github.com/HenryWu0728/math/tree/55571ea05d26bb383c7a8b1ac0ac666e4a747150/integral-pythagoras) includes the working paper, supplement, both LaTeX sources and the exact checks.
 - [14 December 2026 · A polylogarithmic bound for convex Wigner integrals in four dimensions](https://github.com/HenryWu0728/math/blob/5b03917d43fa4401ce82fe9d5a4d720d16990020/flandrin-wigner/flandrin-wigner.pdf) treats Question 11.4 of Bennett, Gutiérrez, Nakamura and Oliveira in spatial dimension two.
 - [14 December 2026 · Picard groups of surfaces through a multiple curve](https://github.com/HenryWu0728/math/blob/9a4fc052be5530ed7a331c2d5a76849142246ada/multiple-curve/multiple-curve.pdf) gives a proof of Brevik–Nollet Conjecture 5.1 with an explicit degree bound.
 - [14 December 2026 · Revised PDFs](https://github.com/HenryWu0728/math/commit/c184f550eaade28f3006e3bd83c6f231d178ce8f) identify the project initiator and describe AI use in both projects. The mathematical content is unchanged.
