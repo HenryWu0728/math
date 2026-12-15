@@ -4,19 +4,118 @@
 
 Five research manuscripts on algebraic number theory, harmonic analysis, algebraic geometry and numerical semigroups.
 
+[Manuscript directory](#manuscript-directory) · [Research summaries](#research-summaries) · [Reproduction and verification](#reproduction-and-verification) · [Version history](#version-history)
+
+## Review status
+
+Zhuoheng Wu initiated these projects. OpenAI Codex contributed substantially to the mathematical arguments, writing, software and formalization. Separate Codex sessions reviewed the arguments internally. **None of the manuscripts has undergone external peer review.** No claim of priority is made.
+
+The summaries describe the manuscripts’ claims. Lean checks the statements listed in the [Type Bound guide](type-bound/README.md#verification-scope). The finite checks cover specific calculations or examples. The Wigner and Picard group arguments use no computer calculations.
+
 ## Manuscript directory
 
-| Problem | Manuscript | LaTeX source | Proof and verification |
+Select a problem for its proof guide and verification details, or a title for the PDF.
+
+| Problem and guide | Manuscript (PDF) | Source | Verification scope |
 | --- | --- | --- | --- |
-| [Daans–Gajović–Man–Yatsyna §4 (3), (5)](integral-pythagoras/) | [Integral Pythagoras numbers and root discriminants](integral-pythagoras/integral-pythagoras.pdf) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) | [Paper](integral-pythagoras/integral-pythagoras.tex) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.tex) | [Proof guide](integral-pythagoras/README.md) · [Python and C++ checks](integral-pythagoras/verify.py) |
-| [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | [TeX](flandrin-wigner/flandrin-wigner.tex) | Theorem 1.1 · Counting directions in §4 |
-| [Brevik–Nollet 5.1](multiple-curve/) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | [TeX](multiple-curve/multiple-curve.tex) | Theorem 1.1 · Direct descent argument in §5 |
-| [Bhardwaj–Cisto 3.5](type-bound/) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [TeX](type-bound/type-bound.tex) · [Figure](type-bound/figures/genus8.pdf) | [Lean 4.19.0 proof](type-bound/TypeBound.lean) |
-| [Hoang–Matsuoka 4.7](trace-index/) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [TeX](trace-index/trace-index.tex) · [Figure](trace-index/runs.pdf) | [174 certificates](trace-index/census-certificates.json) · [Python 3.9+ checker](trace-index/verify_certificates.py) |
+| [Daans–Gajović–Man–Yatsyna §4 (3), (5)](integral-pythagoras/README.md) | [Integral Pythagoras numbers and root discriminants](integral-pythagoras/integral-pythagoras.pdf) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) | [Paper](integral-pythagoras/integral-pythagoras.tex) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.tex) | Written proof + [7 finite checks](integral-pythagoras/verify.py) |
+| [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/README.md) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | [TeX](flandrin-wigner/flandrin-wigner.tex) | Written proof · Direction count in §4 |
+| [Brevik–Nollet 5.1](multiple-curve/README.md) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | [TeX](multiple-curve/multiple-curve.tex) | Written proof · Rank and index in §§2–4 |
+| [Bhardwaj–Cisto 3.5](type-bound/README.md) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [TeX](type-bound/type-bound.tex) · [Figure](type-bound/figures/genus8.pdf) | [Lean 4](type-bound/TypeBound.lean) · Conjecture, sharp bounds and selected classification results |
+| [Hoang–Matsuoka 4.7](trace-index/README.md) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [TeX](trace-index/trace-index.tex) · [Figure](trace-index/runs.pdf) | Written proof + [174 examples](trace-index/census-certificates.json) checked in [Python](trace-index/verify_certificates.py) |
 
-The titles open the PDFs. Run the commands below from the repository root. [SHA256SUMS](SHA256SUMS) covers the manuscripts, sources, figures and verification files.
+## Research summaries
 
-## Rebuild a manuscript
+### Integral Pythagoras numbers and root discriminants
+
+**Project** [`integral-pythagoras/`](integral-pythagoras/) · [Daans, Gajović, Man and Yatsyna, §4, Questions (3) and (5)](https://arxiv.org/pdf/2502.11222#page=9)
+
+Are there infinitely many pairwise non-isomorphic totally real number fields $K$ with $P(\mathcal O_K)=3$? Here $P$ measures how many integral squares suffice to represent every sum of integral squares. **Question (5) remains open.**
+
+**Theorem A** gives an absolute constant $D_0$ such that
+
+$$
+P(\mathcal O_K)\le 3 \quad\Longrightarrow\quad |\mathrm{disc}(K)|^{1/[K:\mathbb Q]}\le D_0.
+$$
+
+**Theorem B** gives finiteness for fixed bounds on both $[K:E]$ and the derived length of the solvable Galois group of the normal closure of $E/\mathbb Q$, where $E$ may be any subfield of $K$. **Theorem C(ii)** answers Question (3) negatively. Every infinite totally real algebraic extension of $\mathbb Q$ of finite degree over its maximal abelian subfield has infinite integral Pythagoras number.
+
+The [supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) contains the proof of Theorem C(ii) and the local results of Theorem D. Part III is provisional and independent of the main theorems. The [reproduction guide](integral-pythagoras/README.md) explains the scope of the seven finite checks.
+
+### A polylogarithmic bound for convex Wigner integrals in four dimensions
+
+**Project** [`flandrin-wigner/`](flandrin-wigner/) · [Bennett, Gutiérrez, Nakamura and Oliveira, Question 11.4](https://doi.org/10.1017/fms.2025.10127)
+
+How fast can the integral of a Wigner distribution over a convex body grow with its volume? **Theorem 1.1** and density give the following bound for every convex body $K\subset\mathbb R^4$ and $f\in L^2(\mathbb R^2)$.
+
+$$
+\left|\int_K W_f(x,\xi)\,dx\,d\xi\right|
+\le C\log^6(2+|K|)\,\|f\|_2^2.
+$$
+
+The absolute value is taken after integration. This gives a loss of $(1+|K|)^\varepsilon$ for every $\varepsilon>0$ in spatial dimension two.
+
+Section 2 reduces the problem to a one-dimensional Weyl operator with a convex phase. Lemma 4.1 counts directions using cyclic monotonicity and variation along lines. Sections 5–6 apply the resulting Bessel estimate to both sides of the operator.
+
+### Picard groups of surfaces through a multiple curve
+
+**Project** [`multiple-curve/`](multiple-curve/) · [Brevik and Nollet, Conjecture 5.1](https://doi.org/10.1017/nmj.2026.10139)
+
+Let $C=V(f,g)$ be a smooth complete intersection curve in $\mathbb P^3_{\mathbb C}$, and fix integers $r,s\ge 2$. Which line bundles occur on a very general surface $Y$ of degree $d$ containing $Z=V(f^r,g^s)$?
+
+**Theorem 1.1** shows that for $d\ge\max(r\deg f,s\deg g)+3$, the scheme $Z$ is Cartier on $Y$ and
+
+$$
+\mathrm{Pic}(Y)=\mathbb Z[\mathcal O_Y(1)]\oplus\mathbb Z[\mathcal O_Y(Z)].
+$$
+
+Section 2 proves independence modulo every prime. Sections 3–4 bound the rank using the normalized blowup. Section 5 gives a separate proof for equal powers on a line. For $Z=V(x^2,y^2)$ and even $d\ge 6$, a nontrivial line bundle of order two on the exceptional curve rules out index two.
+
+### Embedding dimension and type of Frobenius generalized numerical semigroups
+
+**Project** [`type-bound/`](type-bound/) · [Bhardwaj and Cisto, Conjecture 3.5](https://arxiv.org/pdf/2505.11091#page=11)
+
+Let $S\subseteq\mathbb N^d$ be an almost symmetric generalized numerical semigroup with $2d+2$ minimal generators. How large can its type be?
+
+The sharp upper bounds are **3, 2 and 1** in dimensions 1, 2 and 3, respectively. No such semigroup exists for $d\ge 4$. The one-dimensional bound is due to [Moscariello](https://arxiv.org/abs/1507.05949). In higher dimensions a stronger result classifies the possible pairs of embedding dimension and type up to $3d$ for all generalized numerical semigroups with a unique coordinatewise maximal gap.
+
+Corollary 1.2 addresses the conjecture. Compare it with [the formal statement](type-bound/TypeBound.lean#L2523-L2526) and [the sharpness witnesses](type-bound/TypeBound.lean#L3586-L3591).
+
+### Canonical powers one step below the extremal trace index
+
+**Project** [`trace-index/`](trace-index/) · [Hoang and Matsuoka, Conjecture 4.7](https://arxiv.org/html/2610.05150v1#S4)
+
+Let $R=k[[H]]$ be a numerical semigroup ring over any field, with embedding dimension $v$, maximal ideal $\mathfrak m$ and canonical fractional ideal $K$. How long does the trace of $K^j$ contain $\mathfrak m$? Write $\sigma(R)$ for the supremum of the nonnegative integers $j$ with this property.
+
+When $v\ge 4$ and $\sigma(R)=v-2$, the manuscript classifies the semigroups into **four families**. The type is two or three. It is three exactly when $K^{v-2}\cong_R\mathfrak m$. In this case $\mathfrak m=t^eK^{v-2}$ for the normalized monomial canonical ideal $K$ of Section 1 and multiplicity $e$.
+
+Theorem 1.1 states the result. Sections 2–4 establish the classification, and [§5 completes the proof of Theorem 1.1](trace-index/trace-index.tex#L766-L773). The Python checker covers 174 individual examples from the census through genus 40. This check does not establish exhaustiveness or prove the general statement.
+
+## Reproduction and verification
+
+Run the commands from the repository root. [SHA256SUMS](SHA256SUMS) covers the manuscripts, sources, figures and verification files.
+
+### Check the mathematical evidence
+
+**Integral Pythagoras numbers.** Use Python 3.9+ and a C++17 compiler supporting `__int128` and `-ftrapv`. Compare the seven checks with the [sample output](integral-pythagoras/verification-output.txt).
+
+~~~sh
+python3 -B integral-pythagoras/verify.py
+~~~
+
+**Type bound.** Use Lean 4.19.0 with its standard library. The file prints the axioms used by the main declarations.
+
+~~~sh
+lean -t0 -j1 -DwarningAsError=true type-bound/TypeBound.lean
+~~~
+
+**Trace index.** Use Python 3.9+. A successful run ends with `Verified 174 records.`
+
+~~~sh
+python3 -B trace-index/verify_certificates.py trace-index/census-certificates.json
+~~~
+
+### Rebuild a manuscript
 
 Each paper and the supplement have separate TeX files with embedded bibliographies. Keep [genus8.pdf](type-bound/figures/genus8.pdf) in `type-bound/figures/` and [runs.pdf](trace-index/runs.pdf) beside `trace-index.tex`. The other documents need no external figures.
 
@@ -39,87 +138,6 @@ out=$(mktemp -d)
 The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamps can change the PDF bytes. To check the distributed files, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS.
 
 The [workflow](.github/workflows/verify.yml) lists the Ubuntu packages and compiles all six sources on pushes and pull requests. It also checks file hashes, local links, the integral Pythagoras certificates, the TypeBound Lean proof and the 174 trace-index certificates. Compilation checks typesetting only.
-
-## Integral Pythagoras numbers and root discriminants
-
-**Project** [`integral-pythagoras/`](integral-pythagoras/) · [Daans, Gajović, Man and Yatsyna, §4, Questions (3) and (5)](https://arxiv.org/pdf/2502.11222#page=9)
-
-Are there infinitely many pairwise non-isomorphic totally real number fields $K$ with $P(\mathcal O_K)=3$? Here $P$ measures how many integral squares suffice to represent every sum of integral squares. **Question (5) remains open.**
-
-**Theorem A** gives an absolute constant $D_0$ such that
-
-$$
-P(\mathcal O_K)\le 3 \quad\Longrightarrow\quad |\operatorname{disc}(K)|^{1/[K:\mathbb Q]}\le D_0.
-$$
-
-**Theorem B** gives finiteness for fixed bounds on both $[K:E]$ and the derived length of the solvable Galois group of the normal closure of $E/\mathbb Q$, where $E$ may be any subfield of $K$. **Theorem C(ii)** answers Question (3) negatively. Every infinite totally real algebraic extension of $\mathbb Q$ of finite degree over its maximal abelian subfield has infinite integral Pythagoras number.
-
-The [supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) contains the proof of Theorem C(ii) and the local results of Theorem D. Part III is provisional and independent of the main theorems. The [reproduction guide](integral-pythagoras/README.md) explains the scope of the seven finite checks. Run them with Python 3.9+ and a C++17 compiler supporting `__int128` and `-ftrapv`.
-
-~~~sh
-python3 -B integral-pythagoras/verify.py
-~~~
-
-## A polylogarithmic bound for convex Wigner integrals in four dimensions
-
-**Project** [`flandrin-wigner/`](flandrin-wigner/) · [Bennett, Gutiérrez, Nakamura and Oliveira, Question 11.4](https://doi.org/10.1017/fms.2025.10127)
-
-How fast can the integral of a Wigner distribution over a convex body grow with its volume? **Theorem 1.1** and density give the following bound for every convex body $K\subset\mathbb R^4$ and $f\in L^2(\mathbb R^2)$.
-
-$$
-\left|\int_K W_f(x,\xi)\,dx\,d\xi\right|
-\le C\log^6(2+|K|)\,\|f\|_2^2.
-$$
-
-The absolute value is taken after integration. This gives a loss of $(1+|K|)^\varepsilon$ for every $\varepsilon>0$ in spatial dimension two.
-
-Section 2 reduces the problem to a one-dimensional Weyl operator with a convex phase. Lemma 4.1 counts directions using cyclic monotonicity and variation along lines. Sections 5–6 apply the resulting Bessel estimate to both sides of the operator.
-
-## Picard groups of surfaces through a multiple curve
-
-**Project** [`multiple-curve/`](multiple-curve/) · [Brevik and Nollet, Conjecture 5.1](https://doi.org/10.1017/nmj.2026.10139)
-
-Let $C=V(f,g)$ be a smooth complete intersection curve in $\mathbb P^3_{\mathbb C}$, and fix integers $r,s\ge 2$. Which line bundles occur on a very general surface $Y$ of degree $d$ containing $Z=V(f^r,g^s)$?
-
-**Theorem 1.1** shows that for $d\ge\max(r\deg f,s\deg g)+3$, the scheme $Z$ is Cartier on $Y$ and
-
-$$
-\operatorname{Pic}(Y)=\mathbb Z[\mathcal O_Y(1)]\oplus\mathbb Z[\mathcal O_Y(Z)].
-$$
-
-Section 2 proves independence modulo every prime. Sections 3–4 bound the rank using the normalized blowup. Section 5 gives a separate proof for equal powers on a line. For $Z=V(x^2,y^2)$ and even $d\ge 6$, a nontrivial line bundle of order two on the exceptional curve rules out index two.
-
-## Embedding dimension and type of Frobenius generalized numerical semigroups
-
-**Project** [`type-bound/`](type-bound/) · [Bhardwaj and Cisto, Conjecture 3.5](https://arxiv.org/pdf/2505.11091#page=11)
-
-Let $S\subseteq\mathbb N^d$ be an almost symmetric generalized numerical semigroup with $2d+2$ minimal generators. How large can its type be?
-
-The sharp upper bounds are **3, 2 and 1** in dimensions 1, 2 and 3, respectively. No such semigroup exists for $d\ge 4$. The one-dimensional bound is due to [Moscariello](https://arxiv.org/abs/1507.05949). In higher dimensions a stronger result classifies the possible pairs of embedding dimension and type up to $3d$ for all generalized numerical semigroups with a unique coordinatewise maximal gap.
-
-Corollary 1.2 settles the conjecture. Compare it with [the formal statement](type-bound/TypeBound.lean#L2523-L2526) and [the sharpness witnesses](type-bound/TypeBound.lean#L3586-L3591). Run with Lean 4.19.0 and its standard library.
-
-~~~sh
-lean -t0 -j1 -DwarningAsError=true type-bound/TypeBound.lean
-~~~
-
-## Canonical powers one step below the extremal trace index
-
-**Project** [`trace-index/`](trace-index/) · [Hoang and Matsuoka, Conjecture 4.7](https://arxiv.org/html/2610.05150v1#S4)
-
-Let $R=k[[H]]$ be a numerical semigroup ring over any field, with embedding dimension $v$, maximal ideal $\mathfrak m$ and canonical fractional ideal $K$. How long does the trace of $K^j$ contain $\mathfrak m$? Write $\sigma(R)$ for the supremum of the nonnegative integers $j$ with this property.
-
-When $v\ge 4$ and $\sigma(R)=v-2$, the manuscript classifies the semigroups into **four families**. The type is two or three. It is three exactly when $K^{v-2}\cong_R\mathfrak m$. In this case $\mathfrak m=t^eK^{v-2}$ for the normalized monomial canonical ideal $K$ of Section 1 and multiplicity $e$.
-
-Theorem 1.1 states the result. Sections 2–4 give the general proof. The Python check below covers 174 individual examples from the census through genus 40. A successful run ends with `Verified 174 records.` This check does not establish exhaustiveness or prove the general statement.
-
-~~~sh
-python3 -B trace-index/verify_certificates.py trace-index/census-certificates.json
-~~~
-
-## Review status
-
-OpenAI Codex contributed to the mathematical arguments, writing, software and formalization. Separate Codex instances reviewed the arguments internally. The Lean proof covers the results specified under [type-bound](type-bound/). The proofs in [flandrin-wigner](flandrin-wigner/) and [multiple-curve](multiple-curve/) use no computer calculations. None of the manuscripts has undergone external peer review. No claim of priority is made.
 
 ## Version history
 
