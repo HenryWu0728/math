@@ -1,0 +1,2467 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{microtype,enumitem,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{teal}{HTML}{006666}
+\definecolor{mute}{HTML}{465B65}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Supplement to Integral Pythagoras numbers and root discriminants},pdfauthor={Research project initiated by Zhuoheng Wu},
+  pdfsubject={On Questions (3) and (5) of Daans, Gajovic, Man and Yatsyna},
+  pdfkeywords={totally real fields, sums of squares, Pythagoras number, root discriminant}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.7ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{mute}\small Integral Pythagoras numbers}
+\fancyhead[R]{\color{mute}\small\itshape\partmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyfoot[L]{\color{mute}\footnotesize Supplement \enspace$\cdot$\enspace 15 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{ink}\thepage}}
+\setlist{nosep,leftmargin=1.7em}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\Q^{\mathrm{ab}}}\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\house}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\supppart}[3]{%
+  \par\bigskip\noindent\phantomsection\label{#1}\pdfbookmark[0]{Part #2. #3}{#1}%
+  \def\partmark{Part #2 \enspace$\cdot$\enspace #3}
+  {\color{teal}\small\bfseries\scshape Part #2}\quad{\large\bfseries\color{ink}#3}\par
+  \vspace{-2mm}\noindent{\color{teal}\rule{\linewidth}{.5pt}}\par\smallskip}
+\def\partmark{Supplement}
+\renewcommand{\thesection}{S\arabic{section}}
+\numberwithin{equation}{section}
+\newcommand{\proofcode}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+  {\small\bfseries\scshape\color{teal} Supplementary proofs\par}
+  \vspace{6pt}
+  {\LARGE\bfseries\color{ink} Integral Pythagoras numbers\\[3pt]and root discriminants\par}
+  \vspace{9pt}
+  {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+  {\small Wuhan University \enspace$\cdot$\enspace 15 December 2026}
+\end{center}
+\noindent The labels A--D and Proposition~8.1 refer to the main paper.
+Here $\sO_L$ always denotes the full ring of integers and $P$ counts
+only finite sums of squares. We write $\ab$ for the maximal abelian
+extension of $\Q$ in $\ovQ\subset\C$, and $\zeta_n=\exp(2\pi i/n)$.
+All logarithms are natural.
+\medskip
+
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\textbf{I} & \hyperref[part-one]{Infinite extensions and the proof of Theorem C(ii)} & \pageref{part-one}\\[2pt]
+\textbf{II} & \hyperref[part-two]{Curves, short integers and the proof of Theorem D} & \pageref{part-two}\\[2pt]
+& \hyperref[checks]{Exact inequalities and reproducibility} & \pageref{checks}\\[2pt]
+& \hyperref[local-extra]{Additive generators and two dyadic completions} & \pageref{local-extra}\\[2pt]
+\textbf{III} & \hyperref[part-three]{Tables of ternary representations} & \pageref{part-three}\\[2pt]
+& \hyperref[guidepage]{Guide to the supporting files and references} & \pageref{guidepage}
+\end{tabular*}
+
+\supppart{part-one}{I}{Infinite extensions}
+\section{Two growth criteria}\label{growth-statement}
+\begin{thm}[Theorem C\textup{(ii)}]\label{infinite}
+Let $L/\Q$ be totally real of infinite degree. If $L$ is finite over
+$E_L=L\cap\ab$, then $P(\sO_L)=\infty$.
+\end{thm}
+This includes every infinite totally real abelian extension. For the
+questions concerning cyclotomic and multiquadratic extensions see
+\cite[\S4]{D}. In a common number field put
+\[
+ \tau(x)=\av_\sigma\sigma x,\qquad
+ M_p(x)=\av_\sigma|\sigma x|^p,\qquad H(x)=M_2(x),\qquad
+ \house{x}=\max_\sigma|\sigma x|.
+\]
+The averages use all embeddings with uniform weights and are unchanged
+under extension. For totally real $x$ one has $H(x)=\tau(x^2)$. Every
+nonzero algebraic integer has $H(x)\ge1$ by the norm. Put
+\[
+                  \Theta_L(s)=\sum_{x\in\sO_L}\exp(-sH(x)).
+\]
+\begin{thm}\label{growth}
+If $L$ is totally real of infinite degree and $\Theta_L(s)<\infty$
+for every real $s>0$, then $P(\sO_L)=\infty$.
+\end{thm}
+\begin{thm}\label{theta}
+Let $A/\Q$ be abelian. Suppose that the pro-$2$ part of $\gal(A/\Q)$
+is finite and that
+\[
+          \sup_{p,a} [A\cap\Q(\zeta_{p^a}):\Q]<\infty,
+\]
+where $p$ runs over the primes and $a\ge1$.
+For any number field $B$, $\Theta_{BA}(s)<\infty$ for all $s>0$.
+\end{thm}
+
+Finiteness of $\Theta_L(s)$ for all $s>0$ is equivalent to finiteness
+of each ball $H\le R$ and growth $\exp(o(R))$ of its cardinality.
+Use unit shells in one direction and multiply the cardinality by
+$\exp(-sR)$ in the other.
+
+We first prove these two criteria. Then, assuming $P(\sO_L)<\infty$,
+we show that the $M_p$-balls in $\sO_L$ are finite for $p>1$. Shifted
+period sums force the uniform degree bound in Theorem~\ref{theta}.
+A separate argument at the dyadic places controls the pro-$2$ part.
+\section{Branching and reduction modulo four}\label{branch}
+We first explain why an iteration that chooses square roots arbitrarily
+can still distinguish its initial shifts. This will allow a lower bound
+of $2^r$ on the number of possible residues after $r$ steps.
+
+\begin{lem}\label{radical}
+Let $C$ be an algebraically closed field of characteristic zero, let
+$X_0$ be transcendental over $C$ and let $k_j,d_j\in C^\times$.
+Choose roots in any extension by
+\begin{equation}\label{chain}
+                 X_j^2=(X_{j-1}+k_j)^2+d_j,\qquad 1\le j\le r.
+\end{equation}
+Each step has degree two over the field of the preceding entries.
+If two such chains of equal positive length from the same $X_0$ have
+$X_r=\pm X'_r+b$ for some $b\in C$, their first shifts agree.
+\end{lem}
+
+\begin{proof}
+Call a constant at stage $j$ admissible if the equations can be solved
+backwards to constants with no vanishing reverse radicand $X_i^2-d_i$.
+At $j=0$ every constant works. At $j>0$ every $a$ with $a^2\ne d_j$ works.
+Indeed the two preceding values $-k_j\pm\sqrt{a^2-d_j}$ are distinct with
+nonzero sum, so they cannot both lie in the preceding exceptional pair.
+This proves the assertion by induction.
+
+Suppose the degrees hold up to $j$. The ring defined by the first $j$
+relations is free of rank $2^j$ over $C[X_0]$ by monicity. After localization
+over $C(X_0)$ it is the field $C(X_0,\ldots,X_j)$ by the degree assertion.
+One simple root $a$ of $(X+k_{j+1})^2+d_{j+1}$ is admissible, since the
+two roots have nonzero sum. Put $X_j=a+z$ and solve backwards in
+$C[[z]]$ along the chosen constants. Each square root has a nonzero
+constant term so the recursion exists. The image of $X_0$ is transcendental
+since $a+z$ is algebraic over the field generated by that image.
+This gives an embedding of the localization in $C((z))$. The next
+radicand has order one, proving the next doubling, including the first.
+
+At infinity every sequence of signs gives an embedding with
+\[
+            X_j=\varepsilon_j(X_{j-1}+k_j)+O(1/X_0),
+            \qquad \varepsilon_j\in\{1,-1\}.
+\]
+These are all $2^r$ embeddings over $C(X_0)$. Among the expansions of $X_r$
+with slope $+1$ the mean constant term is $k_1$. Indeed the multiplier of
+$k_1$ is the slope $\varepsilon_r\cdots\varepsilon_1$ and each other
+multiplier $\varepsilon_r\cdots\varepsilon_j$ has conditional mean zero.
+With slope $-1$ the mean is $-k_1$. Each conjugate of the last entry occurs
+with the same multiplicity. The unconditional mean forces $b=0$ in
+the affine relation, and comparing the conditional means gives $k_1=k'_1$
+for either sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+Suppose $P(\sO_L)=m<\infty$ and fix a nonzero sum $c$ of length $m$.
+Let $F_n$ be generated by the entries of a representation of $c$ and
+all integers of $H\le n$. It is a proper number subfield.
+Let $T=T_n$ be the minimum of $H$ outside $F_n$ on $\sO_L$, so $T>n$.
+
+Fix a positive depth $r$ and take $n$ sufficiently large for this $r$.
+Start at a minimizer $x_0$. At a vertex $x$ outside $F_n$ choose two
+distinct shifts $k$ among $2,4,6$ or among $-2,-4,-6$, using the sign
+opposite to that of $\tau(x)$, either sign if zero. Require
+$(x+k)^2\notin F_n$. At most one choice fails by subtraction. In each case
+$H(x+k)\le H(x)+36$. Represent $(x+k)^2+c$ by $m$ integral squares.
+The total cost at stage $j$ is at most $T+jC_0$, where $C_0=36+\tau(c)$.
+It is below $2T$. Exactly one root $y$ lies outside $F_n$ and becomes
+the next vertex. Writing $z_i$ for the other roots gives
+\[
+      y^2=(x+k)^2+d,\quad d=c-\sum_i z_i^2\in F_n^\times,\qquad
+      H(y)+\sum_i H(z_i)\le H(x)+C_0 .
+\]
+Here $d\ne0$ by the length of $c$. The cost bound follows inductively,
+and the sum of all $H(z_i)$ on any path is at most $r C_0$.
+
+For all sufficiently large $n$, the squares of the $2^r$ leaves
+are distinct modulo $4\sO_L$. Otherwise fix two distinct paths with
+such a coincidence along a subsequence and stabilize their shifts and
+$z_i$ using ball finiteness. For the leaf values $u,v$, congruence
+of squares modulo four implies $u\equiv v\bmod 2$. At a prime above
+two a valuation of $u-v$ below that of $2$ would also be the valuation
+of $u+v$, contrary to the product valuation. Both halves $(u\pm v)/2$
+are integral. At least one lies outside $F_n$ and their $H$ values sum to
+at most $T+r C_0$. The other is of bounded $H$ and can be stabilized.
+Consequently $u=\pm v+b$ for a fixed algebraic constant $b$ along
+a subsequence.
+
+The value at the vertex where the paths diverge has $H\ge T\to\infty$.
+The polynomial equations for the two tails and the endpoint relation
+therefore have solutions at infinitely many starting values. In the
+quotient of the polynomial ring over $\ovQ$ by these equations, no
+nonzero polynomial in the starting variable vanishes. Localization
+over its rational function field is nonzero. Taking a field quotient
+there gives a transcendental starting value with the same equations.
+The two first shifts are distinct, contradicting Lemma~\ref{radical}.
+
+Since every shift is even, each leaf satisfies
+\[
+         u^2\equiv x_0^2+rc-\sum_{\text{path}}\sum_i z_i^2
+                      \pmod {4\sO_L}.
+\]
+Only the unordered multiset of nonzero $z_i$ matters. For any $s>0$
+the geometric series give
+\[
+          2^r\le e^{s r C_0}
+                 \prod_{0\ne z\in\sO_L}(1-e^{-s H(z)})^{-1}.
+\]
+The product is finite by $H(z)\ge1$ and the theta hypothesis. Choose
+$s C_0<\log 2$ and take $r$ arbitrarily large, a contradiction.
+\end{proof}
+
+\section{Counting in abelian extensions}\label{count}
+Here we first count descriptions in a large ambient field. We will
+apply the bound only to a few coefficients whose cost is small compared
+to that of the element being described.
+
+\begin{lem}\label{ambient}
+Let $N\ge2$ and form a compositum with at most one prime power
+$q=p^a\le N$ per prime. Use the real subfield of $\Q(\zeta_q)$ in
+each factor except at most $b$ primes, where the full field is allowed.
+Include $2,3$ among the exceptions if they occur. For $R\ge1$, the
+number of integers of $H\le R$ in this compositum is at most
+\[
+                      \exp(C_b R\log(2N)).
+\]
+\end{lem}
+\begin{proof}
+At one prime write $F$ for the product of the other factors. We use
+coprime discriminants, so that the integral bases tensor and conjugate
+averages separate over the factors. Put $h=p^{a-1}$. In the full
+factor the expansion
+\[
+       x=\sum_{0\le j<h}\zeta_q^j c_j,\qquad c_j\in\sO_{F(\zeta_p)}
+\]
+is integral by the power basis, and $H(x)=\sum_j H(c_j)$ by orthogonality
+over $F(\zeta_p)$. Write $c=\sum_{0\le l<p}\zeta_p^l a_l$ with
+$a_l\in\sO_F$, unique up to a common translation. For a uniform
+reference position $i$,
+\begin{equation}\label{reference}
+  \mathbb E_i\sum_l H(a_l-a_i)=\frac{2(p-1)}p H(c).
+\end{equation}
+Indeed $(p-1)H(c)=\sum_{l<k}H(a_l-a_k)$ by the root average.
+Take a reference attaining at most the mean.
+
+Suppose now the factor is real and $p\ge5$. Inversion on the $p$-factor
+pairs $c_j$ and $c_{h-j}$ for $j>0$ with equal costs. For one member
+of each pair use \eqref{reference}, with total coefficient cost at most
+$2H(c_j)$. Each remaining coefficient in $F$ multiplies a real sum
+$\zeta_q^{j+hl}+\zeta_q^{-(j+hl)}$ after pairing. The position zero
+requires a sharper identity. Put $d=(p-1)/2$, $w_i=\zeta_p^i+\zeta_p^{-i}$
+for $1\le i\le d$ and write $c_0=\sum_i w_i b_i$ with $b_i\in\sO_F$.
+Indeed the nonzero powers of $\zeta_p$ form an integral basis, paired by
+inversion. Since $\sum w_i=-1$,
+\begin{equation}\label{real-ref}
+ c_0=-b_j+\sum_i w_i(b_i-b_j),\qquad
+ \mathbb E_j\left(H(b_j)+\sum_i H(b_i-b_j)\right)=H(c_0).
+\end{equation}
+Both costs equal $(p/d)\sum_i H(b_i)-(2/d)H(\sum_i b_i)$.
+Thus a choice of references leaves the total coefficient cost in $F$
+at most $H(x)$.
+
+First remove all exceptional factors with \eqref{reference}, at total
+cost at most $2^b R$. Keep nonzero entries, each tagged with the
+corresponding exceptional monomials, at most $N$ choices per prime.
+They start an ordered forest. For each nonrational entry remove a
+real factor on which it depends, recording nonzero coefficients as
+children. Each edge is labelled by $-1$ or by
+$\zeta_q^i+\zeta_q^{-i}$. The children cost at most the parent
+in total. If there is just one child its edge is nonconstant and the
+ratio of parent to child cost is at least $3/2$. In fact the mean
+square of the real sum is $2-2/(p-1)$ or $2$ according as its root has
+order $p$ or a higher power. Stop at rational integers.
+
+All nonzero entries cost at least one. The forest has $O_b(R)$ leaves,
+and telescoping the loss of at least $1/2$ at each node of one child
+bounds their number by $O_b(R)$ as well. All other internal nodes
+are bounded in number by the number of leaves. A traversal with
+balanced parentheses records the shape in $O_b(R)$ bits. The signed
+integer leaves have total absolute value $O_b(R)$, so unary lengths
+and signs use that many bits. The edge and exceptional labels need
+$O_b(\log(2N))$ bits each. The description recovers the integer by
+evaluation, which proves the bound, encoding zero separately.
+\end{proof}
+
+For $n\ge1$ put $\Ms_n=\Q(\zeta_{\operatorname{lcm}(1,\ldots,n)})$,
+$A_n=A\cap\Ms_n$. This filtration changes only at prime powers.
+At $n=p^a$ let $P$ be normalized trace from $\Ms_n$ to $\Ms_{n-1}$.
+It is orthogonal projection for $H$ and maps $A_n$ onto $A_{n-1}$
+by abelianity. Let $\Lambda_n=(1-P)\sO_{A_n}$.
+
+\begin{lem}\label{projected-count}
+Under the hypotheses of Theorem~\ref{theta} there exist $c,C'>0$ such
+that for all sufficiently large prime powers $n$, the nonzero elements
+of $\Lambda_n$ have $H\ge c\sqrt n$, and for $R\ge c\sqrt n$
+\[
+       \log\#\{v\in\Lambda_n:H(v)\le R\}
+               \le C'\frac{R}{\sqrt n}\log(2n).
+\]
+\end{lem}
+\begin{proof}
+Write $D$ for the degree bound of Theorem~\ref{theta}. Inversion in a
+single prime factor of $\gal(\ab/\Q)=\prod_p\Z_p^\times$ acts trivially
+on $A$ outside a fixed finite set. Indeed its image has order dividing
+two and projection to the finite pro-$2$ part has open kernel.
+Include $2,3$ in this exceptional set.
+
+Write $F$ for the other full factors of $\Ms_n$. The group
+$G=\gal(\Ms_n/A_n)$ projects onto an index at most $D$ subgroup of
+$(\Z/n)^\times$. The coefficients in the integral basis expansions
+at $p$ of an element $x\in\sO_{A_n}$ are fixed by single-factor
+inversions at the other nonexceptional primes, by uniqueness.
+Lemma~\ref{ambient} therefore applies to them, allowing one further
+exception for $\zeta_p$.
+
+For $a\ge2$, use the expansion in powers of $\zeta_n$ with positions
+$0\le j<h=p^{a-1}$ over $F(\zeta_p)$. The projection $(1-P)x$ consists
+exactly of the positions $p\nmid j$. The $G$-action permutes them by
+multiplication modulo $h$, with automorphisms and factors of modulus one
+on coefficients. There are at most $D$ orbits, each of size at least
+$\varphi(h)/D\ge\sqrt n/(2D)$. The costs are constant on each orbit
+and a single coefficient determines the others. Thus the minimum follows,
+and $D$ or fewer coefficients of $H\le 2DR/\sqrt n$ determine a vector
+of cost at most $R$. Apply Lemma~\ref{ambient}, using only zero when
+the bound is below one.
+
+For $a=1$, use $x=\sum_{i\in(\Z/p)^\times}\zeta_p^i b_i$
+and let $\bar b$ be the mean of the $b_i$. Then
+\[
+ Px=-\bar b,\quad (1-P)x=\sum_i\zeta_p^i(b_i-\bar b),\quad
+ H((1-P)x)=\frac{p}{p-1}\sum_i H(b_i-\bar b).
+\]
+Let $U$ be the image of $G$ on the $p$-factor. The summands in the
+last expression are constant on $U$-orbits. For cost at most $R$ the
+differences $e_i=b_i-b_1$ are integral with $H(e_i)\le4DR/p$.
+At least one is nonzero for a nonzero projection, giving the minimum.
+Choose one index per orbit and the index $u$ of a generator of $U$.
+With a fixed lift $g\in G$ of $u$, we have $e_{ui}=g e_i+e_u$.
+Therefore these at most $D+1$ differences determine all others
+and hence the projection. Apply Lemma~\ref{ambient} again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{theta}]
+For every Euclidean lattice, the sum of the Gaussian $e^{-s\|x\|^2}$
+on a translate in its span is maximal at the zero translate. Indeed
+the periodization has an absolutely convergent Fourier series with
+positive coefficients by the Gaussian transform.
+For each $v\in\Lambda_n$ the fiber above $v$ in $\sO_{A_n}$ is a
+translate of $\sO_{A_{n-1}}$. Its $P$-parts lie in the real span of
+that lattice. Orthogonality gives
+\[
+ \Theta_{A_n}(s)\le\Theta_{A_{n-1}}(s)
+                          \sum_{v\in\Lambda_n}e^{-sH(v)} .
+\]
+For fixed $s>0$ and sufficiently large $n$ the count in
+Lemma~\ref{projected-count} is at most $\exp(sR/2)$ for $R\ge c\sqrt n$.
+Summing over unit shells shows that the last factor is
+$1+O_s(\exp(-sc\sqrt n/2))$. These errors are summable, so passage to
+the union gives $\Theta_A(s)<\infty$.
+
+Take $B$ normal by enlargement and put $A'=(BA)\cap\ab$.
+It satisfies the same hypotheses with at most a factor $[B:\Q]$
+in the degree bound, since $[A':A]\le[B:\Q]$ and all subextensions
+of $\ab$ are Galois. A basis of $B$ over $B\cap\ab$ consisting of
+integers stays a basis over $\ab$. Multiply its trace-dual basis by a
+fixed positive integer to clear denominators. For $x\in\sO_{BA}$
+the resulting cleared coordinates $\beta_j$ belong to $\sO_{A'}$,
+by the relative trace over $\ab$ and normality of $B$.
+The trace is a sum with a fixed number of fixed multipliers on
+conjugates, so $H(\beta_j)\le C_B H(x)$. The tuple is injective.
+With $l$ coordinates, $\Theta_{BA}(s)\le\Theta_{A'}(s/(lC_B))^l$.
+\end{proof}
+
+
+\section{Bounded moments in a fixed compositum}\label{transfer}
+Suppose from now on that $L$ is as in Theorem~\ref{infinite} and that
+$P(\sO_L)=m<\infty$. Put $E=E_L$. By taking a finite set of generators
+over $E$ and their conjugates we can fix a totally real normal number
+field $B$ with $L\subset BE$. We adapt the argument of
+\cite[\S\S3--4]{Project} to this fixed factor.
+
+Loxton's estimate \cite[\S6, (6.1)]{Lo} implies that for each $\eps>0$
+a cyclotomic integer $z$ is the sum of at most
+$C_\eps(1+H(z))^{1+\eps}$ roots of unity. In particular its house
+$\house z$ satisfies the same bound. Thus $M_p(z)$ bounds its house
+for every $p>1$. For $1<p<2$ use $H(z)\le M_p(z)\house z^{2-p}$
+and choose $(2-p)(1+\eps)<1$. For $p\ge2$ use power means.
+The cleared coordinates $\beta_j$ of Section~\ref{count} satisfy
+$M_p(\beta_j)\le C_{B,p}M_p(x)$ by the trace formula. Consequently,
+for integers in $B\ab$, bounded $M_p$ implies bounded house and an
+expression as a sum of a bounded number of roots of unity with
+coefficients from a fixed finite subset of $B$.
+
+\begin{prop}\label{bounded-house}
+Every set of bounded house in $\sO_L$ is finite. In particular for
+each $p>1$ every bounded $M_p$-ball in $\sO_L$ is finite.
+\end{prop}
+\begin{proof}
+An infinite sequence of distinct integers of bounded house in $L$
+would give such a sequence $x_i$ in $E$. Indeed the coefficients of
+the relative minimal polynomials over $E$ are integral of bounded
+house and the degrees are bounded. Finitely many possible coefficients
+would give only finitely many roots.
+
+Pass to an ultrapower of $\ovQ$ for a free ultrafilter on the indices.
+In the multiplicative group $\Gamma$ of sequences of roots of unity the
+torsion subgroup is the constant group $\mu$ of roots of unity. The
+quotient $V=\Gamma/\mu$ is a rational vector space by divisibility.
+Since $\mu$ is divisible, it is injective as an abelian group, so
+choose a multiplicative section $s$ of this quotient.
+
+The monomials $s(v)$ are linearly independent over the constant field
+$B\ab$. First consider coefficients in $\ab$. In the mean square of a
+fixed linear combination the cross terms tend to zero along the filter.
+In fact any nonzero direction has order tending to infinity even after
+multiplication by a constant root of unity. The normalized trace of a
+primitive $q$th root equals $\mu_{\rm Mob}(q)/\varphi(q)$, with
+$\mu_{\rm Mob}$ the M\"obius function, and cyclotomic coefficients
+are rational linear combinations of roots. The diagonal terms have
+strictly positive sum for a nontrivial combination. A basis of $B$
+over $B\cap\ab$ remains independent over $\ab$ in each field, giving
+the assertion for $B\ab$.
+
+The sequence $x=(x_i)$ is a finite linear combination of monomials over
+$\ab$ by Loxton, with at least one nonzero direction. We can take $m+1$
+conjugates $P_1,\ldots,P_{m+1}$ by sequences of cyclotomic automorphisms
+so that the rational spans of their supports form a direct sum.
+Indeed, fix root representatives for bases of the original span and
+the previously chosen spans. For every nontrivial integer product
+$\gamma$ of the original basis, every product $\gamma'$ of the previous
+ones and $\xi\in\mu$, forbid $g_i(\gamma_i)=\xi\gamma'_i$. Each such
+equality holds with probability at most $1/\varphi(\ord\gamma_i)$
+under a uniform automorphism of a cyclotomic field containing the
+entries. This tends to zero along the filter. Enumerate the countable
+requirements. At $i$ satisfy the longest feasible initial segment of
+length at most $i$, using cyclotomic number fields and extending
+the automorphism. Its length tends to infinity along the filter.
+Clearing rational denominators proves the separation. Constant
+coefficients have only finitely many conjugates, so remain constants.
+Each $P_j$ comes from integers of $E$ since $E/\Q$ is abelian.
+
+Choose a basis in each block and clear the finitely many denominators
+so that the $P_j$ are Laurent polynomials in disjoint blocks of
+variables, one variable for each divided basis direction. Complex
+conjugation acts by conjugating coefficients and inverting variables.
+Independence of the monomials makes the polynomials real valued on
+the product of unit circles. Each is nonconstant and hence has a point
+of nonzero differential. Its values near that point contain an interval.
+Choose integers $a_j,b_j$ with $a_j>0$ so that
+$Q_j=a_j P_j-b_j$ has a zero with nonzero differential there.
+
+In the fields of the sequence write $\sum_j Q_j^2=\sum_{\nu=1}^m y_\nu^2$
+integrally. The $y_\nu$ have bounded house by total reality. They too
+are Laurent polynomials over $B\ab$, on enlarging the list of directions
+to a basis of the joint span and further dividing basis vectors by
+integers. This change on each old circle is a power map, surjective
+with nonzero differential, so the chosen zeros lift. The square
+identity holds identically by monomial independence. Conjugation as
+above makes each $y_\nu$ real on the full torus. At the product
+of the lifted zeros every real $y_\nu$ vanishes. The quadratic terms
+then give an equality of sums of squares of real differentials.
+On the left the rank is $m+1$ by the separate variables, and on the
+right it is at most $m$, a contradiction.
+\end{proof}
+
+
+\section{One prime power at a time}\label{period}
+The bound required in Theorem~\ref{theta} will follow from a counting
+argument for simultaneous translates of Gaussian periods.
+\begin{prop}\label{pure}
+There is a uniform bound for $[E\cap\Q(\zeta_{p^a}):\Q]$.
+\end{prop}
+\begin{proof}
+Otherwise take such intersections of degrees $d\to\infty$. Let $b$
+be the least conductor exponent of the intersection, $q=p^b$ and
+$U\subset(\Z/q)^\times$ its fixing group, of size $s=\varphi(q)/d$.
+Necessarily $s\to\infty$. If $s$ is bounded along a subsequence,
+the coefficients of the monic polynomial with roots $\zeta_q^v$ for
+$v\in U$ are integers in $E$ of bounded house. They generate the
+intersection because their common stabilizer is $U$. This contradicts
+Proposition~\ref{bounded-house}. For odd $p$ and $b\ge2$, $U$ injects
+modulo $p$. Otherwise it contains the unique subgroup of order $p$
+and the conductor drops. For $p=2$, the intersection is real and the
+real tower is a chain, so minimality gives $s=2$ at high levels.
+We may therefore assume $p$ tends to infinity, is odd and is unramified
+in $B$.
+
+Put $r=m+1$, $J=(4m)^r$. We choose $r$ periods $t_l\in E$ and consider
+all the sums
+\begin{equation}\label{shifted}
+     \sum_{l=1}^r(t_l+n_l)^2=\sum_{\nu=1}^m y_\nu^2,\qquad
+                          n_l\in\{0,1,\ldots,J\}.
+\end{equation}
+For $b=1$, take $t_l=\sum_{v\in U}\zeta_p^{c_l v}$ for $r$ distinct
+cosets $c_l U$, leaving an unused coset. For $b\ge2$ set
+$h_0=p^{b-1}$ and
+\[
+                   t_l=\sum_{v\in U}\zeta_q^{(1+l h_0)v}.
+\]
+All periods are real. At $b=1$ the root average gives
+$H(t_l)=s(p-s)/(p-1)\le s$. At $b\ge2$ the positions $v\bmod h_0$
+are distinct, giving $H(t_l)=s$ by orthogonality. Thus the total
+cost on the right of \eqref{shifted} is at most $(r+o(1))s$
+uniformly over the fixed grid.
+
+Choose one representation for every grid point. They and the intersection
+at $q$ belong to a single number field $K\subset L$, inside
+$M=F(\xi)$, $\xi=\zeta_{p^a}$, for some $a\ge b$ increased if necessary.
+Here $F$ is the compositum of $B$ and a finite cyclotomic field of
+conductor prime to $p$. Thus $F$ is unramified at $p$, and $F$ and
+$\Q(\xi)$ are disjoint with coprime discriminants. The image of
+$G=\gal(M/K)$ on $\Q(\zeta_q)$ is exactly $U$ by the choice of $K$.
+
+Put $h=p^{a-1}$, $u=p^{a-b}$ and $F'=F(\zeta_p)$. Use arrays
+\[
+          y=\sum_{0\le j<h,\ 0\le k<p} b_{jk}\xi^{j+hk},
+                          \qquad b_{jk}\in\sO_F.
+\]
+Each row is defined up to a common addition, also modulo $2$,
+by the cyclotomic power basis and $\Phi_{p^a}(X)=\sum_{k=0}^{p-1}X^{hk}$.
+The cost in row $j$ is
+\[
+                    \frac1{p-1}\sum_{k<l}H(b_{jk}-b_{jl}),
+\]
+and row costs add to $H(y)$. The $G$-action permutes rows by
+multiplication on positions and preserves costs within a row orbit.
+
+For $b=1$ keep all rows. For $b\ge2$ keep all nonzero rows and leave
+row zero as an arbitrary element of $F'$. In the first case the total
+cost is $o(p)$ since $d\to\infty$. In the second case every kept row
+has at least $s$ conjugate positions as a row, since fixing a nonzero
+index forces the acting unit to be $1\bmod p$. Thus each kept row
+costs at most $r+o(1)$. In both cases a single coefficient value
+occurs more than $p/2$ times in each kept row. Otherwise there would
+be at least $p^2/4$ unequal pairs, each contributing at least one
+before division. Subtract the majority coefficient. This normalization
+is unique and equivariant under $G$. If $Q$ positions remain nonzero
+in a row, the zero--nonzero pairs alone bound the row cost below by
+\[
+                  \frac{p-Q}{p-1}\sum_k H(b_{jk}).
+\]
+First $Q$ is at most twice the row cost, then $Q=o(p)$ uniformly.
+Consequently the sum of all normalized coefficient costs in kept
+rows of all roots is at most $(r+o(1))s$.
+
+Reduce \eqref{shifted} modulo $2$. Squaring doubles positions bijectively
+and squares coefficients. The $rs$ period positions are distinct.
+They occur in kept rows, with exactly $r$ in each occupied row in the
+case $b\ge2$, since $u v$ are distinct modulo $h$. In the case $b=1$
+there are $rs=o(p)$ in row zero, together with a possible scalar.
+Since $m$ is fixed and doubling permutes the rows, all arrays together
+occupy $o(p)$ positions in each compared row. Its congruence therefore
+holds coefficient by coefficient. At every original period position
+at least one root has a nonzero coefficient. Its $G$-orbit covers all
+$s$ positions of that period on reduction to level $q$, and consists
+of precisely those positions. A duplicate or an additional nonzero
+exponent in a kept row costs at least another $s$ by the same
+stabilizer bound. Hence each period occurs in one root only, and no
+other nonzero exponent occurs in the kept rows.
+
+At each such position the coefficient $z$ satisfies
+$z^2\equiv1\bmod 2\sO_F$, and $H(z)\le1+o(1)$ by the orbit costs.
+Unless $z^2=\pm1$, both $(z^2\pm1)/2$ are nonzero algebraic integers.
+The norm gives
+\[
+       \log 4\le\av_\sigma\log|\sigma(z^4-1)|
+              \le\av_\sigma\log(1+|\sigma z|^4)\le H(z),
+\]
+where $\log(1+x^2)\le x$ for $x\ge0$. This is impossible. There
+are at most four choices for one coefficient per period, and $G$
+determines the rest. Thus
+\[
+             y_\nu=Y_\nu+a_\nu,\qquad a_\nu\in F_0,\qquad
+             F_0=\begin{cases}F& b=1,\\F'&b\ge2,\end{cases}
+\]
+with at most $J$ possible patterns $(Y_\nu)_\nu$ over the entire grid.
+
+The $t_l$ are linearly independent modulo $F_0$ over $F_0$.
+For $b=1$ use the unused coset in the row relation. For $b\ge2$
+the coefficients at the $s$ positions $uv\bmod h$ are, up to a
+factor common across $l$ in each row, $\zeta_p^{lv}$. The matrix
+has rank $r$ by Vandermonde and $s\ge r$.
+In the vector space $M/F_0$, indicated by brackets, a fixed pattern
+in \eqref{shifted} forces
+\[
+    2\sum_l n_l[t_l]\in
+       \left[\sum_\nu Y_\nu^2-\sum_l t_l^2\right]
+                         +\operatorname{span}_{F_0}\{[Y_\nu]\}_\nu .
+\]
+The inverse image is contained in a proper affine subspace of $F_0^r$,
+so covers at most $(J+1)^{r-1}$ grid points. The $J$ patterns cannot
+cover the grid, proving the proposition.
+\end{proof}
+
+\section{Dyadic levels and involutions}\label{dyadic}
+We continue with $L,E,B,m$ as in Section~\ref{transfer}. The level
+filtration is from \cite[\S5]{Project}. We allow arbitrary dyadic
+ramification in $B$. Fix a nonzero
+sum $c$ of length $m$. Write $C_0$ for the union of odd-conductor
+cyclotomic fields, $C_a=C_0(\zeta_{2^a})$ for $a\ge1$ and $M_a=BC_a$.
+The level $\ell(x)$ is the least $a\ge0$ with $x\in M_a$.
+For all sufficiently large $a$ the extension $M_a/M_{a-2}$ is cyclic
+of order four, since $B\cap\ab$ lies in a fixed $C_j$. Denote the
+involution over $M_{a-1}$ by $g_a$. It negates $\zeta_{2^a}$ and
+extends to an automorphism of $B\ab$ fixing $B$, central by restriction
+to $B$ and $\ab$. It therefore preserves $L\cap M_a$.
+If $0\ne x\in M_a$ and $g_a x=-x$, call it anti-invariant at level $a$.
+Then $\ell(x^2)=a-1$. Otherwise a generator of the order-four group
+would send $x$ to $\pm x$, contradicting the action of its square.
+
+\begin{lem}\label{levelbounds}
+For each $1<p<2$ there are $\kappa,\alpha>0$ with
+$M_p(x)\ge\kappa 2^{\alpha\ell(x)}$ for every nonzero $x\in\sO_L$.
+Also there is $C_B>0$ such that at all sufficiently large $a$ and
+all dyadic valuations $v$, normalized by $v(2)=1$,
+\begin{equation}\label{local-bound}
+       v(g_a x-x)\ge 1-C_B/2^{a-1}\qquad(x\in\sO_{M_a}).
+\end{equation}
+For $a\ge1$ the absolute ramification index in each finite subfield of $M_a$
+is at most $[B:\Q]\,2^{a-1}$ at $2$.
+\end{lem}
+\begin{proof}
+Use the cleared coordinates $\beta_j$ in $A'=(BE)\cap\ab$ as in
+Section~\ref{count}. By Proposition~\ref{pure} and $[A':E]<\infty$,
+the pure dyadic intersections in $A'$ have degrees at most a constant $D$.
+At large level $a$ some $\beta_j$ has exact cyclotomic level $a$
+since $M_a\cap\ab=C_a$ and the coordinate traces preserve $M_a$.
+Expand in the orthogonal integral basis of powers of $\zeta_{2^a}$
+with positions below $2^{a-1}$ over a finite odd-conductor field.
+An odd position is occupied. The stabilizer of $\beta_j$ projects
+to an index at most $D$ subgroup on the $2$-power factor, so at least
+$2^{a-2}/D$ positions are occupied. Thus $H(\beta_j)\ge2^{a-2}/D$.
+Using Loxton as in Section~\ref{transfer} gives
+\[
+     M_p(x)\gg M_p(\beta_j)
+       \gg H(\beta_j)^{1-(2-p)(1+\eps)}
+\]
+with positive exponent for small $\eps$. Decrease $\kappa$ for low levels.
+
+For the local assertions, work in the compositum of a completion of $B$,
+a finite unramified factor and $\Q_2(\zeta_{2^a})$. The ramification
+bound follows at once. Let $G$ be its Galois group over $\Q_2$,
+$\Gamma$ that of the last factor and $e_G,e_\Gamma$ their inertia
+orders. Choose an integer $h>0$ above all upper ramification breaks
+of all completions of $B$ at $2$. For $u>h$, $G^u$ maps isomorphically
+to $\Gamma^u$, by Herbrand's quotient theorem and triviality on the
+first two factors. For the inverse Herbrand functions $\psi$ we have
+$\psi'_G=(e_G/e_\Gamma)\psi'_\Gamma$ on this range away from jumps.
+The cyclotomic calculation gives $\psi_\Gamma(k)=2^k-1$ for
+$1\le k\le a-1$, with $\Gamma^{a-1}$ the last group of order two
+\cite[\S9]{LF}. Indeed the lower indices are given by the valuations
+of $\zeta_{2^a}^i-\zeta_{2^a}$ in uniformizer units.
+Thus $g_a$ acts locally as the nonidentity element of $G^{a-1}$,
+and
+\[
+               \psi_G(a-1)\ge (e_G/e_\Gamma)(2^{a-1}-2^h).
+\]
+The lower group definition gives \eqref{local-bound} with $C_B=2^h$,
+since $e_\Gamma=2^{a-1}$. The estimate is uniform in the unramified
+factor, as required.
+\end{proof}
+
+\subsection{Two estimates at a minimum}
+In the estimates below fix $1<p<2$. All elements $s,t,x$ tested
+are in $\sO_L$, and $v$ denotes a dyadic valuation with $v(2)=1$.
+Let $F\subset L$ contain $c$ and its fixed representing coordinates, and
+let $T$ be the minimum of $M_p$ outside $F$ on $\sO_L$. We use such
+fields with $T\to\infty$, allowing $F$ infinite. The minimum exists
+whenever $F$ is proper by Proposition~\ref{bounded-house}. If $s^2\notin F$ and
+$M_p(s)\le(\lambda+o(1))T$ with $\lambda<2^{p/2}$, shortening $s^2+c$
+gives just one outside root $y$. Indeed two outside roots would have
+total cost at least $2T$ and at most
+$2^{1-p/2}(M_p(s)+M_{p/2}(c))$ by concavity. Thus
+\begin{equation}\label{one-out}
+            y^2=s^2+\delta,\quad
+            \delta=c-\sum_i z_i^2\in F^\times,\qquad z_i\in\sO_F .
+\end{equation}
+Both $s\pm y$ are outside $F$, since their product is $-\delta$.
+For an automorphism $g$ fixing $F$ write $u=s-gs$, $w=y-gy$.
+In situations where $g$ is defined only on a layer, we use this
+calculation when all entries are in that layer. If $v(u)\ge b$,
+$0\le b\le1$, then
+\[
+             w(2y-w)=u(2s-u),\qquad
+             v(w)\ge b,\qquad v(w\pm u)\ge(1+b)/2.
+\]
+In fact $v(w)<b$ gives a left side of valuation $2v(w)<2b$.
+Then $v(w^2-u^2)\ge1+b$, which gives the last inequality by squaring.
+The cheaper of $s\pm y$ costs at most
+\begin{equation}\label{cost-lift}
+                 2^{p-1}\big(M_p(s)+M_{p/2}(c)\big).
+\end{equation}
+At each embedding $|s|,|y|\le U=\sqrt{s^2+c}$, and by convexity on
+the square $[-U,U]^2$ we have $|s+y|^p+|s-y|^p\le(2U)^p$.
+
+For a second estimate take a nonzero anti-invariant $x$ for an involution
+$g$, with $s=x+1$ and \eqref{one-out} in its domain, $g$ fixing $F$.
+Since $v(s-gs)\ge1$, the halves
+\[
+           u=(y-gy)/2,\qquad b=(y+gy)/2
+\]
+are integral. Subtracting and adding conjugate equations gives
+\begin{equation}\label{antiprod}
+             ub=x,\qquad u^2+b^2+\sum_i z_i^2=x^2+1+c.
+\end{equation}
+In particular $u$ is nonzero anti-invariant, $b\ne0$ and $b^2\ne1$
+by the length of $c$. At each real embedding put $A=|u|$, $B'=|b|$,
+$X=|x|=AB'$ and $D=1+\house c$. Then
+\[
+                    A^p+(B')^p\le X^p+D^{p/2}+2^p.
+\]
+If $\min(A,B')\le2$ use \eqref{antiprod} for the larger entry.
+Otherwise both are at most $X/2$. Consequently, if $x$ is a minimizing
+anti-invariant of cost $R\to\infty$ and $M_p(u)\ge R$, then $b$ ranges
+over a fixed finite set. Pass to a fixed $b$. At embeddings with
+$|b|<1$, $(|b|^{-2}-1)X^2\le D$ bounds $X$ uniformly. At the others
+$|b|>1$ with a fixed positive gap. Hence
+\[
+        M_p(x)-M_p(u)=\av_\sigma(1-|\sigma b|^{-p})|\sigma x|^p
+                         \ge \epsilon R-O(1)
+\]
+for some $\epsilon>0$, a contradiction.
+
+\subsection{Excluding unbounded levels}
+Suppose the levels in $L$ are unbounded. Choose $J$ with
+$2^J>C_B[B:\Q]$ in Lemma~\ref{levelbounds}, and $1<p<2$ so close to
+one that $\lambda=2^{J(p-1)}<2^{p/2}$. Minimize $M_p$ on integral
+elements of level at least $n$ and let $a\ge n$ be the level attained.
+This is also a minimum $T$ outside $F=L\cap M_{a-1}$.
+As $n\to\infty$, $T\to\infty$, and the fixed inputs lie in $F$.
+
+Starting at this minimizer $t$, keep elements of level $a$ for at most
+$J$ steps. At step $j$ the current $t$ has
+$M_p(t)\le(2^{j(p-1)}+o(1))T$. Take $s=t+k$, $k=0$ or $1$ chosen
+so $s^2\notin F$. The cost increases by $o(T)$ by the triangle inequality.
+Use \eqref{one-out}. If $y$ has higher level, it is anti-invariant
+there because its square has level at most $a$. Otherwise $y$ has
+level $a$. Replace $t$ by the cheaper $s\pm y$ using \eqref{cost-lift}.
+At every dyadic valuation the deficit from one in the lower bound
+on $v(t-g_a t)$ is halved. By \eqref{local-bound} and the bound on
+ramification, at step $J$ we have $v(t-g_a t)\ge1$ by discreteness.
+Then $(t-g_a t)/2$ is a nonzero integral anti-invariant with $M_p$ at most
+that of $t$ by convexity. In either exit there is a minimum $R$ on all
+nonzero anti-invariants in $\sO_L$ of levels at least $a$, with
+\[
+                       T\le R\le(\lambda+o(1))T .
+\]
+
+Take a minimizer $x$ of level $b\ge a$ and use $s=x+1$. Its square
+has level $b$ since $\ell(x^2)=b-1$. The conjugates of $x$ occur in
+opposite pairs, giving $M_p(s)\le M_p(x)+1$ by concavity of the
+$p/2$ power. Whenever the root $y$ in \eqref{one-out} has higher
+level it is anti-invariant there and its level must be $b+1$ because
+$\ell(y^2)=b$. Replace $x$ by $y$. After $j$ such increases,
+\[
+       b\ge a+j,\qquad M_p(x)\le R+jD,\qquad D=1+\house c .
+\]
+The one-outside-root argument applies uniformly up to $j=\lfloor\sqrt T\rfloor$
+by the strict margin in $\lambda$. This many increases contradict
+Lemma~\ref{levelbounds}. Thus we reach $y$ of the same level $b$.
+
+Apply \eqref{antiprod} with $g_b$, writing $b_0$ for the invariant
+half and $u$ for the anti-invariant half. By $M_p(u)\ge R$,
+\[
+                  M_p(b_0)\le jD+D^{p/2}+2^p.
+\]
+For $j=0$ the second estimate above is a contradiction. For $j\ge1$
+the exponential lower bound puts $b_0$ in $M_{b-2}$, uniformly as
+$a\to\infty$ since $b\ge a+j$. Also $F\subset M_{b-2}$.
+But \eqref{antiprod} gives
+\[
+                 (b_0^{-2}-1)x^2=1+\delta-b_0^2 .
+\]
+This contradicts $\ell(x^2)=b-1$ since $b_0^2\ne1$.
+The levels, hence the dyadic ramification indices in $L$, are bounded.
+
+\subsection{The pro-\texorpdfstring{$2$}{2} part}
+If $\gal(E/\Q)$ has infinitely many involutions then there are
+nontrivial involutions of $L$ fixing any prescribed finite subset.
+Indeed impose triviality on $E\cap B$ and on the finitely many
+$E$-coordinates needed for the subset in $BE$. These finite conditions
+leave nontrivial elements of order two by taking the quotient of two
+involutions with equal restrictions. Extend by the identity on $B$.
+The extension is central on $BE$ since $B$ is normal and $E$ abelian,
+so it preserves $L$, where it acts nontrivially on $E$.
+
+Choose such involutions $g$ fixing the data for $c$ and all integers
+of $M_p\le n$. Here take $2^J$ above the common dyadic index bound and
+choose $p$ as before. For $F=L^g$ the minimum $T$ outside $F$ tends
+to infinity. Repeat the $J$ steps using \eqref{one-out} and
+\eqref{cost-lift}, now starting with the trivial bound $v(t-gt)\ge0$
+and with no higher exit. This gives an integral anti-invariant and
+a minimum $R$ on the nonzero anti-invariants in $\sO_L$ in the same
+interval as above. For a minimizer $x$ use $s=x+1$, whose square
+is outside $F$. Equation~\eqref{antiprod} and the second estimate
+give the contradiction directly.
+
+Write $G_2$ for the pro-$2$ part of $\gal(E/\Q)$. The images of
+the individual prime-adic unit groups in $G_2$ are finite. For odd
+primes this follows from the pro-odd principal units, and for $2$
+from bounded levels. They generate a dense torsion subgroup.
+Since there are only finitely many involutions, each kernel of
+multiplication by $2^k$ is finite by induction. Bounded torsion orders
+therefore imply finiteness of $G_2$. Unbounded orders would give a
+compatible sequence of elements $x_k$ of exact orders $2^k$ with
+$2x_{k+1}=x_k$, by the infinite branch lemma for a finitely branching
+tree. Then $x_1$ belongs to all $2^k G_2$, impossible on projecting
+to a finite $2$-group quotient detecting $x_1$. This proves that
+$G_2$ is finite.
+
+
+\begin{proof}[Proof of Theorem~\ref{infinite}]
+Under the assumption of finite $P$ in Section~\ref{transfer},
+Proposition~\ref{pure} and Section~\ref{dyadic} give both hypotheses
+of Theorem~\ref{theta} for $A=E$. Since $L\subset BE$,
+$\Theta_L(s)<\infty$ for every $s>0$. This contradicts
+Theorem~\ref{growth}.
+\end{proof}
+
+\clearpage
+\supppart{part-two}{II}{Short integers and small primes}
+In this part $K$ is totally real of degree $n$, $O=\sO_K$, and
+$H(x)=n^{-1}\Tr_{K/\Q}(x^2)$. Write $h$ for the absolute logarithmic
+Weil height. We first prove the estimate on curves used in the paper.
+
+\section{An estimate uniform in the field}\label{curve}
+\begin{lem}[Schur's inequality]\label{schur}
+Let $x_1,\ldots,x_m$ be real numbers of variance $V$, with denominator
+$m$ in the variance and $m\ge2$. Then
+\[
+      \prod_{i<j}(x_i-x_j)^2\le
+      \left(\frac{V}{m-1}\right)^{m(m-1)/2}\prod_{j=1}^m j^j.
+\]
+\end{lem}
+\begin{proof}
+For distinct points translate and rescale to mean zero and $V=m-1$.
+At a maximum on this compact sphere, Lagrange multipliers give
+$2\sum_{j\ne i}(x_i-x_j)^{-1}=x_i$, by summing and taking the scalar
+product with $x$. The monic polynomial $P_m$ of the roots therefore
+satisfies $P_m''-XP_m'+mP_m=0$, since the left side has degree below
+$m$ and vanishes at all roots. The unique monic solutions satisfy
+$P_j'=jP_{j-1}$ and $P_j=XP_{j-1}-(j-1)P_{j-2}$ by differentiation and
+the equation. Taking the product of $|P_m'|$ over the roots gives the
+squared Vandermonde. Exchanging the roots in the absolute resultant of
+$P_m,P_{m-1}$ and applying the recurrence yields
+$m^m(m-1)^{m-1}\cdots 1^1$.
+\end{proof}
+
+In particular, the average log distance over distinct indices is at
+most $\frac12\log V-\frac14+o(1)$, uniformly as $m\to\infty$. This follows
+from $\int_0^1 x\log x\,dx=-1/4$. The same statement holds with mean
+square in place of variance.
+
+\begin{prop}[Proposition 8.1]\label{curved}
+As $n\to\infty$, take irreducible polynomials $F\in K[T,U]$ of bounded
+total degree with $\deg_U F=d\ge1$ fixed. For $R,B>0$ fixed, let $S$
+be the set of solutions in $O\times K$ with $H(t)\le R$, $h(u)\le B$.
+If $c=\limsup n^{-1}\log(1+|S|)>0$ then
+\[
+                         dc\le\tfrac12\log R-\tfrac14 .
+\]
+\end{prop}
+\begin{proof}
+The rate is finite by packing. Distinct integers have mutual Euclidean
+distance at least $\sqrt n$ by the norm, so at most $(1+2\sqrt R)^n$
+are possible in the ball. Each gives at most $d$ choices of $u$ by
+irreducibility. Work along a subsequence attaining $c$. Fix
+$0<c'<c$, $\ell\ge2$ and the $m=d\ell$ monomials $T^aU^b$ with
+$0\le a<\ell$, $0\le b<d$.
+
+For a sufficiently large fixed $M$ each point belongs to the box
+$[-M,M]^2$ at at least $3n/4$ embeddings. Use Markov's inequality for
+$|\sigma t|^2$ and $\log^+|\sigma u|$. At each embedding the part of
+the curve in this box can be covered by at most $C$ parameterized
+arcs with derivatives through order $m$ bounded uniformly in terms of
+$M,m$ and the degree bound. This is the Yomdin--Gromov lemma
+\cite[Theorem 1]{BN} after rescaling, allowing constant maps at
+isolated points. Subdivide each parameter interval into $k$ equal
+parts and assign points in overlaps arbitrarily. For any $m$ points in
+one part the evaluation determinant satisfies
+\begin{equation}\label{arcs}
+                          |\Delta|\le C' k^{-m(m-1)/2}.
+\end{equation}
+Expand each row at the midpoint through order $m-2$ with remainder
+$O(k^{1-m})$. In a nonzero term the derivative orders below $m-1$
+must be distinct. The total order is at least $0+\cdots+(m-1)$.
+
+For fixed large $k$ put $p=c'/\log(2Ck)<1/4$, $s=\lfloor pn\rfloor$.
+Sample $s$ distinct embeddings. The probability they are all good for
+any one point is at least $2^{-s}$ by successive conditioning. For
+some such subset, partition the good points by the indicated parts
+at those embeddings. A single class has size at least
+$|S|(2Ck)^{-s}$, still exponential in $n$.
+
+In this class $m$ points have a nonzero evaluation determinant.
+Otherwise a nonzero linear combination over $K$ of our monomials
+vanishes throughout the class. Its $U$-degree is less than $d$,
+so it is coprime to $F$, also after extending coefficients to
+$\overline K$ by taking conjugates of a common factor. B\'ezout
+bounds the number of intersections independently of $n$.
+
+At each remaining embedding, expand the determinant along its $d$
+blocks of $\ell$ columns with the same $b$. Each term is a product
+of powers of the $u_i$ and $d$ Vandermonde determinants in disjoint
+blocks of $t_i$. Let $R_\sigma=m^{-1}\sum_i|\sigma t_i|^2$.
+Lemma~\ref{schur} on the blocks and AM--GM give
+\[
+ \log|\sigma\Delta|\le \log(m!)+(d-1)\sum_i\log^+|\sigma u_i|
+ +\frac{d\ell(\ell-1)}4\log\frac{R_\sigma}{\ell-1}
+ +\frac d2\sum_{j=1}^{\ell} j\log j .
+\]
+The mean of $R_\sigma$ over these embeddings is at most $R/(1-s/n)$.
+At finite places use integrality of the $t_i$ and the row bound
+$\max(1,|u_i|_v)^{d-1}$ in the ultrametric determinant inequality.
+Together with the real $u_i$ terms these contributions to the
+normalized product formula are at most $m(d-1)B$.
+
+Apply Jensen, use \eqref{arcs} and let $n\to\infty$ followed by
+$k\to\infty$ at fixed $\ell$. Since $p\to0$ and $p\log k\to c'$,
+\[
+ \frac{m(m-1)}2 c'\le
+ \log(m!)+m(d-1)B+
+ \frac{d\ell(\ell-1)}4\log\frac R{\ell-1}
+ +\frac d2\sum_{j=1}^{\ell}j\log j .
+\]
+Divide by $m(m-1)/2$, take $\ell\to\infty$ and then $c'\uparrow c$.
+The same integral as after Lemma~\ref{schur} gives the claim.
+\end{proof}
+
+\begin{cor}\label{paths}
+Suppose a set of distinct $t_0\in O$, with $H(t_0)\le R$, has
+exponential rate at least $c>0$ along a sequence. If, for a fixed $r$,
+each admits a path
+\[
+    t_{j-1}=t_j+\frac{a_j}{t_j-k_j},\quad
+    a_j\in K^\times,\quad k_j,t_j\in K,\qquad 1\le j\le r ,
+\]
+using $\exp(o(n))$ choices for the entire coefficient list per field
+and bounded $h(t_r)$, then $2^r c\le\frac12\log R-\frac14$.
+\end{cor}
+\begin{proof}
+Fix a most frequent list, retaining rate at least $c$. The composition
+of rational maps has degree $2^r$ by multiplicativity. In lowest terms
+write it as $A(U)/B(U)$. The polynomial $TB(U)-A(U)$ is irreducible
+by coprimality and has $U$-degree $2^r$. Use Proposition~\ref{curved}.
+For integral endpoints a fixed $H$-bound suffices since
+$h(t_r)\le\frac12\log(1+H(t_r))$.
+\end{proof}
+\section{The threshold for exponential growth}\label{threshold}
+For $v\mid2$ write $e_v,f_v$ for the ramification index and residue
+degree. Define
+\[
+ \rho=\frac1n\sum_{v\mid2,\,e_v>1}e_v f_v,\qquad B_s=\{t\in O:H(t)\le s\}.
+\]
+A binary representation will mean a sum of two squares in $O$.
+We prove the following version of the restriction in the main text.
+\begin{thm}[Theorem D]\label{small}
+There exist absolute $\eta,\alpha,c>0$ and $n_0$ such that if
+$n\ge n_0$, $P(O)=3$, $\sqrt5\notin K$ and $\rho\le\eta$, then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item at least $e^{cn}$ elements $t\in B_{2-\alpha}$ have $t^2+2$
+nonbinary and $(t-1)^2+4$ a square in $K$,
+\item no prime $p\le401$ splits completely, and
+$\prod_{\Nm\frp\le401}\Nm\frp<401^n$ over prime ideals of $O$.
+\end{enumerate}
+\end{thm}
+
+It suffices to work along sequences with $n\to\infty$, $P(O)=3$,
+$\sqrt5\notin K$ and $\rho\to0$. A set of size $\exp(o(n))$ or less is
+called negligible, meaning $\log(1+|\cdot|)=o(n)$. Fixing a parameter
+with negligibly many choices costs $o(n)$ in log cardinality. All
+statements below about such a sequence allow passage to subsequences.
+
+\subsection{Residues and signed sums}
+Congruences at the unramified dyadic places suffice throughout. Squaring
+there is injective modulo two. A nonzero number integral except at the
+ramified dyadic places, with denominator dividing $2^j$ there, has
+mean log absolute value at least $-j\rho\log2$ by the product formula.
+If distinct $x_i\in O$ have the same residue modulo two at every
+unramified dyadic place, apply this observation to $(x_i-x_l)/2$
+and average Lemma~\ref{schur} over embeddings. For a list of length
+$m\to\infty$ we get
+\begin{equation}\label{coset}
+    (1-\rho)\log2\le
+    \tfrac12\log\big(\av_i H(x_i)\big)-\tfrac14+o(1).
+\end{equation}
+Here Jensen passes to the average over embeddings. In particular
+any such list of mean cost bounded strictly below $4\sqrt e$ has
+bounded length. A specification at the unramified dyadic places
+admits at most $2^{\rho n}$ residue classes modulo $2O$.
+
+We use the following three estimates. Their proofs, including all
+exact checks, are in Section~\ref{checks}. Fix the resulting
+$0<\delta<10^{-6}$, independent of the sequence.
+\begin{lem}\label{signed}
+For all sufficiently late fields the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each $x\in O\setminus\{0,\pm1\}$ has $H(x)\ge5/3$, and 3 is
+nonbinary.
+\item For $t\in B_{3+\delta}$ outside a bounded set, every identity
+$t^2+3=y^2+z^2+w^2$ in $O$ with $w=0$ or $w=\pm1$ admits signs on
+$y,z$ for which
+\[
+ y+z=t+k,\qquad (y-k)(z-k)=-1,\qquad
+ k\in\begin{cases}\{-1,1\}&w=0,\\\{0\}&w=\pm1.\end{cases}
+\]
+\item For fixed $w\in O$ with $w^2\notin\{0,1,2\}$, every such identity
+with $H(t)\le3+\delta$ and $t^2\notin\{2,3,4\}$ has, after signs,
+$y+z=t+k$ with $k\in O$ from a bounded list depending on $w$,
+and $H(k)\le28$.
+\end{enumerate}
+\end{lem}
+In (iii) the list length is uniformly bounded along the sequence,
+independently of $w$. In both (ii) and (iii) put
+\begin{equation}\label{inverse}
+   a=(k^2+w^2-3)/2=(y-k)(z-k),\qquad t=y+a/(y-k).
+\end{equation}
+The identity gives $a\in O$ and (i) gives $a\ne0$. Either $y$ or $z$
+recovers $t$ for fixed $k,a$. We always choose the one with smaller
+$H$ when passing to the next step. The value $w^2=2$ is impossible
+at an unramified dyadic completion.
+
+\subsection{Moving the threshold below two}
+By packing extract a subsequence so that $n^{-1}\log |B_s|$ converges
+for every positive rational $s$. Let $R$ be the infimum of the rational
+$s$ with positive limit. Then $1\le R<\infty$ by the norm and the
+translated cube argument of Section~8 of the paper. Every fixed ball
+strictly below $R$ is negligible. Every fixed ball strictly above $R$
+has positive lower exponential rate by comparison with rational radii.
+
+\paragraph{First, $R\le3$.}
+Suppose $R>3$. Choose $\epsilon>0$ with $3+\epsilon<\min(R,10/3)$,
+$2(R-\epsilon/2)>R+3+\epsilon/2$. For each $t\in B_{R+\epsilon/2}$
+represent $t^2+3$ by three squares. The triples with all coordinates
+in $B_{R-\epsilon/2}$ permit only negligibly many $t$. By the sum
+of costs exactly one root $y$ is outside that ball in the remaining
+triples. The other two have $H(z)+H(w)\le3+\epsilon$, so one of them
+is $0,\pm1$ by Lemma~\ref{signed}(i). Fix $z,w$ while retaining
+exponentially many distinct $t$.
+
+At each unramified dyadic place $r=y-t$ has a fixed residue modulo two.
+It is nonzero. Otherwise $z^2+w^2\equiv3\bmod4$, requiring a square
+equal to 3 or 2 modulo four. A square root would respectively be
+1 or 0 modulo two, giving a contradiction modulo four. For any one
+lift $r_0$ the congruence $2r_0t+r_0^2\equiv3-z^2-w^2\bmod4$ fixes
+$t$ modulo two. Retain a common class modulo $2O$ at negligible cost
+in log cardinality. By the variance identity, the average of
+$H((t_i-t_j)/2)$ over ordered pairs is at most $(R+\epsilon/2)/2$.
+Fixing a suitable $j$ gives a positive fraction of distinct integral
+halves with $H\le3R/4$, by Markov's inequality. This contradicts
+the definition of $R$.
+
+\paragraph{Next, $B_{11/4}$ has positive rate.}
+Suppose it is negligible. For $t\in B_{3+\delta}$ use the same
+representations. If two roots $z,w$ are in $B_{11/4}$, fix them.
+When one is $0,\pm1$, the preceding residue calculation and
+\eqref{coset} bound the number of $t$. Otherwise
+\[
+          H(t)+H(y)\le9+2\delta-10/3<4\sqrt e .
+\]
+One of $t\pm y$ has at most this cost and its unramified dyadic residues
+are fixed. It determines $t$ by $(t-y)(t+y)=z^2+w^2-3\ne0$.
+Again \eqref{coset} bounds the number of possibilities. Over all
+such $z,w$ we lose a negligible set of $t$.
+
+Thus on the remaining inputs two roots have cost greater than $11/4$,
+so the third has cost below one and vanishes. Lemma~\ref{signed}(ii)
+gives a step \eqref{inverse}, apart from a bounded set, and the smaller
+child has cost at most $3+\delta/2$. It remains in $B_{3+\delta}$.
+For any fixed number $r$ of steps we can discard every input that stops
+early. A stopping value and its preceding list reconstruct the input,
+and there are only negligibly many such choices. The starting rate
+therefore remains bounded below by the same positive constant for every
+fixed $r$. This contradicts Corollary~\ref{paths} for $r$ large.
+
+\paragraph{Finally, $R<2$.}
+If $R\ge2$, start in $B_{11/4}$ and suppose the current input after $j$
+steps has $H\le3-2^{-j}/4$. In its representation choose $w$ of least
+cost. Then $H(w)\le 2-2^{-j}/12$, so there are negligibly many choices
+for each fixed $j$. Lemma~\ref{signed} gives a step \eqref{inverse}
+outside a negligible set, and the new bound is $3-2^{-j-1}/4$.
+For every fixed $r$ the lists of coefficients and the exceptional
+inputs over all stages are negligible. The same reconstruction
+argument again contradicts Corollary~\ref{paths}.
+
+\begin{proof}[Proof of Theorem~\ref{small}\textup{(i)}]
+If uniform constants failed, take a sequence with $\rho\le1/i$,
+$n\ge i$ and fewer than $e^{n/i}$ qualifying inputs at gap $1/i$.
+Extract as above and choose a rational $s$ with $R<s<2$. For
+$t\in B_s$ with $t^2+2$ nonbinary, a representation of $t^2+3$
+has some coordinate of cost below $5/3$. It must vanish by
+Lemma~\ref{signed}(i) and nonbinarity. Except for a bounded set,
+(ii) of that lemma gives $k=\pm1$ and
+$(y-z)^2=(t-k)^2+4$. Replacing $t$ by $-t$ when necessary gives
+the required square condition with at most two preimages. Thus the
+nonbinary inputs in $B_s$ are negligible along the sequence.
+
+For all remaining inputs represent $t^2+2$ by two squares. Use (ii)
+with $w=1$ to obtain a step with $k=0$, except on a bounded set.
+The smaller child at stage $j$ has next cost at most
+$2-(2-s)2^{-j-1}$ if the current bound is $2-(2-s)2^{-j}$.
+To justify continued iteration, apply the nonbinary count just proved
+at each of the finitely many larger radii below two needed for any
+fixed number of steps. The assumed failure at gap $1/i$ applies at
+all these radii eventually. Corollary~\ref{paths} now contradicts
+the positive starting rate in $B_s$.
+\end{proof}
+\section{Logarithmic energy at the real and finite places}\label{energy}
+In each field take a column of $m$ distinct integers of bounded $H$,
+where $m\to\infty$. At a uniformly random real embedding let $\mu$
+be the uniform empirical probability on their images. The laws of
+these random measures are tight in the weak topology. Indeed the
+expected second moment is bounded, and the closed sublevels
+$\{\mu:\int x^2\,d\mu\le C\}$ are weakly compact. Pass to a
+limiting law, jointly on the tuples when several columns occur.
+In the limit write
+\[
+ I(\mu,\nu)=\iint\log|x-y|\,d\mu(x)d\nu(y),\qquad
+ I(\mu)=I(\mu,\mu),\qquad I_x=\EE I(\mu_x)
+\]
+for the marginal $\mu_x$ of a column $x$. All estimates below hold
+for every such limit.
+
+\begin{lem}\label{finite-energy}
+Choose a set of distinct prime ideals in each field, of norms $q\le Q$
+with fixed $Q$. Write
+\[
+       L_*=\liminf\frac1n\sum\log q,\qquad
+       D_*=\liminf\frac1n\sum\frac{\log q}{q-1}.
+\]
+For every column $t$, $I_t\ge D_*$. If the column has the form
+$t=x+a/(x-k)$ with $a,k\in O$, $a\ne0$, $x,a/(x-k)$ integral,
+$a,k$ fixed within each field and $|\Nm_{K/\Q}a|^{1/n}\le A$, then
+\[
+                 I_t\ \ge\ G(A):=D_*+\frac{\max(0,L_*-\log A)}{Q+1}.
+\]
+\end{lem}
+\begin{proof}
+At a prime of norm $q$ the fraction of ordered pairs agreeing modulo
+the $j$th power is at least $q^{-j}$ by Cauchy--Schwarz. If at most
+$s$ residues occur at the first level, use $1/(s q^{j-1})$ instead.
+Removing the diagonal costs $1/m$ with denominator $m^2$. Each
+coincidence gives a contribution of $\log q$ at that level to the
+log absolute norm of a nonzero difference. Sum first to a fixed depth,
+divide by $n$, and average over all ordered pairs off the diagonal.
+The number of selected ideals is $O_Q(n)$, so the total diagonal error
+at fixed depth tends to zero.
+
+For rigor in passing to the limit, replace the real kernel by
+$g_b(x,y)=\frac12\log(b^2+(x-y)^2)$, with a real parameter
+$0<b<1$. It bounds the kernel above and its diagonal contributes
+$(\log b)/m$. Its expected integral converges by weak convergence and
+uniform integrability of positive logarithmic tails from the second
+moments. Let $b\downarrow0$ by monotone convergence after subtracting
+from an integrable majorant. Let the depth tend to infinity. A restriction
+to $s$ residue classes contributes $q\log q/(s(q-1))$ before division
+by $n$. This proves the first bound and, even for empty collections,
+shows that the limiting measures are almost surely nonatomic.
+
+If $a$ is a unit locally, $x-k$ is a unit there. The map on residues
+$v\mapsto k+v+a/v$ is invariant under $v\mapsto a/v$, which has at
+most two fixed points. Thus $s\le(q+1)/2$, gaining at least
+$\log q/(q+1)$. The log norms at primes dividing $a$ sum to at most
+$n\log A$. This proves the second bound.
+\end{proof}
+
+We need the concavity inequality $2I(\mu,\nu)\ge I(\mu)+I(\nu)$.
+For finite second moments use the preceding regularization and the
+identity
+\[
+ \tfrac12\log(1+v^2/b^2)
+       =\int_0^\infty e^{-bu}(1-\cos(uv))\,\frac{du}{u},
+\]
+obtained by differentiation. The difference of the two sides of
+the regularized inequality is the integral of
+$e^{-bu}|\widehat\mu(u)-\widehat\nu(u)|^2/u$. Pass to the limit as
+above. In particular cross energies are finite for finite self energies.
+
+\begin{lem}\label{double}
+If $t=x-1/(x-k)$ for columns of distinct integral elements with
+bounded $H$ and fixed $k\in\{-1,0,1\}$, then $I_t\ge2I_x$.
+\end{lem}
+\begin{proof}
+Let $\mu=\mu_x$, and let $\nu$ be its image under $g(x)=k-1/(x-k)$.
+These laws pass to the limit since $\mu$ has no atom at the pole.
+In the fields $x-k$ is a unit and its inverse is $x-t$. Both have
+bounded mean square. Thus the log absolute values are uniformly
+integrable at both ends and $b_\mu=\int\log|x-k|\,d\mu$ has expectation
+zero. Factoring differences gives
+\[
+        I(\nu)=I(\mu)-2b_\mu,\qquad
+        I(\mu_t)=I(\mu)+I(\mu,\nu)-b_\mu .
+\]
+Indeed $f(x)-f(y)=(x-y)(x-g(y))/(x-k)$ for $f(x)=x-1/(x-k)$.
+The moments and the preceding lemma ensure finite expected energies.
+Apply concavity and take expectations.
+\end{proof}
+
+\begin{lem}\label{lag}
+If the limsup of the average $H$ of a column of distinct integers
+is at most $R$, then for every $a>0$
+\begin{equation}\label{weighted}
+ I_x\le U_a(R):=\tfrac12\left(
+  (1+a)\log R-\tfrac{1+a}2+
+  \tfrac{a^2-1}{2}\log(1+a)-\tfrac{a^2}2\log a\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+After dropping a possible zero entry the norm gives
+$\EE\int\log|x|\,d\mu_x\ge0$, by truncation from below and passage
+to the limit. For the image $\lambda$ under $x\mapsto x^2$ we have
+$I(\lambda)\ge2I(\mu_x)$ by the difference of squares and concavity
+against the reflected measure.
+
+We detail the weighted discriminant argument of \cite[\S3]{Dyadic}.
+For $l\ge2$, $b=al$ and positive real numbers $r_i$ of mean $V$,
+\begin{equation}\label{laguerre}
+ \prod_{i<j}(r_i-r_j)^2\prod_i r_i^b
+ \le \left(\frac V{l-1+b}\right)^{l(l-1)+bl}
+          \prod_{j=1}^l j^j(j+b-1)^{j-1+b}.
+\end{equation}
+Scale to $V=l-1+b$. A maximizer is interior with distinct entries.
+The multiplier equation is
+$2\sum_{j\ne i}(r_i-r_j)^{-1}+b/r_i=1$, where the constant follows by
+multiplying by $r_i$ and summing. The monic polynomial of the roots
+solves $XP_l''+(b-X)P_l'+lP_l=0$. For this fixed $b$ the unique monic
+solutions obey
+\[
+\begin{split}
+ XP_j'&=jP_j+j(j+b-1)P_{j-1},\\
+ P_j&=(X-2j-b+2)P_{j-1}-(j-1)(j+b-2)P_{j-2},\\
+ P_j(0)&=(-1)^j\prod_{i=1}^j(i+b-1).
+\end{split}
+\]
+These identities follow by comparing coefficients, using
+$[X^i]P_j=(-1)^{j-i}\binom ji\prod_{k=i}^{j-1}(b+k)$.
+The absolute resultant of $P_l,P_{l-1}$ is
+$\prod_{j=1}^{l-1}[j(j+b-1)]^j$ by the recurrence. The first and last
+identities now give \eqref{laguerre} by taking the product of the
+derivatives at the roots and including the weight.
+
+Draw $l$ independent samples from $\lambda$ conditional on the random
+measure. Take log expectations in \eqref{laguerre}, divide by $l^2$,
+and use Jensen and $\EE V\le R$. The weight term on the left has
+nonnegative expectation. Letting $l\to\infty$ yields
+\[
+ 2I_x\le (1+a)\log\frac R{1+a}
+       +\int_0^1\big(u\log u+(u+a)\log(u+a)\big)\,du
+       =2U_a(R).
+\]
+\end{proof}
+\section{Three inverse steps}\label{split}
+\begin{proof}[Proof of Theorem~\ref{small}\textup{(ii)}]
+If either assertion fails for all choices of constants, take a sequence
+as in Section~\ref{threshold} with the failure at every index and
+extract the threshold $R<2$ obtained there. Pass to one of two cases.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A fixed prime $p\le397$ splits completely. Select all ideals
+above $p$, put $Q=p$ and use $D=\log p/(p-1)$,
+$G_A=D+\max(0,\log(p/A))/(p+1)$, $D'=D$.
+\item The product of norms up to 401 is at least $401^n$. Select
+these ideals, put $Q=401$ and use
+\[
+ D=\frac{\log401}{400},\qquad G_A=D+\frac{\log(401/A)}{402}
+ \quad(A=3,17),\qquad D'=\frac{401}{398}D .
+\]
+\end{enumerate}
+This covers complete splitting of 401 as well. In either case
+$D_*\ge D$ and $G(A)\ge G_A$ in Lemma~\ref{finite-energy}.
+
+For a column $t_2$ lying two unit steps back, namely
+$t_0=f_{k_1}(t_1)$, $t_1=f_{k_2}(t_2)$ with $f_k(x)=x-1/(x-k)$,
+$k_i\in\{0,\pm1\}$, we have $I_{t_2}\ge D'$. Only case (b)
+needs explanation. At a prime of norm 401 the last column avoids $k_2$
+and the roots of $(X-k_1)(X-k_2)-1$, because both denominators are units.
+The two roots are distinct and different from $k_2$. The possible
+discriminants $4,5,8$ have respective square roots $2,178,106$ modulo
+401. Thus at most 398 residues occur, giving the coefficient
+$401/(400\cdot398)$ of the log norm in Lemma~\ref{finite-energy}.
+All smaller prime powers $q$ are at most 398 and give
+$1/(q-1)\ge1/397>401/(400\cdot398)$. Sum over the selected ideals.
+
+The four strict inequalities we will use are
+\begin{equation}\label{numbers}
+ \begin{aligned}
+ U_{1/5}(9/5)&<2D,                 & U_{1/5}(17/9)&<2G_3,\\
+ U_{1/5}(21/11)&<4D',              & U_{3/20}(2)&<4G_{17}.
+ \end{aligned}
+\end{equation}
+For (a) and $p\le100$ the decreasing function $\log p/(p-1)$ alone
+is larger than $G_3$ at 397. For $p\ge100$, both
+$\log(p/A)/(p+1)$, $A=3,17$, are decreasing. It thus suffices to
+check (a) at 397 and (b) as written. In units of $10^{-8}$ the
+following table gives upper bounds on the left and lower bounds on
+the right, in row order in \eqref{numbers}.
+\[
+\begin{array}{c|r|rr}
+ &\text{upper}&\text{lower (a)}&\text{lower (b)}\\ \hline
+ 1&2500921&3022190&2996980\\
+ 2&5393047&5477126&5432477\\
+ 3&6031351&6044380&6039142\\
+ 4&8757661&9210935&9138984
+\end{array}
+\]
+The files \proofcode{local_energy.py} and \proofcode{local_401.py}
+verify these bounds by rational arithmetic as detailed in
+Section~\ref{checks}.
+
+For any sufficiently small fixed $\epsilon>0$, take the distinct
+$t_0\in B_{R+\epsilon}$, with $R+\epsilon<2$. This is a column of
+positive exponential rate, possibly depending on $\epsilon$. At each
+step represent $t_j^2+3$ by three squares, with $w$ of least cost.
+Whenever the indicated bound on $H(w)$ is strictly below $R$, we
+can fix $w$, then $k$ from Lemma~\ref{signed}, after discarding
+exceptions and retaining a column of positive rate. Order and sign
+the two other roots as in \eqref{inverse}, taking the smaller one as
+$t_{j+1}$. Both columns are injective because either determines $t_j$.
+The energy estimates always apply to the final retained rows, taking
+subsequential limits at fixed $\epsilon$ and then letting $\epsilon$
+decrease to zero. The strict comparisons avoid requiring a positive
+rate at $R$ itself.
+
+\paragraph{First step.}
+Since $H(w)<5/3$, the first step has $a=-1$ and $k=0,\pm1$.
+We have $H(t_1)\le(R+\epsilon+3)/2$. Lemmas~\ref{double} and
+\ref{lag} give $U_{1/5}(R)\ge2D$, so $R>9/5$.
+
+\paragraph{Second step.}
+Now $H(w)\le(R+\epsilon+9)/6<R$. If $w=0,\pm1$ the step is again a
+unit step. Otherwise $H(w)\ge5/3$. The three expressions $t_1\pm y\pm z$
+other than $-k=t_1-y-z$ are injective along the column since they are
+$2y-k$, $2z-k$ and $2t_1+k$. Each has fixed residues at the unramified
+dyadic places. By \eqref{coset} each has average cost at least
+$4\sqrt e-o(1)$. Sum the four costs and use $y^2+z^2=t_1^2+3-w^2$ to
+obtain
+\[
+ H(k)+H(w)\le4R+24+4\epsilon-3H(w)-12\sqrt e+o(1).
+\]
+If $R\le17/9$, this is below $6.9$ for small $\epsilon$. For $s\ge0$
+we have $|s-3|\le3e^{s/10}$ by maximizing the positive branch after
+multiplying by $e^{-s/10}$. Thus
+$\log|\Nm_{K/\Q}a|/n\le\log(3/2)+0.69<\log3$. The same norm bound
+holds in the unit case. Hence $U_{1/5}(R)\ge2G_3$, impossible if
+$R\le17/9$.
+
+Now $R>17/9$. A choice $H(w)\ge5/3$ would imply
+$H(t_2)\le(R+\epsilon)/4+17/12<R$ for a column of positive rate.
+This is impossible. We therefore have two unit steps, with
+$H(t_2)\le(R+\epsilon+9)/4$. Consequently $U_{1/5}(R)\ge4D'$,
+forcing $R>21/11$.
+
+\paragraph{Third step.}
+At this stage $H(w)\le(R+\epsilon+21)/12<R$. The fixed shift has
+$H(k)\le28$, also in the unit case. By AM--GM,
+$|\Nm_{K/\Q}a|^{1/n}\le(28+2+3)/2<17$. Lemma~\ref{finite-energy}
+applied to $t_2$ gives $I_{t_2}\ge G_{17}$. The first two steps
+then imply $U_{3/20}(R)\ge4G_{17}$, contradicting \eqref{numbers}.
+
+This proves (ii). Taking the smaller admissible $\eta$ and the larger
+degree threshold in the two parts gives simultaneous constants.
+\end{proof}
+\section{Exact inequalities and reproducibility}\label{checks}
+We prove Lemma~\ref{signed}. Decimal constants here are rationals.
+In every auxiliary function all log arguments are taken away from
+their zeros. Once a strict lower bound is proved, its use on the
+conjugates of algebraic integers either gives that bound on average
+or forces one of the arguments to vanish. We give the certificates
+and their domains explicitly. The source files named below are in the
+accompanying \proofcode{checks} directory.
+
+\subsection{Mean square of a single integer}\label{trace}
+For $x>0$ put $g(x)=x-\sum (w/1000)\log|P(x)|$, using the following
+pairs. The variable in the table is $X$.
+\[
+\begin{array}{r l @{\hspace{1cm}}r l}
+ w&P&w&P\\\hline
+616&X                 &134&X^3-5X^2+6X-1\\
+522&X-1               &13&X^3-6X^2+9X-1\\
+84&X-2                &24&X^3-6X^2+9X-3\\
+188&X^2-3X+1          &40&X^4-7X^3+13X^2-7X+1\\
+24&X^2-4X+2           &42&X^4-7X^3+14X^2-8X+1
+\end{array}
+\]
+The file \proofcode{four_trace.py} gives 24 increasing rational nodes
+in $(0,6)$ at which the product of the polynomials alternates in sign.
+Together with the root zero this accounts for all 24 roots, real and
+simple. Between roots, and above the last one, $g$ is strictly convex
+by factorization. At every node $g>1.762$ and $|g'|<0.001$, and
+$g'(6)>0$. Tangents up to 6 and monotonicity thereafter give $g>1.756$.
+
+Apply this to the conjugates of $x=t^2$ for a nonzero totally real
+algebraic integer $t$. If no polynomial vanishes, $H(t)>1.756$ by the
+norm. On the right of the table all five polynomials have no root
+modulo two in $\FF_4$, as checked there. Hence they are irreducible
+over $\Q$ by their degrees. Their roots have means $5/3,2,2,7/4,7/4$.
+On the left the only quadratic of root mean below $5/3$ requires
+$\sqrt5$. This proves the trace bound in Lemma~\ref{signed}(i).
+The sum of two nontrivial costs is at least $10/3$, so a binary
+representation of 3 would require $\sqrt3$ or $\sqrt2$. Neither
+can occur at an unramified dyadic place by reduction modulo four.
+We also record that if the field embeds in the unramified quadratic
+extension of $\Q_2$, the right column and the cases requiring $\sqrt2$
+are impossible. In this situation
+\begin{equation}\label{trace-f4}
+        H(t)>1.756
+        \quad\text{unless } t\in\{0,\pm1,\,\pm(1+\sqrt5)/2,\,\pm(1-\sqrt5)/2\}.
+\end{equation}
+
+\subsection{Two binary equations}\label{pairtests}
+First take $t^2+3=y^2+z^2$. At a real embedding write
+$h=t^2$, $A=h+3$, $p=y^2z^2$, $R(P)=P(y^2)P(z^2)$ and
+\[
+ V(c)=\frac{\big((1-2c)^2+p-h(1+4c)\big)^2-4(1-2c)^2p}{16}.
+\]
+For the following table we have $h-\sum w\log|P|>3$ with a fixed
+positive margin.
+\[
+\begin{array}{l r @{\quad} l r}
+ P&4\,000\,000w & P&4\,000\,000w\\\hline
+ h-1&39152&R(X^2-4X+2)&87360\\
+ h-2&372324&R(2X^3-17X^2+39X-16)&9010\\
+ h^2-7h+11&4944&V(0)&5264578\\
+ R(X-4)&154204&V(1)&427081
+\end{array}
+\]
+The identity $V(c)=\prod_{\pm,\pm}((t\pm y\pm z)^2/4-1/4-c)$
+follows by expansion. All four signed sums are 1 modulo two at
+the unramified dyadic places. Thus the factors are integral there
+and at all odd places. Denominators elsewhere divide a fixed power
+of two, giving an $O(\rho)$ loss in the mean logarithm of any nonzero
+table entry. Choose $\delta$ smaller than half the fixed positive
+margin. For $H(t)\le3+\delta$ some entry vanishes in every sufficiently
+late field.
+
+The first two entries give exceptional $t$, and the next requires
+$\sqrt5$. If a root is $\pm2$, say $y$, then $t^2-z^2=1$.
+At unramified dyadic places we get $t\equiv z+1\bmod2$ and then
+$2z\equiv0\bmod4$. The resulting $t\equiv1\bmod2$ gives only boundedly
+many $t$ by \eqref{coset}. The quadratic in $R$ requires $\sqrt2$.
+The cubic is primitive, nonmonic and irreducible modulo three, so has
+no algebraic integer root. The zero of $V(1)$ would require $\sqrt5$.
+Finally $V(0)=0$ gives $y+z=t\pm1$ after signs.
+
+For $t^2+2=y^2+z^2$, put $A=h+2$ and use the following table in
+$h-\sum w\log|P|>3.1$.
+\[
+\begin{array}{l r @{\qquad} l r}
+ P&10000w&P&10000w\\\hline
+ h-3&1400&p-4A+16&240\\
+ h-4&1310&(1-p)/4&17880\\
+ p-2A+4&2260&((1+4h-p)^2-16h)/16&2695
+\end{array}
+\]
+The last two entries in the right column are the products of $b$ and
+$b^2-1$, respectively, over $b=(t\pm y\pm z)/2$. This follows by
+evaluating $\prod_{\pm,\pm}(X\pm y\pm z)=(X^2-A)^2-4p$ at $t,t\pm2$.
+The same integrality and norm argument applies. The first two entries
+on the left give exceptional $t$, and the third would give a root
+with square 2. The top right entry would give $t^2-v^2=2$ for one
+root $v$, impossible at an unramified dyadic place since
+$t\equiv v\bmod2$ there. Thus $y+z=t+k$ after signs with $k=0,\pm2$.
+For $k=\pm2$, change all signs if necessary to take $k=2$.
+Then $(y-2)(z-2)=1$, so $t=2+v+1/v$ for a unit $v$ and every
+conjugate belongs to $(-\infty,0]\cup[4,\infty)$. On this range
+\[
+        x^2-\sum_{j=0}^3 w_j\log|x+j|>3,\qquad
+        (w_0,w_1,w_2,w_3)=(278,338,159,19)/100 ,
+\]
+with a fixed positive margin. Decrease $\delta$ to be smaller than
+this margin. The norm excludes all nonrational $t$ here, and only
+boundedly many rational integers are in the ball. This proves (ii).
+
+\paragraph{Verifying the margins.}
+For $h\ge64$ the absolute arguments are at most $(4h)^d$ with
+$d$ in column order respectively $(1,1,2,2,4,6,4,4)$ and
+$(1,1,2,2,2,4)$, by $y^2,z^2\le h+3$ and the factored expressions.
+In both cases $\sum wd<6$ and $h-6\log(4h)>3.1$ by monotonicity.
+For $|x|\ge8$ in the range test use $x^2-8\log(2|x|)>3$.
+
+On the compact parts use $h=64X$, $p=YA^2/4$ for $0\le X,Y\le1$,
+and $x=-8X$ or $4+4X$ for the range test.
+The two scripts \proofcode{pair_certificate.py} and
+\proofcode{binary_certificate.py} check bidegrees $(6,3),(4,2)$ and
+$(2,0)$ for the three tests, subtracting $1/10$ from $h$ for the
+second. For the first table the quadratic product is
+$p^2-4hp+2A^2-8A+4$. Reducing the cubic modulo $X^2-AX+p$ gives
+$LX+C$ with $L=2(A^2-p)-17A+39$, $C=-2Ap+17p-16$,
+so the product is $L^2p+LCA+C^2$.
+
+Convert powers to Bernstein coefficients by
+$X^i=\sum_{s=i}^d \binom si\binom di^{-1}B_{d,s}(X)$ on each axis.
+The basis is nonnegative with sum one. At each box test first the
+minimum target coefficient against the largest absolute coefficient
+for each log argument. If this fails, take $c>0$ for each polynomial
+to be the midpoint value of the Bernstein polynomial formed from the
+absolute coefficients. Using $\log|P|\le\log c-1+|P|/c$, bound $|P|$
+above by that polynomial and test the resulting lower bound coefficient
+by coefficient. Otherwise split at the midpoint by the de Casteljau
+recursion, taking both children. All coefficients have common integer
+denominators. Failure to certify before the depth limit aborts.
+The finite lists of strict inequalities supply uniform positive margins.
+The numbers of accepted boxes and maximal depths are
+$(658,23),(100,15),(9,6),(1,0)$ for the first table, the second and
+the two range intervals respectively.
+
+\paragraph{Logarithms.}
+After reduction by powers of two to $1\le x\le2$, write
+$z=(x-1)/(x+1)$. Use the first $l$ terms of
+$2\sum_{i\ge0} z^{2i+1}/(2i+1)$ with remainder between zero and
+$2z^{2l+1}/((2l+1)(1-z^2))$. Enclose $\log2$ in the same way,
+using the appropriate endpoint for its signed multiplier.
+The Bernstein and single-variable checks round outwards on the
+$2^{-44}$ grid with $l=8$ and the tail bound evaluated at $1/3$.
+The comparison files for \eqref{numbers} use rational arithmetic with
+$l=15$. For lower bounds on exponentials at positive arguments, use
+partial sums of the exponential series.
+\subsection{A fixed third coordinate}\label{fixedw}
+To prove Lemma~\ref{signed}(iii), first work on the real quadric
+$t^2+3=y^2+z^2+w^2$. For Chebyshev polynomials $T_j$ of the first
+kind define
+\[
+\begin{split}
+   x&=\frac{4-b^2}{4+b^2},\qquad u=\frac{w^2-2}{w^2+2},\qquad
+   c_j=\sum_{\ell=0}^3 A_{j\ell}T_\ell(u),\\
+   L(b,w)&=-\log(1+b^2/4)+\sum_{j=1}^8\frac{2c_jT_j(x)-c_j^2}{j},\\
+   1000 A&=
+   \begin{pmatrix}
+    557&68&47&21\\ -85&96&30&22\\ -31&167&37&33\\
+    381&487&367&124\\ 391&611&647&102\\ 153&369&447&-132\\
+    -49&-88&-54&-421\\ -607&-1241&-808&-689
+   \end{pmatrix}.
+\end{split}
+\]
+Let $b$ run over the four values $(t\pm y\pm z)/2$, and $\ell$ over
+the sixteen values $(t\pm y\pm z\pm w\pm1)/2$ with multiplicity.
+With $a=(28,59,35)/1000$ and $d=(125,157,27)/1000$, the required
+real inequality is
+\begin{equation}\label{pointwise}
+\begin{split}
+ F={}&t^2-\sum_{i=0}^2 a_i\log|t^2-i-2|
+         -\sum_{i=0}^2 d_i\log|w^2-i|\\
+     &-\frac{3273}{8000}\sum_\ell\log|\ell|
+       +\frac{2858}{4000}\sum_b L(b,w)>3+1/256.
+\end{split}
+\end{equation}
+
+\paragraph{From the inequality to a list.}
+Discard the stated exceptional $t$ and use the hypothesis on $w^2$.
+If some $\ell=0$, include the resulting shift from $\{\pm w\pm1\}$
+whenever it occurs. For all other triples the log arguments outside
+$L$ have mean log at least $-\rho\log2$, since all $\ell$ are integral
+at the unramified dyadic places by parity.
+
+Choose a maximal family of triples such that each of the four
+$b$-columns separately has distinct entries. Finiteness in each field
+follows from the bounds on $H$. Keep the negatives of all $2b$ on
+these rows as shifts. By maximality this covers every triple, and
+$H(k)\le3(2H(t)+3)\le28$ for any shift from a triple. It suffices to
+bound the size $m$ of the family. Otherwise take $m\to\infty$.
+
+For a given column and embedding let $\mu$ be the empirical probability
+on its $b$-values. At all unramified dyadic places $2b\equiv1+w\bmod2$,
+so the mean log modulus of any distinct difference of entries, over
+embeddings, is at least $-\rho\log2$. Write $\theta=2\arctan(b/2)$.
+Then $x=\cos\theta$, and
+\[
+ \log|b-b'|=\log|1-e^{i(\theta-\theta')}|
+             +\tfrac12\log(1+b^2/4)+\tfrac12\log(1+(b')^2/4).
+\]
+For $0<r<1$ the first term is at most
+$\log|1-re^{i(\theta-\theta')}|-\tfrac12\log r$ by squaring.
+Average over ordered distinct indices with denominator $m^2$ and over
+embeddings. Reinserting the diagonal in the regularized log term
+costs $-\log(1-r)/m$. The two positive terms only increase on
+reinserting it. At each embedding the full regularized log term is
+\[
+ -\sum_{j\ge1}\frac{r^j}j\left|\int e^{ij\theta}\,d\mu\right|^2
+ \le -\sum_{j=1}^8\frac{r^j}j
+                 \left(2c_j\int T_j(x)\,d\mu-c_j^2\right).
+\]
+Here the coefficients $c_j$ are fixed within the column at each
+embedding because $w$ is fixed. Take $r=1-1/m$. Boundedness of
+the $c_j$ gives $\av_\sigma\int L(b,w)\,d\mu\le o(1)$, with $b,w$
+evaluated at $\sigma$. Averaging \eqref{pointwise} would therefore
+give $3+1/256\le3+\delta+o(1)$, a contradiction.
+
+\paragraph{Certificate for \eqref{pointwise}.}
+By symmetry take $t,w\ge0$ and $0\le z\le y$. For $t\ge12$ we have
+$|b|\le2t$, $|\ell|\le3t$, and the eight $|c_j|$ are bounded by
+$1,1,1,2,2,2,1,4$ respectively. Their bounds give
+$\sum_j(2|c_j|+c_j^2)/j<16$. Thus
+$F\ge t^2-16\log(4t)-46>3+1/256$ by monotonicity.
+
+The file \proofcode{coset_certificate.cpp} treats $0\le t\le12$.
+All other coordinates are at most 13. The largest of $y,z,w$ is $y$
+or $w$. Use it as dependent variable in two charts. On a box in the
+other three variables the dependent square is enclosed by the
+quadric and must be at least $(3+t^2)/3$ and each other root square.
+Inconsistent boxes and boxes with $y<z$ throughout are empty. Clip
+the remaining coordinates using the upper bound on the largest root.
+After an unsuccessful test split a longest independent interval at
+the midpoint and visit both children. Exceeding the depth or precision
+limit is a failure.
+
+The program accumulates affine lower bounds at the center. For $t^2$,
+$-\log|s|$ and $-\log|s^2-j|$ with $j\ge0$ use convexity and tangents
+when the log arguments are nonsingular on the interval. A constant
+bound from an upper bound on the absolute argument also suffices.
+The linear forms use $2\ell$, restoring $\log2$ per term.
+
+For $L(b,w)$ let $R,r$ be the radii in $b,w$. The term
+$-\log(1+b^2/4)$ is bounded below by its tangent minus $R^2/4$
+by differentiation. At the center compute $e^{ij\theta}$ by powering
+$(4-b^2+4ib)/(4+b^2)$. For $T=\cos(j\theta)$ one has
+$T'=-j\sin(j\theta)4/(4+b^2)$. With $M$ an upper bound for
+$4/(4+b^2)$ on the interval, the change is at most $D_T=jMR$ and
+the linearization error at most $E_T=(j^2M^2+j)R^2/2$, since
+$|\theta''|\le1$. For $c=c_j$ bound $c''$ by interval operations
+on the cubic using $u'=8w/(w^2+2)^2$ and
+$u''=8(2-3w^2)/(w^2+2)^3$. Put $E_c=\sup|c''|r^2/2$ using an upper
+enclosure, $D_c=|c'_0|r+E_c$, with subscript zero for center values.
+The first-order error for $2cT-c^2$ is at most
+\[
+                2|c_0|E_T+2|T_0-c_0|E_c+2D_cD_T+D_c^2.
+\]
+The $b$ derivative has a factor $1/2$ against the coefficient vector
+of $2b$. Finally add a dyadic multiple of the defining quadric to
+nearly cancel the dependent derivative. Bound each remaining linear
+term using its radius, each negative quadratic term using the squared
+radius, and drop positive quadratic terms.
+
+Endpoints are multiples of $2^{-36}$, rounded outwards. The absolute
+scaled endpoints are checked to be below $2^{61}$, with signed
+128-bit intermediate products. The integer square root checks both
+defining inequalities. For the logarithm use $l=9$ above with tail at
+most $18/(8\cdot19\cdot3^{19})<8\cdot2^{-36}$. Every accepted box
+has lower bound strictly greater than $3+1/256$. The cumulative counts
+after the two charts are
+\[
+\begin{array}{c|rrrr}
+ \text{dependent root}&\text{visits}&\text{certified}&\text{empty}&
+          \text{maximum depth}\\ \hline
+ y&121397&59323&1376&26\\
+ w&186256&89899&3230&26
+\end{array}
+\]
+This completes Lemma~\ref{signed}. The package includes a single
+runner, \proofcode{verify.py}, for all numerical checks. No sampling
+or floating-point arithmetic is used to accept an inequality.
+\section{Additive generators and two dyadic completions}\label{local-extra}
+
+\begin{prop}\label{additive}
+If $P(O)=3$ and 2 is unramified in $K$, then $O$ is generated as an
+additive group by integers of absolute logarithmic Weil height less
+than $\log7$. If $\sqrt5\notin K$, height at most $\log5$ suffices.
+\end{prop}
+\begin{proof}
+We use the binary argument of \cite[\S1]{Dyadic}. There is $u\in O$
+with $H(u)<2$ such that $c=u^2+2$ has length three. To see this,
+start with $u=1$. If $u^2+2=x^2+y^2$, let
+$a=(x+y-u)/2$, $b=(x-y-u)/2$, integral by parity. Put
+$z=a(a+u)$, $z'=b(b+u)$. Then $z+z'=1$. At a real embedding write
+$s=u^2$, so $z,z'\ge-s/4$ and
+\[
+        |zz'|\le\max(1/4,(s/4)(1+s/4))\le e^{2s/3}/4 .
+\]
+The last inequality follows by maximizing
+$(s+s^2/4)e^{-2s/3}$ at 2. The geometric mean is less than one
+since $e^{4/3}<4$. Thus $zz'=0$, giving $x+y=u$ after signs and
+$xy=-1$. Take a root $v$ of smaller $H$. It has $H(v)<2$ and
+$v-1/v=u$. This procedure cannot continue inside the finite ball
+$B_2$. A repetition would make 1 periodic for $X\mapsto X-1/X$
+on the projective line, but 1 maps to zero, then to the fixed point
+at infinity. If $\sqrt5\notin K$, the first step already fails by
+the discriminant of $X^2-X-1$.
+
+Write $C=\tau(c)<4$. Let $A$ be the additive subgroup generated by
+$B_C$ and the integral values of
+\[
+   \frac{c-d^2-z_1^2-z_2^2}{2d},\quad
+   0\ne d\in O,\quad z_1,z_2\in O,\quad H(d)+H(z_1)+H(z_2)\le3C-2.
+\]
+If $A\ne O$, take $t$ of minimum $T=H(t)$ outside $A$, so $T>C$.
+Represent $t^2+c$ by three integral squares. All signed half-sums of
+$t,u$ and the three roots are integral by parity. With $t$ positive
+in the formal sum, the average cost is $(T+C-1)/2<T$.
+If all roots were in $A$, the half-sums would have a common class
+modulo $A$. Pairing opposite choices of signs on the other terms gives
+sum $t$, so that class would be outside $A$, a contradiction.
+Exactly one root $y$ is outside by the budget $T+C<2T$.
+
+Call the other roots $z_1,z_2$ and put $w=\pm u\pm z_1\pm z_2$.
+The two families $(t\pm y+w)/2$ each have a constant class modulo $A$,
+and their classes differ by $y$. One is outside, with average cost
+at least $T$. The other has average at most $C-1$. Write it as
+$(w-d)/2$, $d=\pm y-t$. Thus
+$H(d)+C-2+H(z_1)+H(z_2)\le4(C-1)$ and $d\ne0$ by the length of $c$.
+Expansion of $y^2=(t+d)^2$ now puts $t$ in the generating list.
+
+For any displayed generator $x$ we have at each real place
+$2|d|\max(1,|x|)\le c+d^2+z_1^2+z_2^2$ since $c\ge2$.
+Jensen and the norm of $d$ give $h(x)\le\log(2C-1)$.
+The same bound holds on $B_C$ since $C\ge3$ and
+$h(x)\le\tfrac12\log(1+C)$. Without $\sqrt5$ we can take $C=3$.
+\end{proof}
+
+\begin{prop}\label{dyad-places}
+Let $K/\Q$ be any totally real algebraic extension, of finite or
+infinite degree, with $P(\sO_K)\le3$. Let $U_j$ be the unramified
+extension of $\Q_2$ of degree $j$. If $K$ embeds in $U_4$, then
+$B=\Q(\sqrt5)\subseteq K$. If $K$ embeds in $U_2$, then each embedding
+of $B$ in $U_2$ extends to exactly one embedding of $K$ there.
+In particular in the latter case, $K/B$ Galois implies $K=B$.
+\end{prop}
+\begin{proof}
+The field cannot embed in $\Q_2$, since 7 is a sum of four squares
+but cannot be a sum of three integral squares modulo eight. For an
+embedding in $U_j$, the completions of finite subfields realize the
+largest occurring local degree, either 2 or 4. Their integer rings
+surject onto the corresponding residue field. We use the trace bounds
+of Section~\ref{trace} on individual algebraic integers.
+
+First suppose the residue field is $\FF_4=\{0,1,\omega,\omega^2\}$
+with $\omega^2+\omega+1=0$. The squares of lifts in this order have
+coordinates $(0,0),(1,0),(0,1),(-1,-1)$ modulo four in the basis
+$1,\widetilde\omega^2$, where the tilde denotes the lift of order
+three. This follows by Hensel and independence of the lift modulo
+four after squaring. For $t$ of residue $\omega$ the only unordered
+residue triple representing $t^2+3$ is $(\omega,\omega,\omega^2)$
+by addition of the coordinate pairs. Conjugate for $\omega^2$.
+If $T$ is the infimum of $H(t)$ over both residues, this gives
+$T+3\ge3T$. By \eqref{trace-f4}, $\sqrt5$ must occur. Both embeddings
+of $B$ extend by composing with the local conjugation.
+
+Suppose two distinct embeddings agree on $B$, labeling the common
+residue of $\phi=(1+\sqrt5)/2$ by $\omega$. They give different places
+on some number field inside $K$ containing $B$. Indeed choose a
+distinguishing element and note that the only automorphism of the
+completion $U_2$ fixing $B$ is the identity. By the Chinese remainder
+theorem choose integers whose two residues differ by $\omega$.
+Let $T$ be the infimum of $H$ on that set. For $c=2+\phi^2$,
+$\tau(c)=7/2$. The residue triples for $t^2+c$ are uniquely determined.
+\[
+\begin{array}{c|cccc}
+ t\bmod2 &0&1&\omega&\omega^2\\\hline
+ \text{triple}&(1,1,\omega)&(\omega,\omega,\omega^2)&
+ (0,\omega^2,\omega^2)&(0,0,1)
+\end{array}
+\]
+For inputs differing by $\omega$ these triples have disjoint supports
+and in every matching at least one difference equals $\omega$.
+Thus all three coordinates lie outside $B$ and one costs at least $T$.
+The other two each cost more than $1.756$ by \eqref{trace-f4}.
+Taking the infimum gives $7/2\ge2\cdot1.756$, a contradiction.
+Uniqueness also excludes every nonidentity automorphism over $B$.
+
+Finally assume the full residue field is $\FF_{16}$. Modulo four,
+equality of two sums of squares is equivalent to equality of the
+first two elementary symmetric functions of the root lists modulo two.
+Indeed reduction first gives equal sums of roots by injectivity of
+squaring. The squares of these sums agree modulo four, giving the
+second condition and the converse by expansion.
+
+Let $r^4+r+1=0$ in $\FF_{16}$. The polynomial has no linear or
+quadratic factor over $\FF_2$. Represent residues by bit strings
+in the basis $1,r,r^2,r^3$, with 1 the low bit. The Frobenius orbit
+of $r$ is $S=\{2,3,4,5\}$. For $t$ reducing to $r$ the required
+symmetric functions for $t^2+3$ are both $r+1$. The unordered triples
+are exactly
+\[
+                       (2,6,7),\qquad (3,4,4),\qquad (5,9,15).
+\]
+They result by trying the 136 ordered-by-size pairs $i\le j$ and
+recovering the third entry by the sum. Frobenius gives all cases
+in $S$. Every triple has at least one entry in $S$ and the remaining
+two are outside $\FF_2$. If $\sqrt5$ is absent, take the infimum
+$T$ of $H(t)$ for residues in $S$. Section~\ref{trace} gives
+$T+3\ge T+10/3$, a contradiction. The finite residue tables can be
+checked with \proofcode{four_trace.py} and \proofcode{quartic.py}.
+\end{proof}
+\clearpage
+\supppart{part-three}{III}{Tables of ternary representations}
+We return to a totally real number field $K$ of degree $n$ and use
+$H,O,\rho$ as in Part~II. The two results below concern simultaneous
+representations of many four-square sums. The first bounds the
+dimension of spaces covering rows. The second rules out certain small
+ranks. The two bounds do not yet give a contradiction.
+
+\section{A dimension bound independent of the column count}\label{rows}
+\begin{thm}\label{rowthm}
+Fix $0<R<2$ and $\delta>0$. There is an integer $L=L(R,\delta)$
+with the following property. For every fixed $m\ge1$, for all
+sufficiently large $n$ depending also on $m$, suppose $\rho\le1/8$
+and take $u_1,\ldots,u_m\in O$ with $H(u_j)\le R$. All integral rows
+\[
+  (t,y_1,z_1,w_1,\ldots,y_m,z_m,w_m),\qquad H(t)\le R,\quad
+  y_j^2+z_j^2+w_j^2=t^2+u_j^2+2
+\]
+are covered by at most $\exp(\delta n)$ affine spaces over $K$ of
+dimension at most $L$.
+\end{thm}
+For example, in a sequence as in Theorem~\ref{small} with $\rho\to0$,
+take $R=2-\alpha$ and any fixed number $m$ of the indicated elements
+as columns. Choose representations on at least $e^{cn}$ distinct
+rows from the same set. For $\delta=c/2$ at least $e^{cn/2}$ rows
+have rank at most $L+1$, even after adjoining the constant column.
+The bound is independent of $m$, but the degree threshold can depend
+on $m$.
+
+\subsection{A determinant estimate}
+We give a finite argument for a bounded-dimensional algebraic cover
+before passing to affine spaces. At each column change signs so that
+$S_j=y_j+z_j+w_j$ minimizes $H(S_j)$ among the four sign choices up
+to simultaneous negation. Then
+\[
+ H(S_j)\le H(t)+H(u_j)+2\le2R+2,\qquad
+ X_j=(S_j+t+u_j)/2,\qquad C_j=(t+u_j)/2 .
+\]
+Keep the sign choices fixed within each part of a partition into at
+most $4^m$ classes. Since $(2X_j)^2\in2O$, at each $v\mid2$ the
+denominator of $X_j$ has exponent at most $\lfloor e_v/2\rfloor$
+in uniformizer units. This includes exponent zero when $e_v=1$.
+
+We describe the determinant calculation used twice below. Its columns
+on a set of rows are
+\begin{equation}\label{boxcolumns}
+  U Z^\alpha,\qquad U\in\mathcal B,\quad
+  0\le\alpha_j\le N\quad(1\le j\le r),\qquad
+  D=|\mathcal B|(N+1)^r ,
+\end{equation}
+for monomials $U$ of degree at most $N$ in $p$ integral base quantities
+of bounded $H$. At first $\mathcal B=\{1\}$, $p=0$. Consider any
+nonzero determinant $\Delta$ on $D$ rows, at each real embedding.
+After a triangular monic change if needed, expand each column as
+a sum indexed by $\beta\le\alpha$, with at most $(N+1)^{2r}$ terms.
+For each fixed $\beta$ suppose that all the columns produced with
+that index span dimension at most $J|\mathcal B|$, where $J$ grows
+at most polynomially in $r$. Put $\epsilon_r=r^{-1/4}$.
+By Hoeffding's inequality, at most $(N+1)^r e^{-2\epsilon_r^2r}$
+indices satisfy $|\beta|<(1/2-\epsilon_r)rN$, where $|\beta|=\sum_j\beta_j$.
+In a nonzero determinant term at most a fraction
+$Je^{-2\epsilon_r^2 r}$ of the columns have these indices.
+Since $\sum_\alpha|\alpha|$ with basis multiplicity is $DrN/2$,
+\begin{equation}\label{deficit}
+   \sum_{\text{columns}}|\alpha-\beta|\le \gamma_r DrN,
+   \qquad \gamma_r=\epsilon_r+Je^{-2\epsilon_r^2r}\longrightarrow0 .
+\end{equation}
+
+Use the largest absolute nonzero term at each embedding, expanding
+by permutations after the column expansion and omitting all zero
+determinants. Average logarithms over embeddings and divide by $DrN$.
+The choices and permutations cost at most
+$2\log(N+1)/N+\log D/(rN)$.
+For base entries of $H\le B$, the $U$ factors cost at most
+$\log(1+pB)/(2r)$ by Jensen and the degree bound. When the base
+contains many variables we will use monomials in at most $O(r)$
+of them. The following bounds are uniform even when the maximizing
+term and permutation depend on the embedding.
+\begin{itemize}
+\item Products of a bounded number of binomial coefficients per
+index with upper argument at most $N$ and smaller argument at most
+$\alpha_j-\beta_j$ have normalized log cost $o_r(1)$.
+Use $\binom ab\le(eN/b)^b$ with the smaller argument $b$ and
+concavity to get $O(\gamma_r\log(e/\gamma_r))$.
+\item Powers of quantities $c_j$ of bounded $H$ with exponents at
+most a constant times $\alpha_j-\beta_j$ cost at most
+$O(\gamma_r\log(1+B/\gamma_r))$, where $B$ bounds their mean squares.
+Use $\log^+|c_j|\le\frac12\log(1+|c_j|^2)$ and weighted Jensen, padding
+any missing weight by zeros. Each exponent is $O(N)$ and each row is
+used once. This also applies to real quantities on rows and embeddings
+with the same mean square bound.
+\end{itemize}
+
+\subsection{Bounding the dimension of the signed sums}
+Use any $r$ of the $X_j$ as $Z$, with $\mathcal B=\{1\}$ and $N=r^2$.
+At the finite places the preceding denominator bound gives
+\begin{equation}\label{cost-rho}
+ \frac{\av_\sigma\log|\sigma\Delta|}{DrN}
+   \ge -\frac{\log 2}{2n}\sum_{v\mid2} f_v\lfloor e_v/2\rfloor
+   \ge -\frac{\rho\log2}{4}.
+\end{equation}
+Indeed the sum of the degrees in the $X_j$ is $DrN/2$. At each real
+embedding replace each scalar power by the monic Hermite polynomial
+$p_a(x)=\lambda^{-a/2}\operatorname{He}_a(\sqrt\lambda x)$,
+with $\lambda=N/V$, $V=3/2$. The column transformation is
+unitriangular. The probabilists' Hermite polynomials satisfy
+\[
+ p_a(x)=\sum_{b=0}^a\binom ab c^{a-b}p_b(x-c),\qquad
+ |p_a(x)|\le C(a+1)^{1/4}\sqrt{a!/\lambda^a}\exp(\lambda x^2/4).
+\]
+The first identity follows from the generating function
+$e^{tx-t^2/2}$ before scaling. For the second, let
+$g_a(x)=(2\pi)^{-1/4}e^{-x^2/4}\operatorname{He}_a(x)/\sqrt{a!}$.
+Gaussian orthogonality gives $\|g_a\|_2=1$, and
+$2g_a'=\sqrt a\,g_{a-1}-\sqrt{a+1}\,g_{a+1}$ with the first term
+omitted at zero. Use $\|g_a\|_\infty^2\le2\|g_a\|_2\|g_a'\|_2$.
+
+Translate by $c=C_j$. For a fixed $\beta$ the factors
+$\prod_j p_{\beta_j}(X_j-C_j)$ are the same function on the rows.
+The remaining factors are polynomials of degree at most $rN$ in $t$,
+so $J=rN+1$ suffices. The binomial and shift costs above tend to zero.
+The exponential factors cost at most $1/4$ since
+$H(X_j-C_j)\le (R+1)/2\le V$. Polynomial prefactors cost
+$O(\log(N+1)/N)$. For the factorials use uniformly for $0\le b\le N$
+\[
+ N^{-1}\log\sqrt{b!/\lambda^b}=
+   g(b/N)+O(\log(N+1)/N),\qquad
+ g(v)=\tfrac12(v\log v-v+v\log V),
+\]
+with $0\log0=0$. By uniform continuity and \eqref{deficit}, replacing
+$\beta_j/N$ by $\alpha_j/N$ costs $o_r(1)$ on average. At most a
+fraction $\sqrt{\gamma_r}$ of the changes exceed $\sqrt{\gamma_r}$.
+The original indices are uniform. A nonzero determinant for arbitrarily
+large $r$ would therefore imply
+\[
+         -\frac{\log2}{32}\le\frac14+\int_0^1g(v)\,dv
+            =\frac14(\log(3/2)-1/2)<-\frac{\log2}{32}.
+\]
+The last inequality is equivalent to $2(3/2)^8<e^4$.
+
+Thus for some fixed integer $s$ the columns are dependent for
+every choice of $s$ indices. For each such subset there is a nonzero
+polynomial of degree at most $s^3$ vanishing on that projection of
+the $X$-rows over $K$, by linear algebra, also if there are fewer
+rows than columns. This holds on any sublist. In particular the
+base $(t,S_1,\ldots,S_m)$ lies on an algebraic set of dimension
+at most $s$ and degree bounded in terms of $m$ by B\'ezout. Indeed
+$t,X_1,\ldots,X_m$ are affine coordinates for the same base, and
+at most $s-1$ of the $X_j$ can be algebraically independent on any
+irreducible component. If $m<s$ use the entire base space.
+\subsection{Bounding the remaining coordinates}
+On a $K$-irreducible component $Y$ of this base take any $r$ distinct
+output coordinates as $Z_1,\ldots,Z_r$. Several may come from the same
+triple. Use $t$ and only those $S_j$ occurring in these triples as
+base variables. Write $h_N$ for the dimension of their polynomial
+functions of degree at most $N$ on $Y$ over $K$. We claim
+\begin{equation}\label{base-h}
+                   h_N\le C_{r,s}(N+1)^s .
+\end{equation}
+Use the equivalent coordinates $t,X_j$. With a graded monomial order
+choose a leading monomial of one of the preceding relations on every
+$s$-subset of the selected $X_j$. In a spanning set obtained by
+reduction, at most $s-1$ exponents of the $X_j$ can be at least $s^3$,
+since otherwise a selected leading monomial divides the term.
+The $t$ exponent provides one more free index. Reduction terminates by
+the term order and never increases degree. This proves \eqref{base-h},
+also on every closed subvariety of $Y$.
+
+Choose $N\ge r^2$ bounded in terms of $r,s$ such that
+$h_{(r+1)N}\le 2(r+1)^s h_N$. Indeed if this fails at all
+$N=r^2(r+1)^i$ for $0\le i<l$, iteration from $h_{r^2}\ge1$
+contradicts \eqref{base-h} for a sufficiently large fixed $l$.
+Use a monomial basis $\mathcal B$ of size $h_N$ in $t,S_j$. These
+are integral variables of bounded $H$, and $p\le r+1$.
+For the coordinate $Z_i$ from triple $j=j(i)$ put
+\[
+     c_i=S_j/3,\qquad A_i^2=\tfrac23(t^2+u_j^2+2).
+\]
+At every real embedding $|Z_i-c_i|^2\le A_i^2$ by projecting a
+coordinate vector onto the plane perpendicular to $(1,1,1)$.
+
+For $|v|\le A$ the monic Chebyshev polynomials
+$P_b(v;A)=2(A/2)^b T_b(v/A)$ for $b>0$, $P_0=1$, satisfy
+\[
+ x^a=\sum_{k=0}^a\binom ak c^{a-k}
+       \sum_{\ell=0}^{\lfloor k/2\rfloor}\binom k\ell
+        (A^2/4)^\ell P_{k-2\ell}(x-c;A).
+\]
+This follows by expanding $(A\cos\theta)^k$ and pairing opposite
+frequencies. Expand the columns \eqref{boxcolumns} in this way.
+For each scalar index $b=k-2\ell$ the coefficient is polynomial in
+the base variables of degree at most $a-b$, since $A_i^2$ has degree
+two in $t$. At each embedding the columns for fixed $\beta$ thus span
+dimension at most $h_{(r+1)N}$, so $J=2(r+1)^s$ works. The determinant
+is integral before expansion.
+
+The preceding cost estimates apply to the binomial coefficients and
+powers of $c_i,A_i/2$. The factors 2 in $P_b$ cost $O(1/N)$.
+In $\sum\beta_i\log(A_i/2)$ for each column we may replace $\beta_i$
+by $\alpha_i$ at normalized upper cost $o_r(1)$ by \eqref{deficit}
+and $A_i^2\ge4/3$. For the permutation at a given embedding call a
+column exceptional if $|\alpha|>(1/2+\epsilon_r)rN$. The fraction of
+such columns tends to zero by Hoeffding. On them omit the $t^2$ term
+from $A_i^2$, denoting the new values by $(A_i')^2$, unchanged on the
+other columns. In bounding the original log the loss is at most
+$\frac12\sum_{\rm exc}|\alpha|\log(1+t^2)$ evaluated on the assigned
+rows. Divided by $DrN$ after averaging, this tends to zero by Jensen
+as in the shift estimate.
+
+The total weight $\sum\alpha_i$ over columns is $DrN/2$. Hence
+\[
+ \frac{2}{DrN}\av_\sigma
+  \sum_{\text{assigned rows}}\sum_i \alpha_i(A_i')^2
+     \le \tfrac23\big((1+2\epsilon_r)R+R+2\big).
+\]
+Indeed each retained $t^2$ has weight at most $(1/2+\epsilon_r)rN$,
+and $u_{j(i)}$ is fixed across rows with total weight $DN/2$ for
+each $i$. As $N\ge r^2$ and $h_N\le(N+1)^{r+1}$, all expansion
+and permutation costs vanish with $r$. By weighted Jensen, nonzero
+determinants for arbitrarily large $r$ would imply
+\[
+      0\le\limsup_{r\to\infty}\frac{\av_\sigma\log|\sigma\Delta|}{DrN}
+                \le \tfrac14\log\frac{2R+2}{6}<0 .
+\]
+
+Fix a large enough $r=r(R)$ that all these determinants vanish.
+For each $r$-subset of output coordinates a linear dependence of
+\eqref{boxcolumns} now supplies a polynomial in these coordinates
+with coefficients polynomial in the base. It vanishes on all
+the rows over $Y$ and is nonzero as a polynomial over $K(Y)$,
+since the basis was chosen on $Y$. The degrees are uniformly bounded.
+If $3m<r$ no additional relations are needed.
+
+For each relation choose one coefficient nonzero on $Y$. Away from
+the union of their zero loci each fiber of the simultaneous equations
+has dimension at most $r-1$, by the same argument with coordinate
+transcendence bases. The components meeting this open set thus have
+dimension at most $s+r-1$. For the exceptional base points repeat
+the construction on each component of the proper closed subsets of
+$Y$. The base dimension strictly decreases, and \eqref{base-h} still
+applies. The number and degrees of all components remain bounded in
+terms of $m,R$ by B\'ezout. Projecting away the auxiliary base
+coordinates and undoing the finitely many sign choices gives an
+algebraic cover of dimension at most $s+r-1$ and bounded total degree.
+Here and below we take closures of images under linear projections,
+which do not increase degree.
+
+\section{Passing from varieties to affine subspaces}\label{linear}
+\begin{lem}\label{linearcover}
+For $d\ge0$, $B,\delta>0$ there is an integer $L=L(d,B,\delta)$ with
+the following property. For any fixed ambient dimension $a$ and
+degree bound $A$, and all sufficiently large $n$ depending also on
+$a,A$, let $Y\subset\mathbb A_K^a$ have dimension at most $d$ and
+total degree at most $A$. Its integral points of coordinate costs
+$H\le B$ can be covered by $\exp(\delta n)$ or fewer $K$-affine spaces
+of dimension at most $L$. These spaces need not lie in $Y$.
+\end{lem}
+\begin{proof}
+For $d=0$ use the degree bound on the number of points. Otherwise
+choose $q>d$ so large that for each $1\le h\le d$,
+\[
+        \frac{(h+1)\log(1+qB)}{2(q-h+1)^{1/h}}<\frac{\delta}{4d}.
+\]
+Put $L=q-1$ and fix $\delta/(4d)<c'<\delta/(2d)$.
+Split into $K$-irreducible components. A component with smaller
+affine span than $q$ is already covered. If the component is
+geometrically reducible, every $K$-point belongs to the union of
+pairwise intersections of conjugate geometric components. This
+union is defined over $K$, has bounded degree and has smaller
+dimension. We may thus work with a geometrically integral component
+of dimension $h>0$ and span of dimension at least $q$.
+
+Project to $q$ coordinates giving a nondegenerate image of dimension
+$h$. Choose a transcendence basis among the coordinates and extend
+by coordinates linearly independent modulo constants. The degree $D$
+of the closure of this image is at most the current degree bound and
+at least $q-h+1$ by the minimum degree inequality \cite[p.~1]{EGHP}.
+We use two elementary observations about projections.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The image closure is cut out set-theoretically by equations of
+bounded degree and number. In projective space, given a point outside
+it, a general linear space of dimension $q-h-1$ through that point
+misses it, by dimension. Project from a hyperplane in that space
+avoiding the point to get a hypersurface of degree at most $D$
+separating the projected point. Indeed the center is disjoint and
+the restriction is finite since a positive-dimensional projective
+fiber would meet the center. In codimension one just take the
+defining equation. A basis of the resulting bounded-degree equations
+suffices, and the open choices may be made over the infinite field $K$.
+\item For $l\ge D$ there are at least
+$m=D\binom{l-D+1+h}{h}$ independent monomials of degree at most $l$
+on the image. In fact a general center at infinity of dimension
+$q-h-1$ misses its projective closure, whose part at infinity has
+dimension $h-1$. This gives a finite projection to $\mathbb P^h$
+of degree $D$ by pulling back hyperplane sections. Take a primitive
+linear combination of the coordinates over the field of the $h$
+affine linear forms of this projection. Such a combination exists
+by separability, avoiding finitely many equations between conjugates.
+Its first $D$ powers starting at zero, multiplied by monomials of
+degree at most $l-D+1$ in the forms, give $m$ independent polynomials.
+Select $m$ independent monomials in the original coordinates.
+\end{enumerate}
+
+For a finite nonempty subset of the points apply the argument of
+Proposition~\ref{curved} to the projected coordinates. By (i) the
+parameterization bound \cite[Theorem 1]{BN} is uniform on a fixed
+large real box. Use $h$ parameters, padding by dummy ones if the real
+dimension is lower. With $k$ subdivisions per parameter, one cell at
+each of $s=\lfloor nc'/\log(2C k^h)\rfloor$ selected embeddings
+retains a common fraction at least $e^{-c'n}$ of the points.
+Here $C$ bounds the number of maps and the box contains each
+projected point at at least $3n/4$ embeddings by Markov.
+
+At a selected embedding any $m$ rows have determinant bounded by
+$C'k^{-E_h(m)}$ on the monomials of (ii), where $E_h(m)$ is the
+sum of the $m$ smallest monomial degrees in $h$ variables, including
+multiplicities. This follows by multivariable Taylor expansion to
+remainder order above the largest of these degrees, since repeated
+derivative vectors give zero. Counting monomials gives
+\[
+           E_h(m)=\left(\frac h{h+1}+o(1)\right)m(h!m)^{1/h}.
+\]
+At every other embedding use the bound
+$m!\prod_{j=1}^m\max(1,\house{x_j})^l$, where $x_j$ now denotes the
+projected real row and the norm is its maximum coordinate modulus.
+The mean over all embeddings of the log of each maximum is at most
+$\tfrac12\log(1+q B)$ by Jensen. A nonzero integral determinant would
+therefore require
+\[
+   \frac{s}{n}E_h(m)\log k
+           \le \frac{s}{n}\log C'+\log(m!)+\frac{ml}{2}\log(1+qB).
+\]
+In the successive limits $n\to\infty$, $k\to\infty$, $l\to\infty$,
+division by $E_h(m)/h$ yields
+$c'\le(h+1)\log(1+qB)/(2D^{1/h})$, impossible. Thus choose $l$
+large, then $k$ large, then $n$ large to force vanishing, uniformly
+over the finitely many possible $D,h$ at the current step.
+
+There is a nontrivial relation on the entire retained set among
+the chosen $m$ monomials. It gives a proper hypersurface section
+of the original component. Repeat on the remaining points. At most
+$O_{a,B}(1+n e^{c'n})$ sections are needed because the initial size
+is at most $(1+2\sqrt B)^{an}$ by packing. The degrees stay bounded
+by B\'ezout at each successive stage, with at most $d$ dimension
+drops. The final count is $O((1+n e^{c'n})^d)\le e^{\delta n}$
+for large $n$. The value of $L$ is unaffected by the degree bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rowthm}]
+Apply Lemma~\ref{linearcover} to the algebraic cover in
+Section~\ref{rows} with $d=s+r-1$ and $B=2R+2$. Both are independent
+of $m$.
+\end{proof}
+\section{A lower bound for ranks of mixed differences}\label{mixed}
+For a matrix $B=(B_{ij})$ over a field of characteristic zero write
+$B^\circ$ for its double centering, subtracting row and column means
+and adding the grand mean. Put
+\[
+       r(B)=\rk B^\circ
+           =\rk\big(B_{ij}-B_{i1}-B_{1j}+B_{11}\big)_{ij}.
+\]
+Indeed taking mixed differences kills the row and column terms,
+and double centering the difference matrix gives back $B^\circ$.
+Both operations are left and right matrix multiplications.
+In particular $r(B)=0$ precisely for $B_{ij}=a_i+b_j$.
+
+\begin{thm}\label{mixedthm}
+Consider a sequence of rectangular tables over totally real fields
+with both side lengths tending to infinity and $\rho\to0$. Suppose
+that the row parameters $t_i\in O$ are distinct, the column parameters
+$u_j\in O$ are distinct, and all have $H\le2$. Let
+\[
+          Y_{ij}^2+Z_{ij}^2+W_{ij}^2=t_i^2+u_j^2+2
+\]
+with integral coordinates. Assume that none of $t_i^2+2,u_j^2+2$
+are binary. Then eventually $\max(r(Y),r(Z),r(W))\ge2$.
+If the four matrices $(Y\pm Z\pm W)/2$ all have $r\le2$,
+one of them has a subtable with $r=0$ of arbitrarily large side
+lengths along a subsequence.
+\end{thm}
+
+\subsection{The logarithm of twice the area}
+For comparison with geometric energies involving squared simplex
+volumes see \cite{Bilyk}. The logarithmic estimate below uses the
+total variance. Write $\ell_1=-1/4$ and $\ell_2=\log6-5/3$.
+\begin{lem}\label{triangle}
+For independent planar points $X,Y,Z$ of common law $\mu$ with
+$\EE|X-\EE X|^2=2$ one has
+\[
+             \mathcal L(\mu):=\EE\log|\det(X-Z,Y-Z)|\le\ell_2 .
+\]
+Equality is attained by the projection to a plane through the origin
+of uniform measure on the sphere of radius $\sqrt3$ in $\R^3$.
+\end{lem}
+\begin{proof}
+First assume a centered compactly supported bounded density.
+The functional is concave on such densities. For fixed $z$ the
+logarithm splits as
+\[
+ \log|x-z|+\log|y-z|+\log|\sin(\arg(x-z)-\arg(y-z))|.
+\]
+Against the tensor square of a signed difference of probability
+measures the first two terms integrate to zero. The last integral is
+nonpositive by the Abel-summed Fourier expansion
+$\log|\sin\theta|=-\log2-\sum_{j\ge1}\cos(2j\theta)/j$.
+Indeed start with the log series at radius $b<1$ and let $b\uparrow1$.
+For $b\ge1/2$, the regularized absolute logs are bounded by a constant
+plus $|\log|\sin\theta||$ using
+$|1-be^{2i\theta}|^2=(1-b)^2+4b\sin^2\theta$. The angular measures
+have bounded densities by polar integration, uniformly for $z$ in
+a fixed compact set. These estimates also justify the integrations.
+The second derivative of the cubic functional on a line of densities
+is six times this nonpositive quadratic integral averaged over $z$
+under the interpolated law. Rotational averaging therefore cannot
+decrease $\mathcal L$, for example by taking the tangent inequality
+at the rotational average and integrating over rotations.
+
+For independent uniform angles and fixed radii $r_1\ge r_2\ge r_3>0$,
+the angular expectation equals $\log(r_1r_2/2)$. In the complex plane
+fix $Y=r_2$ and write $X=r_1 z$ with $|z|=1$. The direction of $X-Y$
+modulo $\pi$ is uniform. Indeed for $a=r_2/r_1<1$,
+\[
+        \frac{X-Y}{\overline{X-Y}}=\frac{z(z-a)}{1-az}
+\]
+is analytic on the closed disc and vanishes at zero. All its positive
+moments thus vanish. For $a=1$ the quotient equals $-z$ almost surely.
+So the expected log sine with the independent direction of $Z-Y$
+is $-\log2$. The mean log distances are $\log r_1$ and $\log r_2$
+by the circle mean formula, including equal radii.
+
+For the increasing radius quantile $R(u)$ of the rotation average,
+the two largest of three draws contribute their log radii with
+density $w(u)=3(2u-u^2)$ by the order statistic formula. Since
+$\int_0^1 w=\int_0^1 R^2=2$, weighted Jensen gives
+\[
+       \mathcal L(\mu)\le\frac12\int_0^1 w(u)\log w(u)\,du-\log2
+                         =\log6-\frac53.
+\]
+For the integral put $v=1-u$ and integrate $(1-v^2)\log(1-v^2)$.
+The radial equality law $R^2=w$ is the indicated sphere projection
+since the remaining coordinate of a uniform sphere point is uniform
+on $[-\sqrt3,\sqrt3]$. The angular calculation applies to it directly.
+
+For the general case, positive log tails are integrable by the second
+moment, so assume the integral is finite. Restrict first to a large
+ball and normalize. The integral and the moments converge by
+integrability. Smooth the resulting compact law by independent
+noise uniform on a disc of radius $\epsilon$ and center and rescale to
+total variance two. To justify a lower limit for the log integral,
+conditional on two points the determinant is affine in the third.
+Adding noise to that point changes its value $b$ to $b+\epsilon hV$,
+where $V$ is a fixed one-dimensional projection of uniform unit disc
+measure. For $b\ne0$ the expected log modulus is at least
+$\log|b|-C$ uniformly in $h,\epsilon$. If $|\epsilon h|\le|b|/2$
+this is immediate. Otherwise scale out $|\epsilon h|$ and use the
+bounded density of $V$ and integrability of the negative log near zero.
+Successively adding the three noises gives a lower bound by the
+original log minus $3C$. On every fixed noncollinear triple the noisy
+log converges uniformly to the original value. Such triples have
+full measure, so Fatou gives the required lower limit for the integral.
+Centering changes no determinant, and the log effect of variance
+normalization tends to zero in the successive limits.
+\end{proof}
+
+For lists of $m$ planar points of covariance identity, the mean log
+determinant on ordered triples of distinct indices is at most
+$\ell_2+o(1)$ uniformly as $m\to\infty$. Indeed center the lists and
+take weak subsequential limits of the empirical laws. Truncate the log
+below, use convergence of product laws and uniform integrability of
+positive log tails, and remove the $O(1/m)$ diagonal fraction at fixed
+truncation. Let the lower cutoff decrease to $-\infty$. The limiting
+variance is at most two, so use Lemma~\ref{triangle} after scaling,
+or degeneracy. For dimension one and variance one the analogous
+statement with $\ell_1$ is Lemma~\ref{schur}.
+
+\subsection{Integral mixed differences}
+Suppose $r(B)=d\in\{1,2\}$ and every $(d+1)$-by-$(d+1)$ subtable
+also has $r=d$. Assume the mixed differences are integral except
+possibly for denominators dividing two at the ramified dyadic places,
+where $\rho\to0$. As both side lengths grow,
+\begin{equation}\label{interaction}
+ \av_{ij} H(B_{ij})\ \ge\ \av_{ij}H(B^\circ_{ij})
+     \ \ge\ d\exp(-4\ell_d/d)-o(1).
+\end{equation}
+Indeed factor $B^\circ_{ij}=a_i^\top b_j$ over $K$ with vectors
+of full span on each side, necessarily centered. For each choice of
+$d+1$ rows and columns the determinant of the $d$-by-$d$ mixed
+differences using the first selected row and column as origins is
+nonzero. It is the product of the two simplex determinants formed
+from the $a_i$ and $b_j$. Its mean log modulus over embeddings is
+at least $-d\rho\log2$ by the norm.
+
+At one real embedding let $A,C$ be the two covariance matrices.
+Normalize each to identity and average over choices of distinct
+indices. The log determinant is bounded on average by
+\[
+         2\ell_d+o(1)+\tfrac12\log(\det A\det C)
+       \le 2\ell_d+o(1)+\tfrac d2\log\big(\operatorname{tr}(AC)/d\big).
+\]
+Use AM--GM on $A^{1/2}CA^{1/2}$. The trace is the mean squared
+entry of $B^\circ$ at this embedding. Jensen gives \eqref{interaction},
+since double centering is an orthogonal projection.
+The constants on the right are $e$ and $e^{10/3}/18>3/2$ respectively,
+using $\log3<10/9$.
+
+\begin{proof}[Proof of Theorem~\ref{mixedthm}]
+Thin to rectangles with both sides still tending to infinity on which
+all subtable ranks for sizes $2$ by $2$ and $3$ by $3$ are constant
+for each of the seven matrices and each size. Also homogenize equality
+of entries in each output coordinate on pairs in one row or one column.
+This is finite product Ramsey. Fix a sufficiently large set of columns,
+color row subsets by the vector of colors on all column subsets of a
+given size, apply finite Ramsey to the rows, then to the columns, and
+iterate over the finitely many sizes. Any resulting rank $d\in\{1,2\}$
+now satisfies the hypothesis of \eqref{interaction} since a nonzero
+minor of the anchored matrix of differences supplies one such subtable.
+
+The four signed half-sums have total average cost equal to the sum of
+the three original costs, hence at most 6. At unramified dyadic places
+each signed sum is congruent to $t_i+u_j$ modulo two. The mixed
+differences of the halves therefore satisfy the denominator condition.
+If all four ranks are at most two, at least one must vanish after
+thinning by \eqref{interaction}. This proves the second assertion.
+
+Suppose all three original ranks are at most one on a subsequence.
+Each rank-one matrix costs at least $e-o(1)$, so at most two are
+active. With just one active, all four half-sums have rank one, which
+is impossible. With two active, the four ranks are at most two, so
+one vanishes after thinning. In this case the two nonzero centered
+matrices agree up to sign, leaving two additive half-sums and two
+of rank one.
+
+For each additive half-sum $B$ write $2B_{ij}=f_i+g_j$ with integral
+$f,g$ by anchoring. Modulo two at unramified places, $f_i$ is $t_i$
+plus a constant and $g_j$ is $u_j$ plus a constant. By \eqref{coset}
+a fixed residue pattern contains only boundedly many of these distinct
+parameters of $H\le2$. Thus the maximal atom of either empirical
+distribution of $f,g$ tends to zero. The mean variance over embeddings
+of each list is at least $\sqrt e-o(1)$. For distinct entries this
+follows from the norm and Lemma~\ref{schur} after centering. With
+repetitions draw a fixed large number $l$ of independent samples.
+They are distinct with probability tending to one. Their expected
+empirical variance is at most the full variance and at least
+$(1-o(1))(\sqrt e-o_l(1))$ after averaging over embeddings. Let
+$l\to\infty$. Since the two variances add across the rectangle,
+each additive half-sum costs at least $\sqrt e/2-o(1)$. Now
+$2e+\sqrt e>6$ excludes the case of two active matrices.
+
+It remains to exclude three additive matrices. Write the vector of
+outputs as $a_i+b_j$ for integral vectors. By mixed differences of
+the equation, the spans of differences of $a$ and of $b$ are
+orthogonal. Both are nonzero since the squares of the distinct
+parameters have multiplicity at most two. By our equality thinning
+each scalar coordinate varying in one direction has all distinct
+values in that direction and costs at least $\sqrt e-o(1)$ in
+variance. At most three coordinate-direction pairs can vary since
+$4\sqrt e>6$. Thus one direction varies on just one coordinate.
+By orthogonality that coordinate is constant in the other direction.
+
+Say this coordinate is $x_i$ and the others depend only on $j$.
+Then $x_i^2-t_i^2=c$ is fixed. The other two coordinates cost at
+least $\sqrt e-o(1)$ in total, hence
+\[
+                 \av_i\big(H(x_i)+H(t_i)\big)
+                       \le8-\sqrt e+o(1)<4\sqrt e.
+\]
+For a common sign the average $H(x_i\pm t_i)$ is no larger.
+If $c\ne0$ these sums are distinct by recovery from the product $c$
+and have fixed residues modulo two at all unramified dyadic places,
+since their squares are fixed there. This contradicts \eqref{coset}.
+Hence $c=0$ and the two remaining coordinates give a binary
+representation of $u_j^2+2$. Interchanging directions gives the same
+contradiction. This proves the first assertion.
+\end{proof}
+
+The upper bound in Theorem~\ref{rowthm} can be much larger than the
+small ranks excluded in Theorem~\ref{mixedthm}. Neither result
+excludes the general families in Question~(5).
+\clearpage
+\def\partmark{Verification and references}
+\phantomsection\label{guidepage}\pdfbookmark[0]{Verification and references}{checkguide}
+\section*{Guide to the supporting files}
+The main paper is self-contained for Theorems A, B and C(i), apart
+from its cited standard and published results. Part~I completes
+Theorem C. Neither the proof of Theorem C nor the curve estimate in
+Section~\ref{curve} uses a computational certificate.
+
+\paragraph{Reproducing the finite checks.}
+From the folder containing the two manuscripts run
+\[
+                   \texttt{python3 -B verify.py}
+\]
+with Python 3.9 or later and a C++17 compiler supporting
+\texttt{\_\_int128} and \texttt{-ftrapv}. The Python checks use
+the standard library. Keep assertions enabled. The runner builds
+the interval checker in a temporary directory and verifies the final
+box counts. The files in \texttt{checks/} are grouped as follows.
+
+\medskip
+\noindent\begin{tabular}{@{}ll@{}}
+\textbf{Source} & \textbf{Role}\\[4pt]
+\proofcode{four_trace.py} & Single-variable trace and quadratic residues\\
+\proofcode{quartic.py} & Triples in the field of 16 elements\\
+\proofcode{pair_certificate.py} & Bernstein bounds and the two ranges\\
+\proofcode{binary_certificate.py} & The binary test for $t^2+2$\\
+\proofcode{coset_certificate.cpp} & The real inequality \eqref{pointwise}\\
+\proofcode{local_energy.py}, \proofcode{local_401.py} & Four comparisons in \eqref{numbers}
+\end{tabular}
+
+\paragraph{Status of the arguments.}
+The checks concern the stated numerical inequalities and residue
+tables. They do not verify the mathematical deductions automatically.
+Part~III is supplementary work on a possible obstruction. Its finite
+determinant proof and the sharpened $1/8$ in Theorem~\ref{rowthm}
+are provisional. Theorems A--D and Proposition~8.1 of the paper
+do not depend on Part~III. The $1/8$ applies only to the row covering
+statement. The constant $\eta$ in Theorem D is unspecified.
+
+
+\medskip
+\smallskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to the arguments, proofs, writing
+and code. A separate Codex instance reviewed the arguments internally.
+This manuscript has not undergone human peer review.
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{Bilyk} D. Bilyk, D. Ferizovi\'c, A. Glazyrin, R.~W. Matzke,
+J. Park and O. Vlasiuk.
+\href{https://arxiv.org/abs/2303.14258}{Optimal measures for multivariate geometric potentials}.
+arXiv:2303.14258.
+\bibitem{BN} G. Binyamini and D. Novikov.
+\href{https://arxiv.org/abs/2009.02082}{The Yomdin--Gromov algebraic lemma revisited}.
+arXiv:2009.02082.
+\bibitem{D} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna.
+\href{https://doi.org/10.1007/s13163-026-00562-y}{Pythagoras numbers for infinite algebraic fields}.
+\emph{Rev. Mat. Complut.} (2026).
+\href{https://arxiv.org/abs/2502.11222}{arXiv:2502.11222}.
+\bibitem{EGHP} D. Eisenbud, M. Green, K. Hulek and S. Popescu.
+\href{https://arxiv.org/abs/math/0404517}{Small schemes and varieties of minimal degree}.
+arXiv:math/0404517.
+\bibitem{Lo} J.~H. Loxton.
+\href{https://doi.org/10.4064/aa-22-1-69-85}{On the maximum modulus of cyclotomic integers}.
+\emph{Acta Arith.} \textbf{22} (1972), 69--85.
+\bibitem{Project} \emph{Integral Pythagoras numbers of totally real algebraic fields.
+Height, cyclotomic and local obstructions}. Earlier unpublished project
+manuscript, 14 December 2026.
+\bibitem{Dyadic} \emph{Dyadic dynamics and small generators for integral
+sums of squares}. Earlier unpublished project note, 13 December 2026.
+\bibitem{LF} R. Zhou. \href{https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf}{Local Fields}.
+Lecture notes by L. Tomczak, Michaelmas 2022, \S9.
+\end{thebibliography}
+\end{document}
