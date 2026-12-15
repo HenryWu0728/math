@@ -11,8 +11,8 @@ Working paper · 14 December 2026 · Research project initiated by Zhuoheng Wu, 
 [Theorem 1.1](flandrin-wigner.tex#L69-L75) treats **two spatial variables**. For a convex body $K\subset\mathbb R^4$ and $f\in L^2(\mathbb R^2)$, the proposed estimate is
 
 $$
-\left|\int_K W_f(x,\xi)\,dx\,d\xi\right|
-\le C\log^6(2+|K|)\,\|f\|_2^2.
+\left|\int_K W_f(x,\xi)\thinspace dx\thinspace d\xi\right|
+\le C\log^6(2+|K|)\thinspace \Vert f\Vert_2^2.
 $$
 
 The absolute value comes after integration, so cancellation matters. The theorem is stated for Schwartz functions. The [density argument](flandrin-wigner.tex#L77-L84) extends it to $L^2$. For each $\varepsilon>0$ the logarithmic factor is bounded by $C_\varepsilon(1+|K|)^\varepsilon$.

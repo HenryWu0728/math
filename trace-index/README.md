@@ -9,7 +9,7 @@ Working paper · 12 December 2026 · Research project initiated by Zhuoheng Wu, 
 [Hoang and Matsuoka, Conjecture 4.7](https://arxiv.org/html/2610.05150v1#S4) concerns a numerical semigroup ring $R=k[[H]]$ over any field. Let $v$ be its embedding dimension, $\mathfrak m$ its maximal ideal and $K$ the [normalized monomial canonical ideal](trace-index.tex#L92-L110). Define
 
 $$
-\sigma(R)=\sup\{j\ge 0:(R:K^j)K^j\supseteq\mathfrak m\}.
+\sigma(R)=\sup\lbrace j\ge 0:(R:K^j)K^j\supseteq\mathfrak m\rbrace.
 $$
 
 Suppose $q=v-2\ge 2$ and $\sigma(R)=q$. [Theorem 1.1](trace-index.tex#L119-L126) states that the type $r$ is two or three, with

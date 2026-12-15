@@ -49,8 +49,8 @@ The [supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) contain
 How fast can the integral of a Wigner distribution over a convex body grow with its volume? **Theorem 1.1** and density give the following bound for every convex body $K\subset\mathbb R^4$ and $f\in L^2(\mathbb R^2)$.
 
 $$
-\left|\int_K W_f(x,\xi)\,dx\,d\xi\right|
-\le C\log^6(2+|K|)\,\|f\|_2^2.
+\left|\int_K W_f(x,\xi)\thinspace dx\thinspace d\xi\right|
+\le C\log^6(2+|K|)\thinspace \Vert f\Vert_2^2.
 $$
 
 The absolute value is taken after integration. This gives a loss of $(1+|K|)^\varepsilon$ for every $\varepsilon>0$ in spatial dimension two.
