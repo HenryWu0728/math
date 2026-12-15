@@ -1,0 +1,111 @@
+
+computations/quarter_trace.py
+Tangent lower bound 439/250
+Tangent lower bound 6019/4000
+Polynomial exclusions verified
+Full logarithmic ideal norm endpoint 1019/19904 verified
+
+computations/quartic_place.py
+Three residue rows certified, including the complete Frobenius orbits
+k (1, 0) sign -1 lower bound in thousandths 2336
+k (1, 0) sign 1 lower bound in thousandths 2369
+k (-1, 2) sign -1 lower bound in thousandths 4348
+k (-1, 2) sign 1 lower bound in thousandths 4401
+Both real tests and the one-seventh allowance certified
+
+computations/quartic_split.py
+v*10^7 in (20952939, 20952940) lower bound in millionths 535428
+v*10^7 in (-13556743, -13556742) lower bound in millionths 144188
+v*10^7 in (7376403, 7376404) lower bound in millionths 145346
+v*10^7 in (-4772600, -4772599) lower bound in millionths 535978
+Lower bounds in millionths for t, 1+t, 1-u and nonexceptional roots [337204, 337272, 422392, 340235]
+All three possible unordered residue triples checked
+
+computations/quartic_obstruction.py
+Mod-four residue table checked
+All five residue quadratics have no root in F16
+Products for binary tests in millionths 9310 28708
+Sign products below 2^21, leaves 1647, depth 17
+Sign products below 2^-76, leaves 10522, depth 18
+Sign products below 2^52, leaves 1434, depth 17
+Sign products below 2^-30, leaves 1286, depth 16
+Cubic argument, sign -1 product bound in thousandths 184
+Cubic argument, sign 1 product bound in thousandths 276
+
+computations/energy_certificate.py
+Geometric mean upper bound passed
+level 3 scaled b upper (millionths) 1080982 gap lower (millionths) 8383
+level 4 scaled b upper (millionths) 1080653 gap lower (millionths) 7433
+level 5 scaled b upper (millionths) 1080148 gap lower (millionths) 7141
+level 6 scaled b upper (millionths) 1079957 gap lower (millionths) 6896
+level 7 scaled b upper (millionths) 1079883 gap lower (millionths) 6859
+level 8 scaled b upper (millionths) 1079853 gap lower (millionths) 6837
+level 9 scaled b upper (millionths) 1079841 gap lower (millionths) 6803
+level 10 scaled b upper (millionths) 1079836 gap lower (millionths) 6806
+level 11 scaled b upper (millionths) 1079834 gap lower (millionths) 6804
+level 12 scaled b upper (millionths) 1079833 gap lower (millionths) 6802
+level 13 scaled b upper (millionths) 1079832 gap lower (millionths) 6801
+level >=14 scaled b upper (millionths) 1079879 gap lower (millionths) 6777
+energy False total leaves 2624 max depth 6
+energy True total leaves 19341 max depth 9
+
+computations/translated_certificate.py
+Logarithmic difference bound passed
+depth 1 M lower (millionths) 710308 gap lower (millionths) 272418
+depth 2 M lower (millionths) 712817 gap lower (millionths) 226002
+depth 3 M lower (millionths) 715427 gap lower (millionths) 199860
+depth 4 M lower (millionths) 710898 gap lower (millionths) 193224
+depth 5 M lower (millionths) 712562 gap lower (millionths) 194636
+depth 6 M lower (millionths) 711828 gap lower (millionths) 193807
+depth 7 M lower (millionths) 711223 gap lower (millionths) 193164
+depth 8 M lower (millionths) 711195 gap lower (millionths) 193122
+depth 9 M lower (millionths) 711210 gap lower (millionths) 193130
+depth 10 M lower (millionths) 711237 gap lower (millionths) 193154
+depth 11 M lower (millionths) 711230 gap lower (millionths) 193146
+depth 12 M lower (millionths) 711235 gap lower (millionths) 193151
+depth 13 M lower (millionths) 711229 gap lower (millionths) 193145
+depth >=14 M lower (millionths) 711159 gap lower (millionths) 193048
+
+verification/quartic_place_crosscheck.py
+All 16 rows agree by direct squaring modulo 4
+Trace certificates, irreducibilities and both quartic identities pass
+At rho <= 1/7 the off-root mean of (k^2-1)/4 exceeds 1.2583
+k^2 = 1 sign -1 on [-5,5] lower bound in thousandths 2267
+k^2 = 1 sign 1 on [-5,5] lower bound in thousandths 2368
+k^2 = 5 sign -1 on [-5,5] lower bound in thousandths 4345
+k^2 = 5 sign 1 on [-5,5] lower bound in thousandths 4398
+
+verification/quartic_split_crosscheck.py
+Direct enumeration of sums of squares in the v basis passed
+v*10^7 floor 20952939 bound in millionths 535428 cells 307
+v*10^7 floor -13556743 bound in millionths 144188 cells 305
+v*10^7 floor 7376403 bound in millionths 145346 cells 276
+v*10^7 floor -4772600 bound in millionths 535978 cells 313
+Exceptional J lower bounds in millionths [337204, 337273, 422392]
+
+verification/quartic_obstruction_crosscheck.py
+Mod-4 square table and all five F16 quadratic exclusions pass
+The eight-factor identity holds by exact polynomial interpolation
+Cubic sign -1 upper bound in millionths 183155
+Cubic sign 1 upper bound in millionths 273194
+Binary bounds in millionths 9310 28594
+Power-of-two exponent 21 certified with leaves 346 depth 8
+Power-of-two exponent -76 certified with leaves 2038 depth 8
+Power-of-two exponent 52 certified with leaves 55 depth 3
+Power-of-two exponent -30 certified with leaves 223 depth 7
+
+verification/energy_crosscheck.py
+geometric products passed through 15 and all deeper levels
+all depth bounds in billionths, b and C up, J(u), t, gap down 1080981039 3518097316 1351489404 1378996934 6789768
+energy False leaves 3636 depth 7 excess times 10^12 at least 18104139
+energy True leaves 21538 depth 10 excess times 10^12 at least 199674
+
+verification/translated_crosscheck.py
+Psi upper in billionths 809931378
+geometric products passed for every depth >= 1
+millionths, b C up, h Ju individual gap M margin down
+d=1 1045451 3332375 3186268 1241472 1449719 17502 686131 249449
+d=2 1064564 3444559 3247887 1315431 1366426 11262 695415 208949
+d>=3 1080982 3518098 3246400 1351489 1378996 6789 694915 176831
+
+All requested checks passed.

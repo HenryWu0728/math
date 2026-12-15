@@ -1,0 +1,11 @@
+Spectral constant > 1.4015 and loss multiplier < 0.947
+Difference potential < 0.443 + 0.407*x^2, optimized constant < 0.8402
+Length bound 6100 for variance at most 3 and mean loss at most 1/80
+Variance thresholds > 3.07, 4.12, 3.005 (erasing 0.01)
+For H <= 2 the normalized log norm is > 0.382
+Negative normalized cost > 1.40159, multiplier = 461/487
+Majorant intercept < 0.4429, rounded list intercept < 0.8402
+At V <= 3 and D_* <= 1/80 the list length is at most 6100
+Projected variances > 4.12, 3.07, 3.005 in the indicated regimes
+H <= 2 for a nonrational integer forces D > 0.382
+At V <= 3.005 and D_* <= 0.01 the list length is at most 558

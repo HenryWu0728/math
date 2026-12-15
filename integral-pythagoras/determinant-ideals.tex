@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{booktabs,microtype,enumitem,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{teal}{HTML}{006666}
+\definecolor{mute}{HTML}{465B65}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Determinant ideals and tables of three squares},pdfauthor={Research project initiated by Zhuoheng Wu},
+  pdfsubject={A bound for mixed differences in fractional ideals},
+  pdfkeywords={totally real fields, sums of squares, fractional ideals, determinants}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.7ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{mute}\small Determinant ideals}
+\fancyhead[R]{\color{mute}\small\itshape\rightmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyfoot[L]{\color{mute}\footnotesize Technical note \enspace$\cdot$\enspace 16 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{ink}\thepage}}
+\setlist{nosep,leftmargin=1.7em}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\Q^{\mathrm{ab}}}\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\house}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathfrak b}
+\newcommand{\gm}{\operatorname{GM}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\LL}[1]{\left\langle #1 \right\rangle}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hh}{\operatorname{He}}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\listfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\subhead}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\EL}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Sg}{\mathcal G}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Determinant ideals and tables of three squares\par}
+ \vspace{7pt}
+ {\large A bound for mixed differences in fractional ideals\par}
+ \vspace{10pt}
+ {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+ {\small Wuhan University\par}
+ \vspace{3pt}
+ {\small\color{mute} Technical note \enspace$\cdot$\enspace 16 December 2026}
+\end{center}
+\begin{abstract}
+For rectangular arrays over totally real number fields, we give
+a lower bound on the mean square after removing the row and column
+means. The arithmetic assumption is on the ideal containing all
+mixed differences. In an application to tables of representations
+by three squares, we find a bounded-degree algebraic constraint
+on both factors of a signed half-sum of rank at least three,
+under explicit rank and position hypotheses.
+\end{abstract}
+
+\section{The two determinant ideals}
+Consider a sequence of rectangular arrays over varying finite
+totally real fields $K$, with both side lengths tending to infinity.
+Write $O=\sO_K$, $n=[K:\Q]$, $H(x)=\Tr_{K/\Q}(x^2)/n$.
+Assume that for a fixed positive integer $d$,
+\[
+ B_{ij}=f_i+g_j+a_i^\top b_j,\qquad a_i,b_j\in K^d,
+\]
+where each list of vectors affinely spans $K^d$. All mixed differences
+\[
+ B_{ij}-B_{i'j}-B_{ij'}+B_{i'j'}=(a_i-a_{i'})^\top(b_j-b_{j'})
+\]
+are assumed to lie in a nonzero fractional ideal $J$ which may vary
+with the array. There is no condition on ramification.
+
+Let $B^\circ$ denote double centering, subtracting row and column
+means and adding the grand mean. At each embedding let $A,C$ be
+the covariances of the two lists with uniform weights. They are
+positive definite, and
+\[
+ E=\av_{ij}H(B^\circ_{ij})=\av_\sigma\operatorname{tr}(AC)
+                      \le\av_{ij}H(B_{ij})
+\]
+since double centering is orthogonal projection. The rank of
+$B^\circ$ is $d$.
+
+Write $I_a$ for the fractional ideal generated by all $d$-by-$d$
+determinants of differences of the $a_i$, choosing the differences
+independently. Define $I_b$ analogously. The determinant of a matrix
+of pairings factors as the product of the two determinants, giving
+\begin{equation}\label{integer}
+      I_a I_b\subseteq J^d,\qquad
+      \Nm(I_a I_b J^{-d})\in\Z_{\ge1}.
+\end{equation}
+Here $\Nm$ is absolute ideal norm. The product is preserved if we
+change basis on one list and use the inverse transpose on the other.
+Define
+\[
+ D_a=\exp\left(\frac1d\av_\sigma\log\det A
+                      -\frac2{dn}\log\Nm I_a\right)
+\]
+and similarly $D_b$. By AM--GM on the eigenvalues of
+$A^{1/2}CA^{1/2}$, Jensen and \eqref{integer},
+\begin{equation}\label{basic}
+                  E\ge dD_aD_b\,(\Nm J)^{2/n}.
+\end{equation}
+
+\subsection{Position hypotheses and bounds}
+For a fixed positive integer $s$ use the following condition on
+the sequence of lists $a$.
+\begin{quote}
+$\mathcal P_s(a)$ holds if, for each fixed $N\ge1$, taking
+$m=\binom{N+d}{d}$ independent samples from the distribution of
+a sum of $s$ independent uniform points of $a$, the $m$-by-$m$
+matrix of evaluations of all monomials of total degree at most $N$
+is nonsingular with probability tending to one.
+\end{quote}
+All samples are with replacement. For $s=1$, this holds if for
+each fixed degree the largest fraction of the list on any proper
+hypersurface of at most that degree tends to zero. Indeed, until the
+evaluations span, some nonzero polynomial of degree at most $N$
+vanishes at all the preceding points. The next evaluation increases
+the dimension unless its point lies on that hypersurface. Conversely
+a fixed positive fraction on one such hypersurface along a subsequence
+prevents $\mathcal P_1$ by sampling all $m$ points there.
+
+Put $H_r=\sum_{j=1}^r 1/j$ and
+$c_d=2\exp(H_{d+1}-1)/(d+1)$.
+\begin{main}\label{ideals}
+Suppose $\mathcal P_s(a)$ holds. If $\mathcal P_t(b)$ holds for
+a fixed positive integer $t$, then
+\[
+             \liminf\frac E{(\Nm J)^{2/n}}\ge\frac{d c_d^2}{st}.
+\]
+If instead $d+1$ independent draws from $b$ are affinely independent
+with probability tending to one, then
+\[
+          \liminf\frac E{(\Nm J)^{2/n}}
+              \ge\frac{d c_d}{s((d+1)!)^{1/d}} .
+\]
+For $s=1$ and $d\ge3$ the latter bound exceeds $23/15$.
+\end{main}
+
+\section{Proof of the estimates}
+First sample $d+1$ points of $b$ and let $\Delta$ be the determinant
+of differences from the first point. At one embedding its expected
+square is $(d+1)!\det C$, by expanding the square of the augmented
+determinant with first column one, centering the other columns and
+using independence of the rows. Let $p=\Pr(\Delta\ne0)$. On that
+event $|\Nm_{K/\Q}\Delta|\ge\Nm I_b$. Take the conditional expectation
+of the log square and use Jensen at each embedding, bounding the
+conditional mean square by the unconditional one divided by $p$.
+This gives $D_b^d\ge p/(d+1)!$.
+
+We prove $\liminf D_a\ge c_d/s$ under $\mathcal P_s(a)$. At fixed
+$N$ write $\Delta_N$ for the evaluation determinant in that condition
+and set
+\[
+                  L=\binom{N+d}{d+1}=\frac{mN}{d+1}.
+\]
+The total exponent of each variable in the list of monomials is $L$.
+We claim that $\Delta_N\in I_a^L$. At a finite place choose a basis
+for the difference module over the local discrete valuation ring.
+Subtract a common translation from the sampled sums to put them
+in that module. Translation acts with determinant one on the full
+polynomial space. A linear substitution by a matrix $U$ acts with
+determinant $(\det U)^L$, by the exponent count for diagonal
+matrices and triangularity for elementary shears. The basis matrix
+has determinant generating $I_a$ locally. Evaluations in the new
+coordinates are integral, proving the claim at every place.
+
+At a real embedding take the mean of the sums as translation and
+the positive square root of $sA$ as basis matrix. The normalized
+draws $v_i$ have mean zero and identity covariance. Put
+$\tau=2N/(d+1)$ and use products of monic rescaled Hermite
+polynomials in place of monomials. We use
+\[
+ |\tau^{-k/2}\Hh_k(\sqrt\tau x)|
+    \le C_0(k+1)^{1/4}\sqrt{k!/\tau^k}\exp(\tau x^2/4).
+\]
+Indeed $g_k(x)=(2\pi)^{-1/4}\Hh_k(x)\e^{-x^2/4}/\sqrt{k!}$ form
+an orthonormal system in Lebesgue measure. The recurrence gives
+$2g'_k=\sqrt{k}\,g_{k-1}-\sqrt{k+1}\,g_{k+1}$ and integration gives
+$\sup g_k^2\le2\|g_k\|_2\|g'_k\|_2$.
+The polynomial change is triangular with diagonal one. Expanding
+the determinant gives
+\begin{align*}
+ \log|\sigma\Delta_N|
+ &\le \tfrac L2\log\det(sA)+O_d(m\log(N+1))
+                     +\tfrac\tau4\sum_{i=1}^m |v_i|^2\\
+ &\hspace{14mm}+\tfrac12\sum_{|\alpha|\le N}\sum_{j=1}^d
+                       \log(\alpha_j!)-\tfrac{dL}2\log\tau .
+\end{align*}
+The error includes $\log(m!)$. With $p_N=\Pr(\Delta_N\ne0)$,
+the conditional expectation of the sum of squared lengths is at
+most $md/p_N$. Averaging over embeddings and applying the ideal
+divisibility on the nonvanishing event gives
+\[
+ 0\le\log(sD_a)+O_d(\log(N+1)/N)+p_N^{-1}
+          +L^{-1}\sum_{|\alpha|\le N}\log(\alpha_1!)-\log\tau .
+\]
+Take the lower limit along the sequence at fixed $N$, so $p_N\to1$.
+Then let $N$ tend to infinity, using Stirling's formula and the
+simplex Riemann sum
+\begin{align*}
+ L^{-1}\sum_{|\alpha|\le N}\log(\alpha_1!)
+   &=\log N-1+d(d+1)\int_0^1 x\log x(1-x)^{d-1}\,\dd x+o(1)\\
+   &=\log N-H_{d+1}+o(1).
+\end{align*}
+The integral follows by differentiating the beta integral at exponent
+one. Hence
+\[
+             \liminf\log(sD_a)\ge H_{d+1}-1+\log(2/(d+1)).
+\]
+Together with \eqref{basic} this proves both inequalities.
+
+For the numerical gap note that $H_r-\log r\ge H_{20}-\log21>0.55$
+by the monotone upper and lower sums for Euler's constant. Thus
+$c_d>2\e^{-0.45}>51/40$. At $d=3$ the bound for $s=1$ is
+$3\e^{13/12}/(2\sqrt[3]{24})>23/15$. For $d\ge4$,
+\[
+                        ((d+1)!)^{1/d}<200d/241 .
+\]
+The base case follows by taking the fourth power. For the induction
+step use $(200/241)(d+1)(1+1/d)^d>d+2$ by the binomial formula.
+Now $(51/40)(241/200)>23/15$. The exponential comparisons here
+follow by summing through degree 16, using the alternating lower
+sum through degree 15 for the negative argument.
+This proves Theorem~\ref{ideals}.
+
+\section{An application to three squares}
+Consider integral tables over $O$ with both side lengths tending to
+infinity and
+\[
+ Y_{ij}^2+Z_{ij}^2+W_{ij}^2=t_i^2+u_j^2+2,\qquad
+ H(t_i),H(u_j)\le2+o(1)
+\]
+uniformly. Put $\B=\prod_{\frp\mid2}\frp^{\lfloor e_\frp/2\rfloor}$
+and $\nu=n^{-1}\log\Nm\B$, with $e_\frp$ the absolute ramification
+index. Consider the four tables $B=(Y\pm Z\pm W)/2$.
+\begin{main}\label{application}
+Suppose $\nu\le1/100$ and each of the four double-centered tables
+has fixed positive rank $d$, possibly different for the four tables.
+For each table suppose every subtable on $d+1$ rows and $d+1$
+columns also has double-centered rank $d$. Then along a subsequence
+one of these four tables has $d\ge3$ and, in a factorization
+$B^\circ_{ij}=a_i^\top b_j$ in dimension $d$, both factor lists
+have a positive fraction of their points on proper hypersurfaces
+of bounded degree. The fractions are bounded away from zero and
+the hypersurfaces may vary with the field.
+\end{main}
+\begin{proof}
+The sum of the four mean squares is at most $6+o(1)$ by cancellation
+of the cross terms. Choose a fixed half-sum with $E\le3/2+o(1)$
+along a subsequence. The signed sum $Y\pm Z\pm W-t_i-u_j$ has
+square in $2O$. Dividing it by two gives an element of $\B^{-1}$
+by the valuation at each prime. Taking mixed differences eliminates
+the $t_i,u_j$ terms. Thus $J=\B^{-1}$ works in \eqref{basic} and
+$(\Nm J)^{2/n}=\exp(-2\nu)$.
+
+For $d=1,2$ the logarithmic simplex argument in \cite[\S S15]{S}
+gives, respectively,
+\[
+        E\ge(\Nm J)^{2/n}\bigl(\e-o(1)\bigr),\qquad
+        E\ge(\Nm J)^{2/n}\bigl(\e^{10/3}/18-o(1)\bigr).
+\]
+Indeed the two real estimates there for distinct indices are
+unchanged. Each nonzero determinant of mixed differences lies in
+$J^d$, giving normalized log absolute norm at least
+$d\log\Nm J/n$. Substituting this lower bound before the final
+AM--GM step gives the displayed factor. Both constants exceed $23/15$
+by the exponential series. As $(23/15)(1-2/100)>3/2$, these ranks
+are impossible.
+
+In rank $d\ge3$, any $d+1$ distinct indices on either side give
+affinely independent vectors, since the mixed determinant factors
+into the two simplex determinants. Thus the affine independence
+condition of Theorem~\ref{ideals} holds on each side. If either
+side satisfies $\mathcal P_1$ along any further subsequence the
+second inequality gives the same contradiction. Extract a subsequence
+with concentration on the first side, then one with concentration
+on the second, using the criterion in Section 1.
+\end{proof}
+
+The rank and position assumptions are essential to this deduction
+as given. Theorem~\ref{application} does not establish them for
+arbitrary representations. Theorem~\ref{ideals} itself applies
+with arbitrary ramification, retaining the norm factor. The
+application uses only the proved one- and two-dimensional simplex
+estimates of the supplement. It uses neither the provisional
+determinant reformulation nor the provisional $1/8$ estimate.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to the arguments and writing.
+Separate Codex instances reviewed the mathematics internally.
+This technical note has not undergone human peer review or formal
+verification.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{S} Research project initiated by Z. Wu.
+\href{https://github.com/HenryWu0728/math/blob/4bd8941752cd516f8a72265b300cf2ec682f3baf/integral-pythagoras/integral-pythagoras-supplement.pdf}{Supplementary proofs to Integral Pythagoras numbers and root discriminants}.
+15 December 2026, \S S15.
+\end{thebibliography}
+\end{document}

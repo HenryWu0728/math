@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{booktabs,microtype,enumitem,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{teal}{HTML}{006666}
+\definecolor{mute}{HTML}{465B65}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Short lists of algebraic integers and the different},pdfauthor={Research project initiated by Zhuoheng Wu},
+  pdfsubject={A conditional application of a spectral height inequality},
+  pdfkeywords={totally real fields, integral Pythagoras numbers, differentials, height}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.7ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{mute}\small Short lists and the different}
+\fancyhead[R]{\color{mute}\small\itshape\rightmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyfoot[L]{\color{mute}\footnotesize Conditional note \enspace$\cdot$\enspace 16 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{ink}\thepage}}
+\setlist{nosep,leftmargin=1.7em}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\Q^{\mathrm{ab}}}\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\house}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathfrak b}
+\newcommand{\gm}{\operatorname{GM}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\LL}[1]{\left\langle #1 \right\rangle}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hh}{\operatorname{He}}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\listfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\subhead}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\EL}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Sg}{\mathcal G}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Short lists of algebraic integers\\[4pt]
+ and the different\par}
+ \vspace{7pt}
+ {\large A conditional application of a spectral height inequality\par}
+ \vspace{10pt}
+ {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+ {\small Wuhan University\par}
+ \vspace{3pt}
+ {\small\color{mute} Conditional note \enspace$\cdot$\enspace 16 December 2026}
+\end{center}
+\begin{abstract}
+Assuming the absolute spectral height inequality and the local pivot
+estimates specified below, we bound the length of a list of algebraic
+integers in a totally real field in terms of its variance and the
+annihilators of the differentials of its differences. In particular,
+a ball of normalized squared radius three contains at most 6100
+integers distinct modulo rational integers if the mean normalized log
+annihilator norm of their pairwise differences is at most $1/80$. This gives a necessary
+separation condition for fields of integral Pythagoras number three
+with little ramification over two.
+\end{abstract}
+
+\section{A conditional bound for lists}
+Let $K$ be a totally real number field, $n=[K:\Q]$, $O=\sO_K$.
+Use all $n$ real embeddings. For a vector $x$, in particular for
+the vector of embeddings of an element, set
+\[
+ H(x)=\frac1n\sum_\sigma x_\sigma^2,\qquad
+ \bar x=\frac1n\sum_\sigma x_\sigma .
+\]
+Write $\Omega=\Omega_{O/\Z}$ for the module of K\"ahler differentials.
+For $x\in O$ use the ideals and sizes
+\[
+ I(x)=\operatorname{Ann}_O(dx),\qquad D(x)=\frac1n\log\Nm I(x)
+\]
+with $\Nm$ the absolute ideal norm. Thus $D(x)=0$ precisely when
+$dx=0$. The different $\mathfrak D$ is contained in $I(x)$, so
+$D(x)\le n^{-1}\log|\operatorname{disc} K|$. Indeed at each finite
+prime $\frp$ the local module is cyclic of length
+$v_\frp(\mathfrak D)$. After completion, the unramified part has
+zero differentials and a uniformizer generates the integers over
+that part. The derivative of its Eisenstein equation generates the
+different \cite[III, \S2, Proposition 2.7]{N}.
+
+\subhead{External hypothesis.}
+We assume the absolute spectral height inequality, the comparison
+for separating slots and the isolated-layer estimate of
+\cite[\S E]{A}, in the special case of the single totally real
+nonrational mark, zero flag weights and orders one and two specified
+in Section~\ref{spectral}. These inputs are taken as hypotheses
+throughout this note. We have not verified their proofs.
+The unconditional results in \cite{F} do not use them.
+
+\begin{main}\label{lists}
+With this hypothesis take $x_1,\ldots,x_m\in O$, $m\ge2$, distinct
+modulo $\Z$. Put $X_i=(\sigma x_i-\bar x_i)_\sigma$ and define
+\[
+ X_*=\av_i X_i,\qquad V=\av_i H(X_i-X_*),\qquad
+ D_*=\av_{i\ne j}D(x_i-x_j).
+\]
+The last average runs over ordered pairs of distinct indices. Then
+\begin{equation}\label{list}
+ 0.947D_*+\tfrac12\log V+0.8402+\frac{0.943}{m-1}>1.4015 .
+\end{equation}
+In particular if $V\le3$ and $D_*\le1/80$ then $m\le6100$.
+\end{main}
+For a sequence of lists with $m\to\infty$ and all differentials
+equal within each list, \eqref{list} gives $\liminf V>3.07$.
+If all pairwise differences of the differentials in a list are
+annihilated by a common nonzero integral ideal $\mathfrak a$ with
+$n^{-1}\log\Nm\mathfrak a\le0.01$, the corresponding bound is
+$\liminf V>3.005$. Orthogonal projection off the constant direction
+and recentering at the mean can only decrease the mean squared norm.
+In particular any list in a translate of $H\le3$ has $V\le3$.
+
+Write $P(O)$ for the least number of squares sufficient to represent
+every sum of integral squares and
+$\rho=n^{-1}\sum_{v\mid2,\ e_v>1}[K_v:\Q_2]$, with $e_v$ the
+ramification index.
+\begin{main}\label{app}
+Under the same external hypothesis there are absolute
+$\alpha,c,\eta>0$ and $n_0$ such that if $P(O)\le3$,
+$\rho\le\eta$ and $n\ge n_0$, some translate of $H\le3-\alpha$
+contains at least $\exp(cn)$ integers of $K$ satisfying
+\[
+                    D(x_i-x_j)>1/80\qquad(i\ne j).
+\]
+In particular their differentials remain distinct after omitting
+any set of local factors whose contribution to
+$n^{-1}\log\Nm\mathfrak D$ is at most $1/80$.
+\end{main}
+The same list works for all such sets. An absolute root discriminant bound gives
+only $\Nm\mathfrak D\le C^n$, compatible with exponentially many
+differential classes. Thus cardinality alone yields no contradiction.
+
+\section{The spectral input and the local loss}\label{spectral}
+Take a finite Galois closure $E$ containing $K$. At a finite place
+$v$ of $E$ above $p$ write $\nu_v(p)=\log p$ and
+$n_v=[E_v:\Q_p]/[E:\Q]$. Fix an embedding in $\C_p$ inducing $v$.
+Following \cite[\S E]{A} put
+\[
+      \partial_v x=\theta\big((\widetilde x-\langle x\rangle)/\xi\big).
+\]
+Here $\theta:A_{\mathrm{inf}}\to O_{\C_p}$ is Fontaine's evaluation,
+$\xi$ generates its kernel, $\langle x\rangle$ is a multiplicative
+integral lift evaluating to $x$ and $\widetilde x$ is the algebraic
+lift in $A_{\mathrm{inf}}[1/p]/(\xi^2)$ with evaluation $x$.
+
+The class of $\partial_v x$ in $\C_p/O_{\C_p}$ is a derivation on
+$O$. Indeed the algebraic lifts form a homomorphism by unique lifting
+of a finite separable extension through a square-zero ideal. Two
+integral lifts of the same value differ by an element of
+$\xi A_{\mathrm{inf}}$. Thus the class is independent of the integral
+lift and respects addition. Multiplication modulo $\xi^2$ gives the
+Leibniz rule. In particular the derivation kills rational integers.
+
+By the universal property $I(x)$ annihilates this class. If $\frp$
+is below $v$, choose an element of $I(x)$ attaining its minimum
+$\frp$-valuation. Thus
+\[
+ \delta_v(x)=\max(0,-\nu_v(\partial_v x))
+      \le v_\frp(I(x))\frac{\log p}{e_\frp},
+             \qquad \sum_v n_v\delta_v(x)\le D(x),
+\]
+since $\sum_{v\mid\frp}n_v=e_\frp f_\frp/n$.
+
+\subsection{Choice of spectral data}
+Take $x\in O\setminus\Z$. Use the mark $P=[1:x]$, standard flag
+basis at finite places and zero weights. Since $O\cap\Q=\Z$ the
+orbit mass on any line is at most half the total. With reciprocal
+frequency $s=1/u$, use consecutive intervals $I_i=[l_i,r_i]$ with
+endpoints
+\[
+                 79/250,\qquad 1/3,\qquad 237/250,\qquad 1,
+\]
+and orders $m_i=1,2,1$ respectively, zero outside. Endpoint choices
+have measure zero. Write $b_i=r_i-l_i$, $M=\sum_i m_i b_i$, $B=b_2$.
+With $c_v=0$ and $d_v=-\delta_v(x)$, the order-one and order-two
+isolated pivots are bounded below by zero and $-\delta_v(x)$.
+Earlier restrictions on a joint reading can only increase its
+pivot. Thus $D_v^0\ge-B\delta_v(x)$ in the notation of \cite{A}.
+
+For a determinant-one real metric $L$ common to all embeddings,
+the assumed spectral inequality now gives
+\begin{align}
+ -B D(x)-\tfrac12\sum_p C_p^0
+           &\le M h_L(P)+\tfrac12(C_P+D_P),\notag\\
+ 2h_L(P)+(2B/M)D(x)&\ge-A/M,\qquad
+                A=C_P+D_P+\sum_p C_p^0 .\label{metric}
+\end{align}
+For clarity let $F(t)=t\log t$, $F(0)=0$ and
+$\Gamma_0=\gamma+\log(2\pi)$, using Euler's constant. All marks
+agree and complex conjugation fixes the mark, so the terms are
+\begin{align*}
+ C_P&=\tfrac12\sum_i m_i^2\big(F(r_i)-F(l_i)-F(b_i)-b_i\Gamma_0\big)
+    -\tfrac12\sum_{i<j}m_i m_j\int_{I_i\times I_j}\frac{\dd s\,\dd t}{t-s},\\
+ D_P&=-\tfrac14\sum_{i,j}m_im_j\int_{I_i\times I_j}\frac{\dd s\,\dd t}{s+t},\\
+ C_p^0&=\log p\sum_{i,j}m_im_j\,|I_i\cap(I_j/p)|
+                                \qquad(p=2,3).
+\end{align*}
+The shift $u/p^j$ becomes $p^j s$. All contacts at prime powers
+at least four vanish since $4\cdot79/250>1$. The two integrals are
+corner differences of $F$ by $F''(s)=1/s$. The checks in
+Section~\ref{numeric} give $2B/M=461/487<0.947$ and $-A/M>1.4015$.
+
+Choose the metric mapping $(1,t)$ to $(\sqrt a,(t-b)/\sqrt a)$
+for $a>0$, $b\in\R$. The finite height terms vanish by primitivity.
+Hence \eqref{metric} gives
+\begin{equation}\label{point}
+  0.947D(x)+\log a+\av_\sigma\log\big(1+(\sigma x-b)^2/a^2\big)>1.4015 .
+\end{equation}
+With $b=\bar x$, $a^2=H(x-\bar x)$ the last term is at most
+$\log2$ by Jensen. Thus for $x\in O\setminus\Z$, $dx=0$ implies
+$H(x-\bar x)>4.12$, and $H(x)\le2$ implies $D(x)>0.382$.
+
+
+\section{Differences of independent draws}
+Let $k(t)=\log(1+t^2)$. For a finitely supported probability
+measure $\mu$ on $\R$, put
+\[
+ E(\mu)=\iint k(x-y)\,\dd\mu(x)\,\dd\mu(y),\qquad
+ U_\mu(x)=\int k(x-y)\,\dd\mu(y).
+\]
+Differentiation gives $k(s)=2\int_0^\infty\e^{-t}(1-\cos(ts))\,\dd t/t$.
+For a signed measure of finite support and total mass zero its
+energy is therefore nonpositive, by the squared modulus of its
+Fourier transform. Apply this to $\mu-\nu$ to get
+\[
+                 E(\mu)\le\int(2U_\nu(x)-E(\nu))\,\dd\mu(x).
+\]
+Take $\nu$ on $(19/25)\{-2,-1,0,1,2\}$ in increasing order. Give these points
+the weights $(221,178,202,178,221)/1000$, respectively. For $q=0.407$,
+\begin{equation}\label{potential}
+                 2U_\nu(x)-E(\nu)-q x^2<0.443\qquad(x\in\R).
+\end{equation}
+The function is even and decreasing for $x\ge3$ since $|k'|\le1$.
+Its second derivative has absolute value at most $4+2q<5$. On
+$[0,3]$ bound it by linear interpolation on the grid of step $1/50$
+plus $5/(8\cdot50^2)$. Section~\ref{numeric} specifies the checks.
+Consequently for a finitely supported real random variable $X$ and
+an independent copy $Y$, centering gives
+\[
+                   \E k(X-Y)<0.443+q\V X.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{lists}]
+Apply \eqref{point} to each $x_i-x_j$ with $i\ne j$, using
+$b=\bar x_i-\bar x_j$ and $a^2=2qV$. Here $V>0$ since a difference
+constant across embeddings would be rational. At each embedding take
+the uniform distribution on $X_{i,\sigma}/a$. Averaging over
+embeddings gives the bound $0.443+qV/a^2=0.943$ for the average
+$k$ term over \emph{all} ordered pairs. Removing the diagonal
+multiplies this average by $m/(m-1)$ since $k(0)=0$. Use
+$0.943+\tfrac12\log(2q)<0.8402$ to obtain \eqref{list}. Finally,
+\[
+       0.947/80+\tfrac12\log3+0.8402+0.943/6100<1.4015,
+\]
+so $m\ge6101$ is impossible in the stated range.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{app}]
+By \cite[Proposition 5.1]{F} some translate of $H\le3-\alpha$
+contains exponentially many integers, for some absolute $\alpha>0$
+and the indicated hypotheses on $P(O),\rho,n$. Keep one per
+coset modulo $\Z$. The loss is a factor at most
+$1+\lfloor2\sqrt3\rfloor$ by the triangle inequality.
+Join two different vertices if $D(x_i-x_j)\le1/80$. A clique
+has size at most 6100 by Theorem~\ref{lists}. The elementary Ramsey
+bound $R(r+1,k)\le\binom{r+k-1}{r}$ with $r=6100$ gives an
+independent set of exponential size, reducing the positive rate.
+For an omitted set of primes the product of the corresponding
+factors of the different annihilates the omitted submodule. If two
+remaining projections agreed, their difference would therefore have
+$D\le1/80$, impossible.
+\end{proof}
+
+\section{Finite checks and scope}\label{numeric}
+From the \href{https://github.com/HenryWu0728/math/tree/main/integral-pythagoras/spectral}{\texttt{spectral/} directory}
+run both commands with Python 3.9 or later and assertions enabled.
+\begin{center}
+\begin{tabular}{l}
+\texttt{python3 -B computations/spectral\_certificate.py}\\
+\texttt{python3 -B verification/spectral\_crosscheck.py}
+\end{tabular}
+\end{center}
+For a positive rational $v$ use powers of two to reduce to $[1,2]$,
+the expansion of $2\operatorname{arctanh}((v-1)/(v+1))$ through
+degree 29 and a geometric tail. Compare the integral of $1/x$ with
+the trapezoid sum from 128 to an integer tending to infinity for
+a lower bound on Euler's constant. Machin's formula with alternating
+bounds gives a lower bound on $\pi$. All coefficients and lengths
+in \eqref{metric} are rational. Use the indicated directed bounds
+for the logarithms and $\Gamma_0$, then the same bounds for the
+grid in \eqref{potential} and the final comparisons. A separate
+implementation checks the potential by Taylor bounds at subinterval
+centers. The programs verify finite inequalities only. Neither
+program tests the external hypothesis or settles the unrestricted
+question on the number of fields.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to the arguments, writing
+and code. A separate Codex instance reviewed the implication and
+carried out independent calculations. This conditional note has
+not undergone human peer review or formal verification.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{A} OpenAI.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L663-L1253}{Absolute spectral height inequalities on the projective line}.
+Preprint, 14 December 2026, \S E, source lines 663--1253.
+\bibitem{F} Research project initiated by Z. Wu.
+\href{https://github.com/HenryWu0728/math/blob/main/integral-pythagoras/further-restrictions.pdf}{Further restrictions at two for integral Pythagoras number three}.
+Working paper, 16 December 2026.
+\bibitem{N} J. Neukirch.
+\emph{Algebraic Number Theory}. Translated by N. Schappacher.
+Grundlehren der mathematischen Wissenschaften 322, Springer, 1999.
+\end{thebibliography}
+\end{document}

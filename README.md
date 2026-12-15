@@ -2,7 +2,7 @@
 
 [![LaTeX builds, TypeBound Lean, certificates and files](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
 
-Five research manuscripts on algebraic number theory, harmonic analysis, algebraic geometry and numerical semigroups.
+Five research projects on algebraic number theory, harmonic analysis, algebraic geometry and numerical semigroups.
 
 [Manuscript directory](#manuscript-directory) · [Research summaries](#research-summaries) · [Reproduction and verification](#reproduction-and-verification) · [Version history](#version-history)
 
@@ -19,6 +19,9 @@ Select a problem for its proof guide and verification details, or a title for th
 | Problem and guide | Manuscript (PDF) | Source | Verification scope |
 | --- | --- | --- | --- |
 | [Daans–Gajović–Man–Yatsyna §4 (3), (5)](integral-pythagoras/README.md) | [Integral Pythagoras numbers and root discriminants](integral-pythagoras/integral-pythagoras.pdf) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) | [Paper](integral-pythagoras/integral-pythagoras.tex) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.tex) | Written proof + [7 finite checks](integral-pythagoras/verify.py) |
+| [Question (5) · Dyadic results](integral-pythagoras/RESULTS.md) | [Unramified two](integral-pythagoras/dyadic-finiteness.pdf) · [Quadratic completions](integral-pythagoras/quadratic-dyadic.pdf) · [Further restrictions](integral-pythagoras/further-restrictions.pdf) | [TeX and data](integral-pythagoras/README.md#papers-and-supporting-files) | [Proofs and exact checks](integral-pythagoras/README.md#reproduction) |
+| [Mixed differences](integral-pythagoras/RESULTS.md#other-results) | [Determinant ideals and tables of three squares](integral-pythagoras/determinant-ideals.pdf) | [TeX](integral-pythagoras/determinant-ideals.tex) | Written proof · Rank and position hypotheses |
+| [Conditional application](integral-pythagoras/RESULTS.md#other-results) | [Short lists of algebraic integers and the different](integral-pythagoras/short-differentials.pdf) | [TeX](integral-pythagoras/short-differentials.tex) | [Arithmetic checks](integral-pythagoras/spectral/) · External spectral hypothesis |
 | [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/README.md) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | [TeX](flandrin-wigner/flandrin-wigner.tex) | Written proof · Direction count in §4 |
 | [Brevik–Nollet 5.1](multiple-curve/README.md) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | [TeX](multiple-curve/multiple-curve.tex) | Written proof · Rank and index in §§2–4 |
 | [Bhardwaj–Cisto 3.5](type-bound/README.md) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [TeX](type-bound/type-bound.tex) · [Figure 2](type-bound/figures/genus8.pdf) | [Lean 4](type-bound/TypeBound.lean) · Conjecture, sharp bounds and selected classification results |
@@ -40,7 +43,11 @@ $$
 
 **Theorem B** gives finiteness for fixed bounds on both $[K:E]$ and the derived length of the solvable Galois group of the normal closure of $E/\mathbb Q$, where $E$ may be any subfield of $K$. **Theorem C(ii)** answers Question (3) negatively. Every infinite totally real algebraic extension of $\mathbb Q$ of finite degree over its maximal abelian subfield has infinite integral Pythagoras number.
 
-The [supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) contains the proof of Theorem C(ii) and the local results of Theorem D. Part III is provisional and independent of the main theorems. The [reproduction guide](integral-pythagoras/README.md) explains the scope of the seven finite checks.
+The [supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) contains the proof of Theorem C(ii) and the local results of Theorem D. The provisional results in Part III are independent of the finiteness theorems. The [reproduction guide](integral-pythagoras/README.md) explains the scope of the original seven finite checks.
+
+Only finitely many such fields are [unramified at two](integral-pythagoras/dyadic-finiteness.pdf). The same paper gives a criterion in terms of a dyadic ideal class. A [separate finiteness theorem for quadratic completions](integral-pythagoras/quadratic-dyadic.pdf) allows ramification at every place above two, provided the share of the degree in completions of degree greater than two is sufficiently small. [Further restrictions](integral-pythagoras/further-restrictions.pdf) gives two finiteness criteria at small ramification without an ideal class condition and excludes an unramified quartic place when ramified places above two account for at most one seventh of the degree.
+
+The [guide to the results](integral-pythagoras/RESULTS.md) describes the remaining cases. The separate [conditional note on differentials](integral-pythagoras/short-differentials.pdf) assumes an external spectral height comparison. None of the finiteness theorems uses this assumption.
 
 ### A polylogarithmic bound for convex Wigner integrals in four dimensions
 
@@ -97,10 +104,15 @@ Run the commands from the repository root. [SHA256SUMS](SHA256SUMS) covers the m
 
 ### Check the mathematical evidence
 
-**Integral Pythagoras numbers.** Use Python 3.9+ and a C++17 compiler supporting `__int128` and `-ftrapv`. Compare the seven checks with the [sample output](integral-pythagoras/verification-output.txt).
+To check the **integral Pythagoras numbers** project, use Python 3.9+ and a C++17 compiler supporting `__int128` and `-ftrapv`. The [reproduction guide](integral-pythagoras/README.md#reproduction) links the sample outputs, input data and separate implementations. The final two commands check numerical inequalities in the conditional note.
 
 ~~~sh
 python3 -B integral-pythagoras/verify.py
+python3 -B integral-pythagoras/dyadic/verify.py --suite both
+python3 -B integral-pythagoras/quadratic/verify.py --suite both
+python3 -B integral-pythagoras/further/verify.py --suite both
+python3 -B integral-pythagoras/spectral/computations/spectral_certificate.py
+python3 -B integral-pythagoras/spectral/verification/spectral_crosscheck.py
 ~~~
 
 **Type bound.** Use Lean 4.19.0 with its standard library. The file prints the axioms used by the main declarations.
@@ -148,10 +160,11 @@ out=$(mktemp -d)
 
 The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamps can change the PDF bytes. To check the distributed files, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS.
 
-The [workflow](.github/workflows/verify.yml) lists the Ubuntu packages and compiles all six sources on pushes and pull requests. It also checks file hashes, local links, the integral Pythagoras certificates, the TypeBound Lean proof and the 174 trace-index certificates. Compilation checks typesetting only.
+The [workflow](.github/workflows/verify.yml) lists the Ubuntu packages and compiles all manuscript sources on pushes and pull requests. It also checks file hashes, local links, the original seven integral Pythagoras certificates, the TypeBound Lean proof and the 174 trace-index certificates. Compilation checks typesetting only.
 
 ## Version history
 
+- [16 December 2026 · Integral Pythagoras number three](integral-pythagoras/README.md) adds three papers on completions above two, a technical note on determinant ideals, a conditional note on differentials, all five TeX sources, calculations and a [guide to the results](integral-pythagoras/RESULTS.md). The [earlier edition](https://github.com/HenryWu0728/math/tree/4bd8941752cd516f8a72265b300cf2ec682f3baf/integral-pythagoras) remains available.
 - [16 December 2026 · Embedding dimension and type](type-bound/README.md) expands the reflection and residue arguments, adds a planar example, explains the four-generator count and maps the results to Lean declarations. The [previous PDF](https://github.com/HenryWu0728/math/blob/1990e5a71a95fd5e2e6bc3ce363d294bb829128f/type-bound/type-bound.pdf) remains available.
 - [15 December 2026 · Integral Pythagoras numbers and root discriminants](https://github.com/HenryWu0728/math/tree/55571ea05d26bb383c7a8b1ac0ac666e4a747150/integral-pythagoras) includes the working paper, supplement, both LaTeX sources and the exact checks.
 - [14 December 2026 · A polylogarithmic bound for convex Wigner integrals in four dimensions](https://github.com/HenryWu0728/math/blob/5b03917d43fa4401ce82fe9d5a4d720d16990020/flandrin-wigner/flandrin-wigner.pdf) treats Question 11.4 of Bennett, Gutiérrez, Nakamura and Oliveira in spatial dimension two.

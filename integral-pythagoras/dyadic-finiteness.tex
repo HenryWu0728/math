@@ -1,0 +1,1823 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{booktabs,microtype,enumitem,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{teal}{HTML}{006666}
+\definecolor{mute}{HTML}{465B65}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Finiteness for integral Pythagoras number three at unramified two},pdfauthor={Research project initiated by Zhuoheng Wu},
+  pdfsubject={On Question (5) of Daans, Gajovic, Man and Yatsyna},
+  pdfkeywords={totally real fields, sums of squares, Pythagoras number, root discriminant}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.7ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{mute}\small Pythagoras number three}
+\fancyhead[R]{\color{mute}\small\itshape\rightmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyfoot[L]{\color{mute}\footnotesize Working paper \enspace$\cdot$\enspace 15 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{ink}\thepage}}
+\setlist{nosep,leftmargin=1.7em}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\Q^{\mathrm{ab}}}\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\house}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathfrak b}
+\newcommand{\gm}{\operatorname{GM}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\LL}[1]{\left\langle #1 \right\rangle}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hh}{\operatorname{He}}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\listfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\subhead}[1]{\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Finiteness for integral Pythagoras number three\\[4pt]
+  at unramified two\par}
+  \vspace{7pt}
+  {\large With an extension to small principal denominators\par}
+  \vspace{10pt}
+  {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+  {\small Wuhan University\par}
+  \vspace{3pt}
+  {\small\color{mute} Working paper \enspace$\cdot$\enspace 15 December 2026}
+\end{center}
+
+\begin{abstract}
+There are only finitely many totally real number fields, up to isomorphism,
+in which two is unramified and every sum of integral squares is a sum of
+three integral squares. We allow ramification when a specific ideal over
+two contains a nonzero element of sufficiently small normalized log norm.
+We use the root discriminant bound from a preceding working paper.
+It gives exponentially many short integers at some scale. A sequence of
+inverse quadratic maps improves the scale, and determinant estimates
+control tables of three-square representations. A descent then forces
+a separation of variables incompatible with the choice of inputs.
+The general descent is computer-assisted. When two is unramified and
+the golden field is absent, one product estimate suffices in place of
+all the numerical certificates.
+\end{abstract}
+
+\section{The finiteness statements}\label{intro}
+
+For a commutative ring $R$, let $P(R)$ be the least $m$ for which every
+finite sum of squares in $R$ is a sum of $m$ squares in $R$, and set
+$P(R)=\infty$ if no such $m$ exists. We allow zero summands.
+The condition $P(R)\le3$ means exactly that every sum of four squares
+can be shortened to three, by iteration.
+
+Daans, Gajovi\'c, Man and Yatsyna \cite[\S4, Question (5)]{D} ask
+whether infinitely many pairwise non-isomorphic totally real number
+fields $K$ satisfy $P(\sO_K)=3$. Throughout, $K$ has finite degree
+$n$ over $\Q$ and $O=\sO_K$ is its full ring of integers. For number
+fields $P(O)\ge3$ \cite[\S1]{D}. We prove the following restricted
+negative answer.
+
+\begin{main}\label{thm:a}
+There are only finitely many isomorphism classes of totally real
+number fields $K$ in which $2$ is unramified and $P(O)\le3$.
+\end{main}
+
+No bound on the number of primes above two or restriction on subfields
+is required. The proof is qualitative. It gives no list of exceptional
+fields. The unrestricted question remains open in this work.
+
+For a dyadic place $v$ write $e_v,f_v$ for the absolute ramification
+index and residue degree, with prime ideal $\frp_v$. Define
+\begin{equation}\label{def:mu}
+ \B=\prod_{v\mid 2}\frp_v^{\lfloor e_v/2\rfloor},\qquad
+ \mu(K)=\min_{0\ne a\in\B}\frac1n\log|\Nm_{K/\Q}a|,\qquad
+ \rho(K)=\frac1n\sum_{\substack{v\mid2\\e_v>1}}e_vf_v .
+\end{equation}
+
+\begin{main}\label{thm:b}
+For some absolute $\eta>0$ there are only finitely many isomorphism
+classes of totally real number fields $K$ with $P(O)\le3$ and
+$\mu(K)\le\eta$.
+\end{main}
+
+Theorem~\ref{thm:a} follows by taking $a=1$. In general write
+$\Nm$ for absolute ideal norm. Factoring $(a)=\B\mathfrak a$ gives
+\[
+ n\mu(K)=\log\Nm\B+
+    \min_{\substack{0\ne\mathfrak a\subseteq O\\
+            [\mathfrak a]=[\B]^{-1}}}\log\Nm\mathfrak a,\qquad
+ \frac{\rho\log 2}{3}\le\frac{\log\Nm\B}{n}\le\frac{\rho\log 2}{2}.
+\]
+The minimum is over integral ideals, including $O$. If $q$ is the
+order of $[\B]$ in the ordinary ideal class group, a generator of
+$\B^q$ belongs to $\B$. This proves the following consequence.
+
+\begin{cor}\label{cor:class}
+There is an absolute $\eta'>0$ for which the finiteness assertion
+holds under $P(O)\le3$ and $\rho(K)\ord[\B]\le\eta'$.
+One may take $\eta'=2\eta/\log 2$ with $\eta$ from
+Theorem~\ref{thm:b}.
+\end{cor}
+
+\subsection{Where two enters}
+For $s\in O$, the implication $s^2\in2O\Rightarrow s\in2O$ is
+equivalent to unramifiedness at two. Indeed, the quotient by $2O$
+is then a product of finite fields, while any ramified factor has a
+nonzero element of square zero. In an equality of sums of squares,
+every signed sum $s$ of the roots has $s^2\in2O$, by reduction modulo
+two. The resulting halves $s/2$ are useful new inputs for the
+three-square condition. For instance, from
+\[
+               x^2+u^2+1+1=y^2+z^2+w^2
+\]
+we can cancel the two ones with opposite signs and obtain sixteen
+choices $(x\pm y\pm z\pm w\pm u)/2$.
+
+In general $s/2\in\B^{-1}$. This is sharp as a consequence of
+$s^2\in2O$, by looking at each valuation separately. The example
+$K=\Q(\sqrt2)$ has $P(O)=3$ \cite[\S1]{D}, yet
+$(\sqrt2+1+1)/2$ is not integral despite $(\sqrt2)^2=1^2+1^2$.
+For an arbitrary ideal $I$, shortening sums of squares from $I$
+with all three output roots in $I$ does not follow by simply clearing
+denominators. The principal fractional lattices in the next section
+permit precisely this operation.
+
+\subsection{Outline}
+We prove Theorem~\ref{thm:b} by contradiction. The root discriminant
+bound \cite[Theorem A]{RD} both supplies a starting scale and bounds
+the depth of a tower of quadratic equations. The first missing
+quadratic equation supplies a test element $c$ of length three.
+For $x^2+c=y^2+z^2+w^2$, knowledge of $w$ and one signed half
+usually gives a quadratic inverse map, with no choice of a branch
+needed when recovering $x$ from a child. A determinant estimate on
+curves then forces exponentially many $t$ of small cost for which
+$t^2+2$ is not a sum of two squares.
+
+We shorten $t^2+v^2+2$ with $t,v$ from this list. The outputs on
+the resulting rectangular table can be arbitrary. A second use of
+determinants gives bounded matrix ranks after restriction. The key
+step is to apply the three-square condition repeatedly to selected
+entries of such tables. We show that every sufficiently short table
+so obtained depends on only one index after restriction. This
+conclusion gives the contradiction in Section~\ref{sec:grid}.
+Section~\ref{sec:short} gives a separate route through the argument
+when $\sqrt5\notin K$. The determinant estimates and the full numerical
+proof appear in Appendices~\ref{sec:det} and~\ref{sec:real}.
+
+\section{The lattices and the test element}\label{sec:lattices}
+
+If Theorem~\ref{thm:b} fails, take pairwise non-isomorphic examples
+with $\mu=\mu(K)\to0$. Thus $\rho\to0$. By \cite[Theorem A]{RD}
+there is an absolute $D_0$ with
+$|\operatorname{disc}K|^{1/n}\le D_0$. Hermite--Minkowski now gives
+$n\to\infty$. We pass to subsequences throughout. All logarithms are
+natural. Angle brackets denote the average over the $n$ real embeddings,
+and we put
+\[
+       H(x)=\LL{(\sigma x)^2},\qquad
+       \ell(x)=\LL{\log|\sigma x|}\quad(x\ne0).
+\]
+
+\subsection{Keeping the halves available}
+Choose a minimizing $a$ in \eqref{def:mu} and put $I_j=a^{-j}O$ for
+$j\ge0$. These are nested. Every level index used in a limit is fixed
+before $n$ tends to infinity.
+
+\begin{lem}\label{lem:level}
+For each fixed $j$ the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every sum of squares of elements of $I_j$ is the sum of three
+squares of elements of $I_j$.
+\item For nonzero $x\in I_j$, $\ell(x)\ge-j\mu=-o(1)$.
+The same asymptotic lower bound holds for a nonzero polynomial value
+of fixed degree on fixed levels with integral coefficients.
+\item In an equality of two sums of squares of elements of $I_j$,
+any signed sum of all the roots divided by two belongs to $I_{j+1}$.
+\item Set $G=\prod_{v\mid2,\,e_v=1}\frp_v$. Compare elements of $I_j$
+by the residue of $a^jx$ modulo $G$. Two distinct elements with the
+same residue satisfy $\ell(x-x')\ge(1-\rho)\log2-j\mu$.
+The residue of an integral unit is nonzero for all large $n$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For (i) multiply the sum by $a^{2j}$, shorten in $O$ and divide the
+three roots by $a^j$. For (ii) use the integral norm and
+$I_i I_j=I_{i+j}$. For (iii), multiplying the signed numerator by
+$a^j$ gives an integer whose square belongs to $2O$, hence with
+$v$-valuation at least $\lceil e_v/2\rceil$. Another factor of $a$
+clears the denominator. Finally $\log\Nm G=n(1-\rho)\log2$ gives
+(iv), including the assertion for units by comparison with zero.
+\end{proof}
+
+We use residues at the level of each equation. All square congruences
+are taken after multiplying the roots by $a^j$. Squaring is injective
+modulo $G$. For instance if $x^2-z^2$ is constant then both $x\pm z$
+have fixed residue. No archimedean bound on the individual conjugates
+of $a$ is needed.
+
+\subsection{A bounded inverse tree}
+Let $f(X)=X-X^{-1}$ and let $U_d=f^{-d}(1)$, where the exponent denotes
+inverse iteration, starting with $U_0=\{1\}$. The children of $u$ are
+the roots of $X^2-uX-1$. Every element of $U_d$ is a totally real
+integral unit. The $2^d$ elements form one Galois orbit. Indeed, modulo
+two each parent at depth $d$ has degree $2^d$ and both it and its inverse
+have absolute trace one in that finite field. The next equation is
+irreducible by the Artin--Schreier criterion, since the trace of $1/u^2$
+is one. In the quadratic extension the relative traces of the child
+and of its inverse are both $u$. This proves the induction, starting
+at one, and gives the full degree also in characteristic zero. Averaging
+the squares of both children gives
+\begin{equation}\label{towertrace}
+                         H(u)=2-2^{-d}\qquad(u\in U_d).
+\end{equation}
+
+The last $d$ with $U_d\subset K$ is bounded. In fact put
+\[
+   A_1=2,\quad B_1=1,\quad
+   A_{j+1}=A_j^2+B_j^2,\quad B_{j+1}=A_j B_j .
+\]
+Then $\prod_{v\in U_{j-1}}(4+v^2)=A_{j+1}$. To see this, iterate
+$(p,q)\mapsto(p^2-q^2,pq)$ from $(X,1)$ a total of $j-1$ times.
+The polynomial $p-q$ is monic with roots $U_{j-1}$. At $2i$ the
+magnitudes of $p,q$ are $A_j,B_j$ and their ratio is purely imaginary.
+Taking the squared modulus proves the identity. The $A_j$ are pairwise
+coprime by the recurrence and $A_j\equiv5\bmod 8$ for $j\ge2$.
+Thus $U_d\subset K$ forces $d$ distinct quadratic subfields
+$\Q(\sqrt{A_{j+1}})$, $1\le j\le d$, by taking products of the
+discriminant square roots. Their root discriminants are bounded by
+$D_0$ by the tower formula. This proves the assertion.
+
+Pass to fixed $d$, and choose $u\in U_d$ with $u^2+4$ nonsquare in $K$.
+We say that a value is \emph{binary at level $j$} if it is a sum of
+two squares of elements of $I_j$.
+
+\begin{lem}\label{lem:c}
+The element $c=u^2+2$ is nonbinary at every fixed level for all
+sufficiently large $n$.
+\end{lem}
+
+\begin{proof}
+If $y^2+z^2=c$ at level $j$, set
+$l=(y+z-u)/2,\ l'=(y-z-u)/2$. They lie in $I_{j+1}$ and
+$l(l+u)+l'(l'+u)=1$. At an embedding write $s=(\sigma u)^2$. The two
+summands are at least $-s/4$, so the absolute value of their product
+is bounded by
+\[
+             \max(1/4,s/4+s^2/16)\le \e^{2s/3}/4.
+\]
+For the inequality maximize $(s+s^2/4)\e^{-2s/3}$ at $s=2$.
+A nonzero product has mean log at least $-4(j+1)\mu$ but at most
+$4/3-\log4<0$ by \eqref{towertrace}. A zero yields $y+z=u$ after
+sign changes, whence $yz=-1$, contradicting the choice of $u$.
+\end{proof}
+
+\section{Heights and exponential lists}\label{sec:lists}
+
+\subsection{Two heights}
+We use the positive weights
+\[
+ \lambda_\sigma=\tau_d\frac{3.2921}{1.8+(\sigma u)^2},
+ \qquad
+ \tau_d=
+ \begin{cases}
+  0.94 & d=0,\\
+  0.99 & d=1,\\
+  0.997 & d=2,\\
+  1 & d\ge3 .
+ \end{cases}
+\]
+Write $M(Q)=\LL{\lambda_\sigma\sigma Q}$, $J(x)=M(x^2)$,
+$b=J(1)$, $U=J(u)$ and $C=M(c)=U+2b$. The weights are bounded above
+and away from zero, since $d$ is fixed. Thus $H$ and $J$ are uniformly
+comparable. We also write $J$ for the squared norm on $\R^n$ with these
+weights and normalized averaging. A cost bound always refers to a
+squared norm unless the function $L$ below is specified.
+
+Here is the numerical input. We give its proof in Appendix~\ref{sec:real}.
+The purpose of the small perturbation $L-J$ is to make the descent
+strict for costs near $C-b$. In fact the unperturbed average of the
+signed halves below is $(J(x)+C-b)/2$.
+
+\begin{prop}\label{prop:cost}
+We have $\gm(\lambda)\ge1$ and
+\begin{equation}\label{scalars}
+ 1.105<b<1.116,\qquad b\le U<1.294,\qquad C<3.516,\qquad C-b<2.404.
+\end{equation}
+For every fixed $j$, eventually $J(w)\ge b$ for nonzero $w\in I_j$,
+and $E_j=\{w\in I_j:J(w)\le1.76\}$ has bounded size.
+There is an even function $L$ with $|L-J|\le0.262$ such that the
+following holds on every fixed level $I_j$ for all large $n$. Given
+\begin{equation}\label{eq:node}
+                 x^2+c=y^2+z^2+w^2,\qquad T=J(x),
+\end{equation}
+put
+\[
+  \PP=\{(x\pm y\pm z\pm w\pm u)/2\},\quad
+  D=L(x)-\av_{p\in\PP} L(p),\quad
+  D'=L(x)-(L(y)+L(z))/2 ,
+\]
+where the multiset counts all sixteen choices. Outside the exceptions
+specified below we have the following implications.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Mode & Hypothesis & Conclusion\\
+\midrule
+0 & $w=0$ & $D>0.0005$\\
+1 & $w=0$ & $T>2.05$\\
+2 & $w=\pm1$ & $D>0.0005$\\
+3 & $w\notin\{0,\pm1,\pm u\}$ & $D'>0.0005$\\
+4 & $w\notin\{0,\pm1,\pm u\}$ and $J(w)\ge1.76$ & $D>0.0005$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exceptions are
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $yz=0$,
+\item a signed sum $x\pm y\pm z$ belongs to a bounded list depending
+on $K,u,j,w$, with size bounded independently of $w$ and $K$,
+\item in modes 0 and 1, $yz=\epsilon ux+q$ with $\epsilon=\pm1$ and
+$q\in\{\pm(1+2u),\pm(1-2u),\pm(1-2u^2)\}$.
+\end{enumerate}
+\end{prop}
+
+\subsection{A common threshold}
+A sequence of finite lists of size $m$ is \emph{negligible} if
+$\log(1+m)=o(n)$, and \emph{exponential} if $\liminf n^{-1}\log(1+m)>0$.
+For each rational $r>0$ and fixed level $j$, pass diagonally to
+convergence of
+\[
+                n^{-1}\log\#\{x\in I_j:J(x)\le r\}.
+\]
+The numbers are bounded by packing since nonzero differences have
+$J\ge \exp(-2j\mu)$ by AM--GM. Let $R$ be the infimum of all radii
+with positive limit at some fixed level. Thus below $R$ every fixed
+level has negligible counts, while above $R$ at least one fixed level
+has exponential count. We never require the infimum to be attained.
+
+We have $0<R<\infty$. For finiteness use the embedding lattice of $O$,
+of covolume at most $D_0^{n/2}$. Averaging a translate of
+$[-\sqrt{D_0},\sqrt{D_0}]^n$ over a fundamental domain gives some
+translate containing $2^n$ or more points. Subtracting one of them
+gives an exponential list of bounded $J$ at level zero.
+
+\begin{lem}\label{lem:R}
+We have $R\le C-b/2$.
+\end{lem}
+\begin{proof}
+For every $x\in I_j$, Lemma~\ref{lem:level} supplies
+\eqref{eq:node} within $I_j$. Take $w$ least in $J$.
+The mean $J$ of the sixteen halves in $I_{j+1}$ is
+\[
+                 \frac{2T+C+U}{4}=\frac{T+C-b}{2}.
+\]
+If $R>C$, start at a fixed level supporting exponential count at
+$R+\eps$, for small $\eps>0$. The two least roots and a least half
+are below $R$ by fixed gaps. Up to signs they determine $x\pm z$
+with $z$ the remaining root. Since $z^2-x^2=c-y^2-w^2\ne0$ by
+Lemma~\ref{lem:c}, they determine $x$ up to boundedly many choices.
+This contradicts the exponential count.
+
+If $C-b/2<R\le C$, start instead at $C+\eps$. A least half and $w$
+have negligible lists, since $2C/3<C-b/2$ and $\eps$ is small.
+After changing signs we have
+\begin{equation}\label{eq:inverse}
+ y+z=x+k,\qquad
+ (y-k)(z-k)=\frac{k^2+w^2-c}{2}=F\ne0,\qquad x=y+\frac{F}{y-k}.
+\end{equation}
+Here $k$ ranges over a negligible list and belongs to $I_j$ by
+$k=y+z-x$, so nonvanishing again follows from Lemma~\ref{lem:c}.
+Interchange $y,z$ so that $J(y)\le C+\eps/2$ and continue at $y$.
+For any fixed length $s$, fixing all coefficients and signs loses
+only a negligible factor. The initial parameter is a rational
+function of the endpoint of degree $2^s$ by multiplicativity of
+degree. Its graph is irreducible, of degree at least $2^s$, on
+clearing a coprime numerator and denominator. Both coordinates have
+bounded $H$ independently of $s$. Lemma~\ref{lem:cover} below bounds
+the original positive lower rate by a constant times $2^{-s}$.
+This is impossible for arbitrary $s$.
+\end{proof}
+
+\begin{lem}\label{lem:A}
+Choose the radius $r$ as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $R>2b$, take $R<r<R+0.0002$ with $(2r+2b)/3<R$ and
+$(r+b)/2<R$.
+\item If $R\le2b$, put $r=2.245$.
+\end{enumerate}
+At some fixed level $j$ there is an exponential list $A$ of $t\in I_j$
+with distinct squares, $J(t)\le r$ and $t^2+2$ nonbinary at this level.
+\end{lem}
+\begin{proof}
+In both cases $r>R$ and $r>2b$. Choose a fixed level supporting
+exponential count there. If the nonbinary list is negligible along a
+subsequence, start at any binary $t^2+2=y^2+z^2$. A least half
+$(t\pm y\pm z)/2$ has cost at most $(r+b)/2$. This gives a negligible
+list by $R$ in (i), and by $E_{j+1}$ in (ii).
+Use \eqref{eq:inverse} with $c=2,w=0$. The product is nonzero since
+a place unramified at two excludes $\sqrt2$ for all large $n$.
+The cheaper child stays in the ball since $(r+2b)/2<r$. Early
+termination at a nonbinary entry before a fixed depth recovers
+only negligibly many starting values, by fixing the endpoint, signs
+and coefficients. The remaining paths contradict the same curve
+estimate as before. This rules out zero lower rate. Retaining one
+value per square costs a factor at most two.
+\end{proof}
+
+\section{Tables and their ranks}\label{sec:tables}
+
+All ranks are over $K$. The square of a table means its entrywise
+square. A \emph{one-variable} table depends only on the row index or
+only on the column index, and may be constant. A table is \emph{additive}
+if it is a sum of a row function and a column function. A growing
+rectangle is a sequence on which both side lengths tend to infinity.
+In a fixed finite number of steps we may pass to subsequences and
+restrict to smaller growing rectangles. A bounded coloring can be
+made constant on such a restriction by finite product Ramsey. For a
+list on one side we may restrict to a constant or an injective list.
+
+\begin{lem}\label{lem:mat}
+The following assertions hold after restriction on growing rectangles
+over fields of characteristic zero.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $V$ has no zero entries and both $V$ and its entrywise
+reciprocal have bounded rank, $V$ becomes rank one.
+\item If $Z$ has bounded rank and $Z^2$ is additive, $Z$ becomes
+one-variable.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Work over an algebraic closure. In (i) write
+$V_{ij}=p_j(x_i),\,V_{ij}^{-1}=q_j(x_i)$ for linear forms on the
+same bounded number of coordinates. Impose $p_jq_j=1$ for all $j$.
+A basis of the span of these quadrics suffices, so B\'ezout bounds
+the number of irreducible components independently of the rectangle.
+Choose a component $X$ containing a positive proportion of the
+indexed rows. Let $U,W$ be the spans of the two sets of forms on $X$.
+The multiplication map $U\otimes W\to \overline K[X]$ has no nonzero
+decomposable tensor in its kernel. The inverse image of the line
+of constants thus meets the Segre variety
+$\mathbf P(U)\times\mathbf P(W)$ in a zero-dimensional linear section.
+Indeed the kernel is a hyperplane in that inverse image, and every
+positive-dimensional projective component meets a hyperplane.
+The degree bounds the number of points. Restrict the columns to one
+frequent projective pair. The forms are proportional on $X$, giving
+rank one over the original field as well.
+
+In (ii) write $Z_{ij}^2=p_i+q_j$. If a parameter list becomes constant,
+the entries in that direction differ only by signs, which are fixed
+by a finite coloring. Otherwise take both lists injective and write
+$Z_{ij}=l_j(x_i)$ with bounded dimension. On a component of
+$l_j^2-l_1^2=q_j-q_1$ containing unboundedly many rows, $P=l_1^2-q_1$
+is nonconstant. The elements $P+q_j$ have independent square classes
+over the rational function field in $P$, by their distinct simple
+zeros. Their square roots are linearly independent by the independent
+sign changes in the multiquadratic extension. This contradicts the
+bounded dimension of the span of the $l_j$.
+\end{proof}
+
+\subsection{Variances and products}
+For distinct real $r_1,\ldots,r_m$ of variance $V$, the mean log
+distance over ordered distinct pairs is at most
+$\tfrac12\log V-\tfrac14+o(1)$ uniformly as $m\to\infty$.
+Indeed Schur's bound on the squared Vandermonde is
+\[
+       \prod_{i<j}(r_i-r_j)^2
+            \le (V/(m-1))^{m(m-1)/2}\prod_{j=1}^m j^j.
+\]
+For completeness, at a maximum with mean zero and fixed variance,
+the multiplier equations after scaling by $\sqrt{(m-1)/V}$ give
+$P''-XP'+mP=0$ for the monic polynomial of the scaled roots.
+Its solutions here are the monic Hermite polynomials, with
+$P_m'=mP_{m-1}$ and $P_m=XP_{m-1}-(m-1)P_{m-2}$. Taking successive
+resultants gives the indicated product. The logarithmic estimate
+follows by summing $j\log j$.
+
+\begin{lem}\label{lem:var}
+All level bounds in this lemma are fixed.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A long injective list with differences in $I_j$ has mean $J$
+about its centroid at least $\sqrt\e-o(1)$. For a list in one residue
+class at that level this is $4\sqrt\e-o(1)$.
+\item If $a_i b_l$ has injective factor lists in both directions and
+its mixed differences belong to $I_j$, the mean variance within rows
+in the $J$ norm is at least $\e-o(1)$. If the mixed differences have
+zero residue at that level, the bound is $4\e-o(1)$.
+\item Under the first hypothesis of (ii), if $k\ne0$ belongs to a
+fixed level then the mean $J$ of $k+a_i b_l$ is at least $\e+1-o(1)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For (i) apply Schur at each place and use Lemma~\ref{lem:level} on the
+differences. The averaged log variance is at least $1/2-o(1)$,
+increased by $2\log2$ for a common residue. Apply AM--GM using
+$\gm(\lambda)\ge1$. In (ii) let $V_a,V_b$ denote the two variances
+at a place. Apply Schur to both lists and take norms of the nonzero
+mixed differences $(a_i-a_{i'})(b_l-b_{l'})$. This gives
+$\LL{\log(V_aV_b)}\ge1-o(1)$ with the same improvement in the
+second case. The average within-row variance at the place is at least
+$V_aV_b$, which proves (ii) and is unchanged by any row shift.
+
+For (iii) write $q=\lambda V_aV_b,\ r=\lambda(\sigma k)^2$ at the
+place. Minimizing over the two means gives the lower bound
+\[
+        \begin{cases}q+r,&q\ge r,\\2\sqrt{qr},&q\le r.\end{cases}
+\]
+Indeed if $z$ is the absolute product of the means times
+$\sqrt\lambda$, the two cross-variance terms contribute at least
+$2z\sqrt q$, and the squared shifted mean contributes at least
+$(\sqrt r-z)^2$. The displayed bound is increasing and convex in
+$(\log q,\log r)$, with matching gradients at equality. Apply Jensen
+with $\LL{\log q}\ge1-o(1)$ and $\LL{\log r}\ge-o(1)$.
+\end{proof}
+
+\subsection{The rank estimates used below}
+We state the precise inputs here and prove them in
+Appendix~\ref{sec:det}. The matrices have a fixed number $m$ of columns
+and arbitrary row count. To \emph{lift} a set of outputs means that,
+for every fixed $\delta>0$, their joint row vectors are covered by
+at most $\exp(\delta n)$ affine spaces of dimension bounded independently
+of $m$, for all sufficiently large $n$ depending also on $m$. Keeping
+a largest class gives bounded ranks. All field-valued entries are on
+fixed levels, and all gaps are fixed positive constants.
+
+\begin{prop}\label{prop:lift}
+Let $Q,D$ have bounded ranks independent of $m$, with $H(D),M(Q)$
+bounded and $\sigma Q\ge2$ in every cell.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose $y^2+z^2\le Q$ at every real place,
+$(D+y\pm z)/2$ lie on fixed levels and
+$\LL{\log\sigma Q}\le\log8-\eps$. Then one can lift $y,z$.
+\item Suppose $Q=y^2+z^2+w^2$ and a signed sum $S=\pm y\pm z\pm w$
+has $\LL{(\sigma S)^2/\sigma Q}\le1$, with $(S+D)/2$ on a fixed
+level. If $\LL{\log\sigma Q}\le\log(4\sqrt\e)-\eps$ one can lift $S$.
+\item If $S$ already has bounded rank and $M(Q)-J(S)/3\le6-\eps$
+in \textup{(ii)}, one can lift all three roots.
+\end{enumerate}
+\end{prop}
+
+The signs in (ii) exist by averaging. For fixed $m$ one may partition
+the rows by sign choices in all columns at a cost bounded independently
+of $n$. We often use $\LL{\log\sigma Q}\le\log M(Q)$, which follows
+from the geometric mean of the weights.
+
+\section{Three ways to end a descent}\label{sec:end}
+
+Return to a rectangular table satisfying \eqref{eq:node} at a fixed
+level. Assume temporarily that all needed ranks are bounded, both
+sides grow and $T\le3.517$ in every cell. We seek a restriction on
+which $x$ is one-variable. Apply Lemma~\ref{lem:mat} and
+Lemma~\ref{lem:var} also on transposed rectangles.
+
+\subsection{Two roots in the same direction}\label{sec:two}
+Suppose $y,w$ are row functions. The product
+\[
+                    (x-z)(x+z)=y^2+w^2-c
+\]
+is a nonzero row function by Lemma~\ref{lem:c}. Dividing one factor
+by the product bounds the rank of the reciprocal of the other. We may
+therefore write $x-z=a_i b_l,\ x+z=a'_i/b_l$ on a restriction. If
+$b_l$ is constant or both row factors are constant we are done.
+Otherwise take $b_l$ injective and each row factor constant or injective.
+
+Both factors have fixed residue within each row, since their common
+square modulo $G$ is prescribed by the row product, with the scaling
+of Lemma~\ref{lem:level}. If both row factors vary, the parallelogram
+identity and the mixed-difference estimate give mean $J(x)+J(z)$ at
+least $4\e-o(1)$, exceeding $2T+C\le10.55$. If just one varies, the
+lower bound is $2\e+2\sqrt\e-o(1)>8.73-o(1)$. The product varies, so
+at least one of $y,w$ varies. If both vary, thin to make both injective
+and subtract $2\sqrt\e-o(1)$ from the upper bound $10.55$. If just
+one varies, the column-only factor has a single residue across the
+table. This fixes the residue of the product and hence of the varying
+root. Subtract $4\sqrt\e-o(1)$ instead. Both cases are impossible.
+
+\subsection{A signed relation in the direction of a root}\label{sec:signed}
+Suppose $w,k$ in \eqref{eq:inverse} are row functions and $T\le2.929$.
+When $w$ varies assume $1.76<J(w)<2.87$. The reciprocal argument gives
+\begin{equation}\label{eq:recip}
+  y=k+a_i b_l,\qquad z=k+a'_i/b_l,\qquad
+  x=k+a_i b_l+a'_i/b_l .
+\end{equation}
+Take the $b_l$ distinct, since the constant case is immediate.
+
+If $w,k$ are constant, the two row factors have fixed product. They
+are either both constant, giving the claim, or both varying. In the
+latter case, $k\ne0$ gives a lower bound $2\e+2-o(1)$ for the mean
+of $J(y)+J(z)$, impossible even at $T\le3.517$ since $T+C<7.033$.
+If $k=0$, the congruence $k\equiv u+w$ at this level forces $w\ne0$,
+and $2\e-o(1)>2.929+C-b$ gives the contradiction.
+
+Suppose $w$ is constant and $k$ varies. Its residue is fixed. A constant
+row factor would give a root with mean cost at least $5\sqrt\e-o(1)$
+by summing the variances of its two independent terms, impossible even
+at $T\le3.517$. Otherwise the mean within-row variances in $y,z$ are
+each at least $\e-o(1)$. We can also arrange a within-row variance
+bound of $\sqrt\e-o(1)$ in $x$. Each value in a row of $x$ comes from
+at most two $b_l$ by \eqref{eq:recip}. With $m$ columns keep at most
+$\lfloor\sqrt m\rfloor$ rows, still tending to infinity. Join colliding
+columns for each retained row. The maximum degree is at most the number
+of retained rows, so a greedy independent set still has unbounded size.
+On it all these row lists for $x$ are injective.
+
+Write $\bar x,\bar y,\bar z$ for the row means and use the norm given
+by averaging $J$ over rows. From $k=\bar y+\bar z-\bar x$, Cauchy
+and the variance bounds, with $T_0=2.929$, we get
+\[
+  2\e^{1/4}-o(1)\le\|k\|
+       \le \sqrt{2(T_0+C-2\e)}+\sqrt{T_0-\sqrt\e}+o(1).
+\]
+The limiting right side has square less than $6.52<4\sqrt\e$.
+
+Finally if $w$ varies, $k$ cannot be constant, by the residue bound
+for $w$. Take it injective. With two, one or zero varying row factors
+respectively, the lower bounds for mean $J(y)+J(z)$, up to vanishing
+errors, are
+\[
+                    2\e,\qquad \e+2\sqrt\e,\qquad4\sqrt\e .
+\]
+Indeed each varying factor contributes at least $\e$ by its row
+variance, and a constant row factor gives the sum of two directional
+variances. All three bounds exceed $2.929+C-1.76<4.69$.
+
+\subsection{Additional exceptions at zero}\label{sec:extra}
+If $w=0$ and $yz=\epsilon ux+q$ as in
+Proposition~\ref{prop:cost}(c), then
+\[
+      (y+z)^2=(x+\epsilon u)^2+2+2q,\qquad
+      (y-z)^2=(x-\epsilon u)^2+2-2q.
+\]
+When $q=\pm1$, a fixed signed sum results after restriction.
+Otherwise the two pairs
+\[
+       \frac{(y+z)\pm(x+\epsilon u)}{2},\qquad
+       \frac{(y-z)\pm(x-\epsilon u)}{2}
+\]
+are in $I_{j+1}$ and have fixed nonzero products $(1+q)/2,(1-q)/2$.
+If any entry is one-variable then so are its companion and $x$.
+Otherwise the reciprocal lemma and product estimate on a common
+rectangle give a sum of four mean costs at least $4\e-o(1)$.
+Their sum per cell is $2T+C+U<10.67$ at $T\le2.929$, which is
+impossible. A zero second root when $w$ is fixed is already covered
+by Section~\ref{sec:two}.
+
+\section{A descent on tables}\label{sec:descent}
+
+\begin{prop}\label{prop:rigidity}
+Suppose that for every sufficiently large fixed $m$ and arbitrarily
+large $n$ there is a table $x$ on a fixed level, with $m$ columns and
+at least $\exp(\kappa n)$ rows, and
+\begin{equation}\label{eq:range}
+       T=J(x)\le3.07,\qquad\text{or}\qquad
+       T\le3.517\text{ and }T\le R+b/2+0.0002
+\end{equation}
+in every cell. Suppose its rank is bounded independently of $m,n$,
+and $\kappa>0$ is independent of $m$. One can choose a sequence of
+growing subrectangles on which $x$ is one-variable. The same holds
+simultaneously for any fixed number of input tables on these rectangles.
+\end{prop}
+
+\begin{proof}
+We first specify the entire recursion, using \eqref{eq:node} on the
+current level and Lemma~\ref{lem:level} to pass to the next level for
+a half. When some output is in $E_j$ designate such an output $w$
+and fix its position on that list. In the other cases take $w$ least
+in $J$ unless stated otherwise. We explain the rank lifts and the
+order of selection at the end of the proof.
+
+\subsection{Stage one. Small mean squares}
+Assume $T\le2.05$. When all outputs are outside $E_j$, each has cost less than $T-0.004$
+by $C<3.516$. Recurse on all three. Once all are one-variable the
+square of $x$ is additive and Lemma~\ref{lem:mat} applies.
+For fixed $w\ne0$ in $E_j$, a signed sum $k=\pm x\pm y\pm z$ has cost
+at most $2T+C-b<6.511<4\sqrt\e$ by sign averaging.
+Its residue is $u+w$, so $k$ belongs to a bounded list. Fixing the
+position and the signs gives \eqref{eq:inverse} with constant $k$,
+and Section~\ref{sec:signed} applies. At $w=0$, mode 1 of
+Proposition~\ref{prop:cost} forces an exception. All its possibilities
+were settled in Section~\ref{sec:end}.
+
+\subsection{Stage two. The perturbed height}
+Assume $L(x)\le2.667$. This includes all $T\le2.405$ and implies $T\le2.929$. Calls to
+stage one are allowed. The following cases exhaust the possibilities.
+
+\subhead{Fixed $w=0,\pm1$.}
+Use mode 0 or 2. Except in the cases of Section~\ref{sec:end}, some
+half $p$ satisfies $L(p)<L(x)-0.0005$. Recurse on it. Once $p$ is
+one-variable, subtract $\pm u\pm w$ from $2p$ to obtain a signed
+sum $k$ in the same direction. Apply Section~\ref{sec:signed}.
+
+\subhead{Fixed $w=\pm u$ outside the preceding case.}
+Every $k=x\pm y\pm z$ has zero residue and $k/2\in I_{j+1}$ by
+cancelling the equal terms. At $T\le2.17$ one $k$ costs at most
+$2T+2b<4\sqrt\e$, giving a bounded list. At larger $T$ a least
+$J(k/2)$ is at most $(T+b)/2$. Hence
+\[
+             L(k/2)\le L(x)-(T-b)/2+0.524<L(x)-0.003 .
+\]
+Recurse on this half and finish as before.
+
+\subhead{Other fixed $w$ in $E_j$.}
+By mode 3, away from the exceptions, the cheaper of $y,z$ in $L$
+costs less than $L(x)-0.0005$. Recurse on that root. It then has
+a common direction with the fixed $w$. Use Section~\ref{sec:two}.
+
+\subhead{All three outputs outside $E_j$.}
+Take $w$ least in $J$, so $1.76<J(w)\le(T+C)/3<2.15$.
+If $T\le2.56$ then $J(w)<2.05$ and stage one applies.
+Otherwise
+\[
+            L(w)\le L(x)-(2T-C)/3+0.524<L(x)-0.010 .
+\]
+Thus $w$ becomes one-variable. Modes 3 and 4 apply together.
+A signed-sum exception is specified by a position on the bounded list
+for this $w$. It therefore has the same direction as $w$, which gives
+the result by Section~\ref{sec:signed}.
+
+In the absence of exceptions, preselect \emph{both} a cheaper root $y$
+in $L$ among the two others and a least half $p$ in $L$. Recurse on
+both, since each has dropped by more than $0.0005$ in $L$. Also
+\[
+                 J(y)\le (T+C-J(w))/2+0.524<2.87 .
+\]
+If $w,y$ have the same direction after restriction, apply
+Section~\ref{sec:two}. Otherwise one has the direction of $p$.
+Subtract that root with its sign and the signed $u$ from $2p$.
+This gives the signed relation of Section~\ref{sec:signed} in the
+required direction, with either choice of third root in the interval
+$(1.76,2.87)$. No choice made before the recursive calls depends on
+the orientations that they eventually produce.
+
+\subsection{Stage three. The full range of inputs}
+At $T\le2.405$ use stage two. For larger $T$ and a fixed nonzero
+$w\in E_j$, recurse on a cheaper of $y,z$ in $J$, since
+\[
+                   J(y)\le(T+C-b)/2<T-0.0005 .
+\]
+Then use Section~\ref{sec:two}. If all outputs lie outside $E_j$
+and $T\le3.07$, recurse on all three by the stage-one decrease,
+subject to the lift below. When all are outside $E_j$ and $T>3.07$,
+take $w$ least and $y$ second least in $J$. Now $R>2.511$ and
+\[
+    \begin{aligned}J(w)&\le(3.517+C)/3<2.345<R,\\
+    J(y)&\le(R+b/2+0.0002+C-1.76)/2<(R+2.315)/2 .\end{aligned}
+\]
+Both range over negligible lists. Fix both down each column and
+apply Section~\ref{sec:two}.
+
+It remains to consider $w=0,\ T>2.405$. For the four sign patterns
+$k_j'=x\pm y\pm z$ select all the halves
+\[
+           p_j^\pm=(k_j'\pm u)/2\quad\hbox{with}\quad
+                              J(p_j^\pm)\le T-0.0004 .
+\]
+Here $j$ indexes sign patterns only. At least one is selected since
+the average cost is $(T+C-b)/2<T-0.0005$. Recurse on every selected
+half and take one resulting one-variable $k$ in \eqref{eq:inverse}.
+If $k$ is constant it is nonzero by its residue, so the constant case
+of Section~\ref{sec:signed} applies through $T\le3.517$.
+
+Suppose $k$ varies, say in the row direction. In \eqref{eq:recip}
+we may assume both row factors and the column factors injective,
+by the full-range cases of Section~\ref{sec:signed}. None of
+$x,y,z$ is additive. Indeed for $x$ the difference of two rows is
+nonconstant by linear independence of $1,b_l,1/b_l$ on at least
+three distinct nonzero arguments, and for $y,z$ take mixed differences.
+If two different sign patterns were one-variable, adding or subtracting
+would make at least one of $x,y,z$ additive. Thus the six halves from
+the other three sign patterns are all unselected.
+
+On a common restriction enforcing injectivity of $x$ within each
+row as in Section~\ref{sec:signed}, write $\bar T$ for the mean of $T$.
+The costs of the four $k_j'$ sum to $4(2T+C)$. The selected $k$ has
+mean cost at least $4\sqrt\e-o(1)$ by its fixed residue, and for each
+other pattern the two unselected halves give
+$J(k_j')>4T-0.0016-U$. Hence
+\[
+  4(2\bar T+C)\ge4\sqrt\e-o(1)+3(4\bar T-0.0016-U).
+\]
+The three row variances in \eqref{eq:recip} sum to at least
+$2\e+\sqrt\e-o(1)$ and the row means contribute at least
+$4\sqrt\e/3-o(1)$ by Cauchy applied to $k$. Together the bounds read
+\[
+ \frac{2\e+7\sqrt\e/3-C}{2}-o(1)\le\bar T
+       \le C+3U/4-\sqrt\e+0.0012+o(1).
+\]
+The limiting left side is greater than $2.88$ and the right side
+less than $2.85$, giving the required contradiction.
+
+\subsection{Ranks and order of extraction}\label{sec:extract}
+Set $Q=x^2+c$. It has bounded rank given that of $x$, since squaring
+a rank-$k$ table gives rank at most $k(k+1)/2$. At a fixed or
+column-only $w$ use Proposition~\ref{prop:lift}(i) with $D=x+u+w$
+and $M(Q)<7.033$. The relevant halves exist by
+Lemma~\ref{lem:level}. This includes the case in which two high-cost
+roots have been fixed per column.
+
+At the remaining nodes $T\le3.07$, whence $M(Q)<6.586<4\sqrt\e$.
+Use $D=x+u$ and lift the sum $S$ in Proposition~\ref{prop:lift}(ii).
+At any such node, including during stage two, if $T>2.45$ and
+$J(S)\le1.90$, replace further branching by a stage-one call on $S$
+alone. Its return fixes the residue of $x$ in the corresponding
+direction by $x\equiv S+u$. Each residue allows a bounded list of $x$
+by $T\le3.07$, so a position coloring gives one-variable $x$.
+Otherwise lift the three roots by
+\[
+        M(Q)-J(S)/3\le\max(2.45+C,3.07+C-1.90/3)<6 .
+\]
+All subsequent signed sums and halves have bounded rank by linearity.
+
+For precision, the recursion just described is a finite tree of
+choices in each cell. Its depth has an absolute bound. The successive
+cost drops within the three stages are at least $0.004,0.0005,0.0004$,
+respectively. Both ranges in \eqref{eq:range} are downward closed,
+$J\ge0,\ L\ge-0.262$, and calls to other stages only go to earlier
+ones. The small-$S$ branch only occurs above stage one. The number of
+levels of fractional lattices is thus bounded as well.
+
+Preassign all the representations and record the branches, signs,
+permutations, positions on bounded lists, small-$S$ choices and selected
+subsets of halves. Fix these records across rows in each of the $m$
+columns. Also fix down their columns the negligible-list values in
+stage three. For fixed $m$ this loses at most a factor $\exp(o(n))$.
+Delete the latter values when comparing records between columns.
+The remaining record alphabet is bounded independently of $m$.
+Keep a common record in a positive proportion of columns. For a list
+depending on $w$, use the same ordering throughout the field so that
+its recorded position determines a function of $w$.
+
+Lift all ranks from the top down, allocating to each lift a fixed
+positive loss exponent with total less than $\kappa/2$. A largest
+affine class has rank at most its dimension plus one, uniformly in
+$m$. Repetitions of row vectors are counted with their multiplicities.
+Take $n$ sufficiently large for fixed $m$ and then choose a diagonal
+sequence with $m$ growing. Work back from the leaves using the
+terminal arguments on growing rectangles. No further positive rate
+is required. This also proves the assertion for several tables
+simultaneously by taking their finite collection of trees.
+\end{proof}
+
+\section{The initial grid and the contradiction}\label{sec:grid}
+
+\subsection{A logarithmic gain}
+Choose $A$ and $r$ as in Lemma~\ref{lem:A}. For $t,v\in A$ use
+Lemma~\ref{lem:level} on their common level to write
+\begin{equation}\label{eq:grid}
+               Q=t^2+v^2+2=y^2+z^2+w^2 ,
+\end{equation}
+with $w$ least in $J$. In case (i) of that lemma,
+$r+b<C+b/2+0.0002<4.075$. In case (ii), $2r+2b<6.736$.
+
+\begin{lem}\label{lem:loggain}
+The average of $\LL{\log\sigma Q}$ over pairs is at most
+$\log7.98+o(1)$ in case \textup{(i)} and $\log6.53+o(1)$ in
+case \textup{(ii)}.
+\end{lem}
+\begin{proof}
+At one real embedding write $X_i=\lambda_\sigma((\sigma t_i)^2+1)$,
+with mean $m_0$, and put $h_\sigma=2m_0$. The identity
+\[
+ 2\av_i\log(X_i+m_0)-\log(2m_0)-\av_{i,l}\log(X_i+X_l)
+       =\int_0^\infty(\av_i\e^{-sX_i}-\e^{-sm_0})^2\,\frac{\dd s}{s}
+\]
+follows by the integral formula for log differences.
+
+For $m$ positive points $r_i$ with mean $h$ and $a>0$, the weighted
+Vandermonde bound is
+\begin{equation}\label{lag}
+ \prod_{i<l}(r_i-r_l)^2\prod_i r_i^a
+ \le \left(\frac h{m-1+a}\right)^{m(m-1)+am}
+                 \prod_{l=1}^m l^l(l+a-1)^{l-1+a}.
+\end{equation}
+Indeed a maximum has positive distinct entries, and after scaling by
+$(m-1+a)/h$ the multiplier equations give the monic polynomial
+$P_m$ solving $XP_m''+(a-X)P_m'+mP_m=0$. Comparing coefficients gives
+\[
+ \begin{split}
+ P_m&=(X-2m+2-a)P_{m-1}-(m-1)(m+a-2)P_{m-2},\\
+ XP_m'&=mP_m+m(m+a-1)P_{m-1}
+ \end{split}
+\]
+with $P_0=1,P_1=X-a$. Thus the product of roots is
+$\prod_{l=1}^m(l+a-1)$ and the absolute resultant with $P_{m-1}$ is
+$\prod_{l=1}^{m-1}(l(l+a-1))^l$. The derivative identity gives
+\eqref{lag} on rescaling.
+
+Take $r_i=X_i+m_0$, $m=|A|$ and $a=pm$ with $p=40$.
+Taking logs divided by $m^2$ and summing by Riemann sums gives
+\[
+ \frac{1}{m^2}\sum_{i\ne l}\log|r_i-r_l|+p\av_i\log r_i
+ \le(1-1/m+p)\log h_\sigma+f(p)+o(1),
+\]
+\[
+       f(p)=-\frac{1+p}{2}+\frac{p^2-1}{2}\log(1+p)
+                         -\frac{p^2}{2}\log p .
+\]
+The error is independent of the scale by \eqref{lag}.
+The first term on the left has embedding mean at least $-o(1)$
+because differences of the distinct squares are in $I_{2j}$ and
+$\gm(\lambda)\ge1$. Using the integral identity above, removing
+the weights and applying Jensen gives the upper bound
+$(1+2/p)\log B+2f(p)/p+o(1)$, where $B$ bounds $2r+2b$.
+The two comparisons follow from
+\[
+ B^{42}41^{1599}<b_0^{40}40^{1600}(2.718)^{41},
+ \qquad (B,b_0)=(8.15,7.98),\ (6.736,6.53)
+\]
+by integer powers.
+\end{proof}
+
+\subsection{Lifting the initial outputs}
+Since $\sigma Q\ge2$, the lemma gives a positive proportion of pairs
+with $\LL{\log\sigma Q}\le\log7.99$ or $\log6.55$, respectively.
+In case (i), $J(w)\le(2r+2b)/3<R$ by a fixed gap, so one can fix a
+single $w$ on a graph of density $\beta\ge\exp(-o(n))$. In case (ii)
+use all the good pairs. For each fixed $m$, there are $m$ distinct
+columns with an exponential number of common rows of lower rate
+independent of $m$. Indeed $m$ independent uniform columns have
+expected common row count at least $|A|\beta^m$ by Jensen. Repeated
+columns contribute at most $\binom m2$ to this expectation.
+
+In case (i) use Proposition~\ref{prop:lift}(i) with shift $t+v+w$.
+In case (ii) use part (ii) with shift $t+v$, since $6.55<4\sqrt\e$.
+If $J(S)\le2.3$ on the chosen record, apply
+Proposition~\ref{prop:rigidity} to $S$. A one-variable $S$ fixes the
+residue of the opposite input once one index is fixed. This is
+impossible by $r<4\sqrt\e$ and distinctness, using
+Lemma~\ref{lem:var}(i). Otherwise part (iii) lifts all the roots
+because $6.736-2.3/3<5.97$. In these steps include the zero status of
+$w$, the order of the roots, the choice of signs and the two $S$
+branches in the initial finite record of Section~\ref{sec:extract}.
+The loss budget includes these initial lifts.
+
+\subsection{The nonzero case}
+Suppose first $w$ is nonzero. In case (i) the cheaper of the other two
+roots costs at most
+\[
+                   r+b/2<R+b/2+0.0002\le C+0.0002<3.517.
+\]
+In case (ii) the two cheapest roots each cost at most $r+b/2<3.07$.
+These bounds use the lower bound $b$ for a nonzero root.
+Apply Proposition~\ref{prop:rigidity} to the selected tables.
+In either case the remaining square is additive. By
+Lemma~\ref{lem:mat}, all three roots are now one-variable.
+Both directions must vary since the input squares are distinct.
+
+In case (i) one varying output and its matching input have combined
+mean cost at most
+\[
+                     2r+b/2<2C-b/2+0.0004<4\sqrt\e ,
+\]
+by averaging the two directions and using the fixed nonzero $w$.
+In case (ii) one direction has just one varying output. On the other
+side take a distinct list for at least one of the two remaining roots,
+since their squared sum assumes unboundedly many values. The other
+root never vanishes. Their combined mean cost is therefore at least
+$\sqrt\e+b-o(1)$. Thus the lone varying output and its matching input
+have combined mean cost at most $3r+b-\sqrt\e+o(1)<4\sqrt\e$ with a
+fixed gap.
+
+In the indicated direction the two squares differ by a constant.
+If it is nonzero, each of the sum and difference of their roots
+determines its companion, hence each list is injective. Each has
+fixed residue by the square congruence. Lemma~\ref{lem:var}(i) and
+the parallelogram identity then force combined mean cost at least
+$4\sqrt\e-o(1)$. If the constant is zero, the opposite input square
+plus two is binary on the starting level, contrary to the choice of $A$.
+
+\subsection{The zero case}
+Finally let $w=0$. Some $(t\pm v\pm y\pm z)/2$ costs at most $r+b/2$.
+It lies in $I_{j+1}$, has bounded rank and is in the same ranges
+as above. Apply Proposition~\ref{prop:rigidity}. After interchanging
+directions and choosing signs we obtain
+\begin{equation}\label{eq:kum}
+ y+z=v+h(t),\qquad
+ (y-z)^2=(v-h(t))^2+2(t^2+2-h(t)^2).
+\end{equation}
+In particular $h(t)\in I_j$ by the first equality. The right sides
+are squarefree monic quadratics in $v$ by nonbinarity at that level,
+and distinct since their coefficients recover $h(t)$ and $t^2$.
+
+Use a basis of the row space of $y-z$ to express its entries as
+linear forms on the column coordinates, adjoining $v$ as a coordinate.
+Over the algebraic closure impose \eqref{eq:kum} for each row.
+As in Lemma~\ref{lem:mat}, the number of components is bounded,
+so some component has nonconstant $v$. In its function field the
+linear forms are square roots of pairwise distinct nontrivial square
+classes over the rational function field in $v$, by monicity and
+squarefreeness. They have distinct sign characters in the multiquadratic
+extension they generate. Hence they are linearly independent over the
+rational function field, even if the square classes have multiplicative
+relations. This contradicts the bounded dimension of the span of the
+forms as the row count grows. Theorem~\ref{thm:b} follows, subject
+to the two appendices. \hfill$\square$
+
+\section{A shorter proof at depth zero}\label{sec:short}
+
+When $2$ is unramified and $\sqrt5\notin K$, one can omit
+Appendix~\ref{sec:real} and Lemma~\ref{lem:loggain}. We give the
+argument to isolate the part of the proof that benefits from more
+than the ordinary mean square. Here $a=1,\ u=1,\ c=3,\ J=H$, and
+$b=1,\ C=3$. We work entirely in $O$.
+
+\begin{lem}\label{lem:eight}
+If $x^2+3=y^2+z^2$ and $H(x)\le21/10$, then $x\pm y\pm z=\pm1$
+for some signs.
+\end{lem}
+\begin{proof}
+The eight numbers $(x\pm y\pm z\pm1)/2$ are integral. At each embedding,
+with $t=x^2$ and $p=y^2z^2$ in real notation, their absolute product is
+\[
+             |(p-t-1)^2-4t|/16,\qquad 0\le p\le(t+3)^2/4 .
+\]
+The distance from $t+1$ to either endpoint is at most
+$((t+1)^2+4)/4$. Thus the product is bounded by
+\[
+             \max\{t/4,((t+1)^2+4)^2/256\}
+                    <\exp\big(\tfrac45(t-\tfrac{21}{10})\big).
+\]
+After multiplying by $\e^{-4t/5}$ the maxima to check occur at
+$t=5/4$ for the first function and at $0$ or $3$ for the second,
+by differentiation. The comparisons follow from $\e<3$ and
+$\exp(s)>1+s$ for $s>0$. Taking the norm forces a zero factor.
+\end{proof}
+
+At $x=0$ this shows that 3 is nonbinary. Indeed after signs $y+z=1$
+would give $yz=-1$ and $\sqrt5\in K$.
+The proof of Lemma~\ref{lem:R} gives $R\le5/2$. If $R>2$ take
+$R<r<\min(R+0.01,3R/2-1)$, otherwise take $r=2.01$. The argument
+of Lemma~\ref{lem:A} goes through, using $(r+1)/2<R$ in the first
+case and $(r+1)/2=1.505<\sqrt\e$ in the second.
+
+For the table step one needs only $T\le3.01$. Let $E$ be the bounded
+list $H\le1.51$ from Lemma~\ref{lem:var}. A fixed $w\in E$ permits
+the binary lift by $T+3\le6.01<8$. Otherwise lift $S$ by
+$6.01<4\sqrt\e$. At $H(S)\le1$ it has a bounded list, hence so does
+$x$ by its residue. Otherwise $6.01-1/3<6$ permits lifting all roots.
+Use a single recursion.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If all three roots are outside $E$, each has cost below
+$T-0.02$. Recurse on all and use the additive squares lemma.
+\item For fixed nonzero $w\in E$ and $T>2.1$, a cheaper root among
+$y,z$ costs at most $(T+2)/2<T-0.05$. Recurse on it and use
+Section~\ref{sec:two}. At $T\le2.1$ some signed $k$ costs at most
+$2T+2\le6.2<4\sqrt\e$ and has a fixed residue, giving a bounded list.
+\item For $w=0$ and $T\le2.1$, apply Lemma~\ref{lem:eight}.
+For larger $T$ recurse on a least half costing at most
+$(T+2)/2<T-0.05$. Upon return the $k$ in \eqref{eq:inverse} is
+one-variable.
+\end{enumerate}
+
+In (ii) and (iii) the constant $k$ argument of Section~\ref{sec:signed}
+works throughout, since at $k=0$ one has $H(w)\ge1$ and
+$T+3-H(w)\le5.01<2\e$. If $k$ varies the constant row-factor case
+is excluded as before. For two varying row factors the three row
+variances and the means in \eqref{eq:recip} give a lower bound
+$2\e+7\sqrt\e/3-o(1)$, exceeding $2T+3\le9.02$. This proves the table
+step with the same order of extraction.
+
+Finally in the first grid case freeze $w$ by $(2r+2)/3<R$ and use
+$2r+2<7.02<8$ for the lift. In the second use $6.02<4\sqrt\e$, and
+$6.02-1/3<6$ for $H(S)>1$. At smaller $H(S)$ the residue bound
+already contradicts distinct inputs. The required tables have cost
+at most $r+1/2\le3.01$. In the nonzero case the combined costs are
+bounded by $2r+1/2<5.52$ or $3r+1-\sqrt\e+o(1)<5.39+o(1)$,
+respectively. The same final contradictions prove Theorem~\ref{thm:a}
+under the omission of $\sqrt5$. In the presence of $\sqrt5$, the two
+roots of $X^2-X-1$ already represent 3, and the product in
+\eqref{eq:inverse} could vanish with this test.
+
+\appendix
+\section{Determinants over varying fields}\label{sec:det}
+
+We give the details to make the dependence on the number of columns,
+the level of the fractional lattice and the order of the limits explicit.
+All coordinates below lie in a common fixed $I_j$ and have $H\le B$
+with $B$ fixed. For a nonzero determinant $\Delta$ of size $m$ on
+monomials of degree at most $l$, Lemma~\ref{lem:level} gives
+\begin{equation}\label{eq:detnorm}
+                         \ell(\Delta)\ge-mlj\mu .
+\end{equation}
+In particular the right side tends to zero at fixed $m,l,j$.
+
+\subsection{From algebraic dimension to affine dimension}
+\begin{lem}\label{lem:cover}
+Let a set of points as above lie in a variety over $K$ of dimension
+at most $d$, degree at most $A$ and ambient dimension $r$. Here degree
+is the sum over all irreducible components, including those of
+lower dimension. For each
+$\delta>0$ it can be covered by at most $\exp(\delta n)$ affine spaces
+over $K$ of dimension at most $L(d,B,\delta)$, for all sufficiently
+large $n$ depending also on $r,A,j$. In addition, on geometrically
+irreducible plane curves of fixed degree $D$ the upper exponential rate
+of the point count is at most $2\log(1+2B)/D$.
+\end{lem}
+
+\begin{proof}
+We first show that on a geometrically integral variety $Y$ of
+dimension $h\ge1$ and degree $D$ in affine $s$-space a proper section
+of bounded degree captures at least $\exp(-\xi n)$ of any nonempty
+finite point set on $Y$, as soon as
+\begin{equation}\label{eq:cut}
+                  \xi>\frac{(h+1)\log(1+sB)}{2D^{1/h}} .
+\end{equation}
+The factor two of slack in the curve assertion is convenient.
+
+For large fixed $l$, choose $m=D\binom{l-D+1+h}{h}$ independent
+monomials on $Y$ of degree at most $l$. Indeed a general linear
+projection to $h$ coordinates is finite of degree $D$, by avoiding
+the projective closure at infinity with the center of projection.
+A further linear form separates its generic fiber in characteristic
+zero. Multiplying powers $0,\ldots,D-1$ of that form by monomials of
+degree at most $l-D+1$ in the projection gives independence. One can
+therefore select the required number among the original monomials.
+
+Every point lies in a large fixed real cube at at least $3n/4$ of
+the embeddings by Markov. At each embedding the real part of $Y$ in
+that cube is covered by boundedly many $C^p$ parameterizations in
+at most $h$ variables with uniformly bounded derivatives through
+any prescribed order $p$, by the Yomdin--Gromov lemma
+\cite[Theorem 1]{BN}. The complexity is bounded in terms of $s,D$.
+Indeed projections to hypersurfaces of degree at most $D$ separate
+each point outside the projective variety from it, by choosing a
+general center so the fiber through the point misses the variety.
+A basis of the space of such equations suffices. Real dimension below
+$h$ only improves the count, using dummy parameters if necessary.
+
+Divide each parameter cube into $k^h$ cubes. On one cell the log
+absolute evaluation determinant on any $m$ points is bounded by
+\[
+       O_{s,D,B,l}(1)-E_h(m)\log k,\qquad
+       E_h(m)=\sum_{\nu=1}^m e_\nu ,
+\]
+where the $e_\nu$ are the ordered degrees, with multiplicity, of
+monomials in $h$ variables. Expand each row around the parameter
+midpoint through degree $e_m$ with a remainder of order $e_m+1$.
+Repeated derivative vectors vanish in the determinant, proving the
+bound for $p>e_m$. Counting monomials gives
+$E_h(m)=(h/(h+1)+o(1))m(h!m)^{1/h}$.
+
+With $C_0$ bounding the number of charts, take
+$q=\lfloor n\xi/\log(2C_0 k^h)\rfloor\le n/4$ for large $k$.
+Sampling $q$ embeddings without replacement puts at least a fraction
+$2^{-q}$ of the set in the cube at every sampled embedding for some
+choice. Taking a common cell at each selected place keeps at least
+$\exp(-\xi n)$ of the set. Elsewhere use the determinant bound
+$m!\prod_i\max(1,\|x_i\|_\infty)^l$ for the real row points $x_i$.
+The embedding mean of $\log^+\|x_i\|_\infty$ is at most
+$\tfrac12\log(1+sB)$ by Jensen. If a nonzero determinant in the
+retained set were possible for arbitrarily large $n$, then
+\eqref{eq:detnorm}, first as $n\to\infty$ and then as $k\to\infty$
+at fixed $l$, would require
+\[
+          \frac{\xi}{h} E_h(m)\le
+                     \log m!+\tfrac12ml\log(1+sB).
+\]
+The right side divided by $E_h(m)/h$ tends, as $l$ increases, to the
+right side of \eqref{eq:cut}. Thus choosing $l$ large, then $k$ large
+and then $n$ large makes a nonzero determinant impossible. The
+monomial evaluations have a dependence over $K$ giving the required
+proper section. On a plane curve such a section has bounded cardinality
+by B\'ezout. This proves the curve assertion.
+
+For the affine cover there is nothing to do in dimension zero.
+Choose $s>d$ so large that for every $1\le h\le d$ the right side
+of \eqref{eq:cut} with $D=s-h+1$ is less than $\delta/(4d)$.
+Take $\delta/(4d)<\xi<\delta/(2d)$. Stop on a component of affine
+span dimension below $s$. Otherwise project onto $s$ original
+coordinates retaining dimension $h$ and full affine span, by
+extending a coordinate transcendence basis with linearly independent
+coordinates modulo constants. The degree of the closure of the
+projection is at most that of the component and at least $s-h+1$
+by the minimum degree bound for nondegenerate varieties
+\cite{EGHP}. Apply \eqref{eq:cut} there and pull back the proper
+section. A $K$-irreducible component which is not geometrically
+irreducible may first be replaced by the union of pairwise intersections
+of geometric conjugate components. This is defined over $K$, has
+smaller dimension and contains all its $K$-points.
+
+Repeat on the remaining projected points at each step, pulling back
+each section to cover all its fibers. The initial cardinality
+is at most $\exp(O_{r,B}(n))$ by packing in each coordinate, so only
+$O_{r,B}(n\exp(\xi n))$ sections are needed per component. Degrees
+remain bounded recursively by B\'ezout. There are at most $d$ stages
+decreasing dimension. The resulting affine spans and individual points
+number at most $\exp(\delta n)$ eventually, with $L=s-1$.
+\end{proof}
+
+\subsection{Two determinant tests}
+We prove Proposition~\ref{prop:lift}. In an interval test let $X$ be
+the evaluation table, with real centers $c_i$ and squared radii $A_i^2$
+at each row, column $i$ and embedding. Suppose $|X_i-c_i|\le A_i$,
+the two parameter tables have bounded joint rank, the radii are bounded
+below by a positive constant, and the cellwise embedding means of
+$|c_i|$ and $A_i^2$ are bounded. The required hypothesis is
+\begin{equation}\label{eq:cheb}
+                         \LL{\log(A_i/2)}\le-\gamma
+\end{equation}
+for a fixed $\gamma>0$. In the Hermite test put
+$X=(S+D)/2,\ c=D/2,\ V=Q/4$ at the given real place. The parameter
+tables $c,V$ have the same rank and moment bounds, with $V\ge1/2$.
+Here the hypotheses are
+\begin{equation}\label{eq:herm}
+       \LL{(X-c)^2/V}\le1,\qquad \LL{\log V}\le1/2-\eps .
+\end{equation}
+In both tests $X$ denotes the real images of entries on a fixed level.
+We show that every sufficiently large fixed number $r$ of distinct
+column indices satisfies a polynomial dependence of bounded degree
+on all rows, uniformly in the original column count.
+
+Use all monomials $X^\alpha$ on these indices with
+$0\le\alpha_i\le N=r^2$. Their number is $d=(N+1)^r$.
+If the dependence fails there is a nonzero evaluation determinant
+on $d$ rows with $\ell(\Delta)/(drN)\ge-o(1)$ by
+\eqref{eq:detnorm} as $n\to\infty$ at fixed $r$.
+
+For the interval test set $P_0=1$ and
+$P_b(t;A)=2(A/2)^b T_b(t/A)$ for $b>0$, with $T_b$ the Chebyshev
+polynomial. Writing $x$ for a real coordinate, use
+\[
+ x^a=\sum_{k=0}^a\binom ak c^{a-k}
+   \sum_{\nu=0}^{\lfloor k/2\rfloor}\binom k\nu (A^2/4)^\nu
+                                    P_{k-2\nu}(x-c;A).
+\]
+This follows by expanding powers of a cosine. For the other test the Hermite polynomial is
+$p_b(t;V)=(V/N)^{b/2}\Hh_b(t\sqrt{N/V})$ with the probabilists'
+monic normalization. The generating series gives
+\[
+ x^a=\sum_{k=0}^a\binom ak c^{a-k}
+   \sum_{\nu=0}^{\lfloor k/2\rfloor}
+   \frac{k!}{(k-2\nu)!\,2^\nu\nu!}(V/N)^\nu p_{k-2\nu}(x-c;V).
+\]
+The factorial coefficient after including $N^{-\nu}$ is at most
+$\binom{k}{2\nu}$, since $\prod_{l=1}^\nu(2l-1)/N^\nu\le1$.
+
+\subsection{Losses in the expansions}
+For any fixed multi-index $\beta$ of the new polynomials in a column
+expansion, the evaluations of their product are a common row multiplier.
+The remaining coefficients are polynomial in the parameters of degree
+at most $rN$. If $L$ bounds the joint rank, the columns with that
+$\beta$ span dimension at most $\binom{L+rN}{L}$, polynomial in $r$.
+Consequently, in any surviving determinant after expansion by columns,
+the number of columns with $|\beta|<(1/2-r^{-1/4})rN$ is at most
+\[
+               d\binom{L+rN}{L}\exp(-2\sqrt r)
+\]
+by Hoeffding's inequality on the uniform exponent box.
+Since $\beta\le\alpha$ and $\sum_\alpha|\alpha|=drN/2$, we have
+\begin{equation}\label{eq:loss}
+                      \sum_\alpha|\alpha-\beta|=o_r(1)drN .
+\end{equation}
+
+In each embedding take a largest surviving term, then a largest
+permutation term in its determinant. All ensuing log bounds are
+averaged over the embeddings and divided by $drN$. The counts of
+summands and permutations cost at most
+$2\log(N+1)/N+\log d/(rN)=o_r(1)$.
+Binomial coefficients cost $o_r(1)$ by \eqref{eq:loss}, concavity
+and $\log\binom as\le s\log(\e N/s)$ for $a\le N$, using the lower
+or complementary index bounded by the corresponding exponent loss.
+For powers of the parameters, total exponent at most $\theta drN$
+and individual exponents at most a constant times $N$ give an upper
+bound $\theta\log(1+C_1/\theta)$ by weighted Jensen applied to
+$\log(1+|x|)$. The constant uses the first moment bounds and the fact
+that every row occurs once in each permutation. This tends to zero
+by \eqref{eq:loss}. These statements are uniform for choices varying
+between embeddings.
+
+For use with both tests, consider the weighted sum of log parameters
+$L_i=\log(A_i/2)$ or $\log V_i$ at each assigned row. We may replace
+$\beta_i/N$ by $\alpha_i/N$ in an upper bound with vanishing error
+because $L_i$ is bounded below. We may then replace $\alpha_i/N$ by
+$1/2$ with vanishing error after averaging over columns, indices and
+embeddings. To see this, clip $L_i$ above at a fixed large $T$.
+The omitted contribution is $O((1+T)\e^{-T})$ by the first moment
+bounds on the squared radii or $V$. Round on a fixed mesh. At one
+embedding there are only polynomially many possible length-$r$ rounded
+vectors as the row varies. Indeed all cuts are affine hyperplanes on
+the row space of a bounded-rank parameter table, with $O_T(r)$
+hyperplanes for fixed mesh. The arrangement has polynomially many
+faces, including boundary faces. By Hoeffding and a union bound, for
+all but a vanishing fraction of $\alpha$ the mean over $i$ of
+$(\alpha_i/N-1/2)L_i$ for these rounded values tends uniformly to
+zero, even with the permutation chosen afterwards. The remaining
+fraction costs a vanishing amount by boundedness. Let the mesh go to
+zero and $T$ to infinity.
+
+\subsection{Log gaps and the conclusion}
+In the interval test $|P_b(x-c;A)|\le2(A/2)^b$ on the given interval.
+Thus the limiting normalized upper bound is at most $-\gamma/2$
+by \eqref{eq:cheb}. In the Hermite test use
+\[
+ |\Hh_b(t)|\le C_2(b+1)^{1/4}\sqrt{b!}\,\e^{t^2/4}.
+\]
+Indeed the functions $g_b=(2\pi)^{-1/4}\Hh_b(t)\e^{-t^2/4}/\sqrt{b!}$
+are orthonormal in Lebesgue measure. The recurrence gives
+$2g_b'=\sqrt b\,g_{b-1}-\sqrt{b+1}\,g_{b+1}$, and
+$\sup g_b^2\le2\|g_b\|_2\|g_b'\|_2$ by integration.
+Writing $s=b/N$ gives uniformly
+\[
+ \frac1N\log|p_b(X-c;V)|
+ \le \frac{(X-c)^2}{4V}+
+       \frac{s\log s-s}{2}+\frac{s}{2}\log V+
+                        O(\log(N+1)/N)
+\]
+by Stirling's formula, with $0\log0=0$. The first term contributes
+at most $1/4$ by \eqref{eq:herm} since every row is used once. In
+the continuous middle term we may replace $\beta$ by $\alpha$ by
+\eqref{eq:loss}. Its limiting average is
+$\int_0^1(s\log s-s)\,\dd s/2=-3/8$. The log-parameter estimate and
+\eqref{eq:herm} give the total upper bound
+$1/4-3/8+(1/2-\eps)/4=-\eps/4$.
+
+Both bounds contradict the norm lower bound by taking $r$ large
+and then $n$ sufficiently large. Thus all $r$-subsets have nonzero
+relations of degree at most $rN$. Their common zero set has bounded
+degree for fixed column count by B\'ezout, and dimension at most
+$r-1$ since a transcendence basis on each component can be chosen
+from coordinates. If a relation does not require all the chosen
+coordinates this argument still applies. Fewer than $r$ columns
+need no relations.
+
+For Proposition~\ref{prop:lift}(i), use both coordinates
+$(D+y\pm z)/2$, center $D/2$ and $A^2=Q/2$. The log gap is half
+the gap at $\log8$. Append $D$ in its bounded-dimensional row
+space and project linearly to $y,z$. For (ii) apply the Hermite
+test and append $D$ to recover $S$. For (iii), after signs use
+the three original roots with center $S/3$ and
+\[
+                     A^2=\tfrac23(Q-S^2/3)+\xi
+\]
+for small fixed $\xi>0$. Orthogonal projection onto the plane
+perpendicular to $(1,1,1)$ gives the interval constraint.
+The squared radius table has bounded rank and $M(A^2)<4$ with a
+fixed gap, giving \eqref{eq:cheb} by Jensen. In all three cases the
+dimension bound is independent of $m$, and the projected closures
+have degree bounded for fixed $m$. The output coordinates have
+bounded $H$ by the moment hypotheses. Lemma~\ref{lem:cover} now gives
+the asserted affine covers. \hfill$\square$
+
+\section{Proof of the real estimates}\label{sec:real}
+
+This appendix proves Proposition~\ref{prop:cost}. All finite numerical
+data in the argument are integers in three text files. The data are
+witnesses for pointwise real inequalities. The proof uses no assumption
+about how they were found. Decimal constants denote exact rationals.
+
+\subsection{Log distances on a long list}
+For $z\in\R$, $b_0>0$ and a fixed bounded vector $\gamma$ set
+\[
+ \mathcal E_{b_0,\gamma}(z)=
+   \log\frac{b_0^2+z^2}{2b_0}
+  +\sum_{l=1}^k\frac{\gamma_l^2-2\gamma_l
+       T_l((b_0^2-z^2)/(b_0^2+z^2))}{l}.
+\]
+Suppose a list $z_i$ of real vectors, indexed by embeddings in each
+field, has distinct entries at each embedding and
+\[
+    \av_{i\ne l}\LL{\log|z_i-z_l|}\ \ge\ H_0-o(1)
+\]
+for bounded $H_0$. The mean over the list and the embeddings of
+$\mathcal E_{b_0,\gamma}(z_i)$ is at least $H_0-o(1)$ as the list
+length grows. The vector $\gamma$ may depend on the embedding, with
+$k$ fixed.
+
+Indeed put $\theta_i=2\arctan(z_i/b_0)$. Then
+\[
+ \log|z_i-z_l|=\log|1-\e^{\mathrm i(\theta_i-\theta_l)}|
+  +\tfrac12\log(b_0^2+z_i^2)+\tfrac12\log(b_0^2+z_l^2)-\log(2b_0).
+\]
+For length $m$ replace the unit radius inside the first log by
+$\xi=1-1/m$. This gives an upper bound up to $O(1/m)$ since the
+regularized squared chord is at least $\xi$ times the original.
+Multiply the distinct-pair mean by $1-1/m$ and insert the diagonal at
+cost $O(\log(m)/m)$ from below, using the lower bound of the other
+terms. The mean circle term is now
+$-\sum_{l\ge1}\xi^l|\av_i\e^{\mathrm i l\theta_i}|^2/l$ by the log
+series. Retain only the first $k$ cosine moments and use
+$-v^2\le\gamma_l^2-2\gamma_l v$ for each. Replacing the fixed powers of
+$\xi$ by one costs $O(1/m)$. This proves the assertion.
+
+\subsection{Scalar weights and the short list}
+Use the unscaled weight $\lambda_0=3.2921/(1.8+(\sigma u)^2)$ until
+the final factor $\tau_d$ is applied. For $z=\lambda_0(\sigma w)^2$
+put $v=(9/4)/(9/4+z)$ and take the three centers
+\[
+                c_1=0,\quad c_2=\lambda_0,\quad
+                c_3=3.2921-1.8\lambda_0 .
+\]
+The file \listfile{uniform_cuts.txt} has 469 rows indexed by
+$i=\lfloor256\lambda_0\rfloor$. After the index come the list and
+individual lower bounds in units of $10^{-5}$, followed by 32
+coefficients $\gamma_l$ in the same units. With $h$ the corresponding
+lower bound, the two inequalities off the centers are
+\begin{equation}\label{eq:scalarcert}
+    100z-\sum_{l=1}^3 q_l\log|z-c_l|
+       -w_0\mathcal E_{3/2,\gamma}(\sqrt z)>100h .
+\end{equation}
+The tuples $(q_1,q_2,q_3,w_0)$ are $(45,31,19,192)$ for the list and
+$(77,72,40,0)$ for the individual bound.
+
+The program \listfile{uniform_cost.py} verifies \eqref{eq:scalarcert}
+on the whole weight interval for each bin. After clearing $v$ from the
+log arguments, the nonpolynomial scalar term
+$225(1/v-1)+(\sum q_l+w_0)\log v$ is convex on $(0,1]$ and decreasing
+on $(0,1/2]$. Use a midpoint tangent, or the right endpoint lower
+bound for a leftmost subinterval contained in $(0,1/2]$.
+For each remaining absolute affine argument, join upper bounds at
+the endpoints and take the tangent of minus log at their mean.
+For the polynomial part use
+$T_l(2v-1)=\Re(\sqrt v+\mathrm i\sqrt{1-v})^{2l}$ and elevate to
+Bernstein degree 32. Round coefficients down, including in de
+Casteljau subdivision. Positivity of all resulting coefficients on
+a subinterval proves the bound there. The two tests terminate after
+$44\,179$ and $6\,323$ accepted subintervals respectively.
+
+Here and below, writing $s=(\sigma u)^2$, the compact coordinate
+$\omega=s/(1+s)$ starts at $1/2$ and has children
+\begin{equation}\label{eq:compact}
+             \omega'=\frac{1\pm\sqrt{\omega/(4-3\omega)}}2 .
+\end{equation}
+By the orbit calculation each branch has equal frequency. For the
+weight and scalar means use outward rounding on a mesh of step
+$2^{-50}$ for the first 13 levels. For all depths at least 14 use
+the last 14 steps starting from the whole interval $[0,1]$. Take the
+smallest cut over all intersected bins at each leaf. To bound the
+geometric mean use
+\begin{equation}\label{eq:gm}
+  F_d(t)=\gm_\sigma(t+(\sigma u)^2),\qquad
+  F_d(t)^2=t F_{d-1}(t+2+1/t),\qquad F_0(t)=t+1.
+\end{equation}
+The identity follows from the two child squares. After 14 substitutions
+one may use $F_l(t)\le t+2$ from \eqref{towertrace}. This gives
+$F_d(1.8)<3.2921$. For $d\ge3$ the checks give $1.111<b<1.114$,
+a mean individual bound at least $1.30$ and a list bound strictly
+above $1.76$. For $d=0,1,2$, \listfile{uniform_initial.py} verifies
+$\gm(\tau_d\lambda_0)>1$, the scalar comparisons \eqref{scalars},
+a scaled mean individual cut greater than $b$ and, for $d=1,2$, a
+scaled mean list cut strictly above $1.76$. At $d=0$, $b\sqrt\e>1.76$
+gives this last assertion directly by the Schur argument. For the
+later levels substitute $U=3.2921-1.8b$ in \eqref{scalars}.
+
+Off $0,\pm1,\pm u$ the log terms in \eqref{eq:scalarcert} have mean
+at least $-o(1)$ by Lemma~\ref{lem:level} on $w^2,w^2-1,w^2-u^2$
+and $\gm(\lambda_0)\ge1$. On a long list of distinct $w$ use the
+preceding log-distance bound on the signed images
+$\sqrt{\lambda_0}\sigma w$ with $H_0=0$. Its energy is even.
+Thus the strict list cut rules out such a list with $J\le1.76$.
+The individual bound follows likewise without the energy. The
+excluded five values are dealt with directly. This proves the first
+part of Proposition~\ref{prop:cost}.
+
+\subsection{The perturbation and the five objectives}
+For the rest of the proof use the local variables
+\[
+ h=(2+(\sigma u)^2)^{-1/2},\qquad
+ a_0=h|\sigma u|,\qquad M_0=\lambda_0/h^2=3.2921/(1-0.2h^2).
+\]
+In particular $a_0^2+2h^2=1$. The file \listfile{uniform_charts.txt}
+has 256 groups with index $i=\lfloor256a_0\rfloor$, taking the last
+bin at 1. On the first line of a group the index is followed by 40
+integers giving $G_0,\ldots,G_{39}$ in millionths. Extend by
+$G_{-1}=G_1,\ G_{40}=G_{38}$. Given $t\in\R$ put
+$q=\min(39,16|t|)$, let $l$ be a nearest integer and put $r=q-l$.
+Define
+\[
+ g_i(t)=(3/4-r^2)G_l+\tfrac12(1/2-r)^2G_{l-1}
+                              +\tfrac12(1/2+r)^2G_{l+1}.
+\]
+At a tie the values and first derivatives agree. The reflection at
+zero and constant extension at $q=39$ are continuously differentiable.
+We have $|g_i|\le0.262$ by convexity, and the derivative has Lipschitz
+constant 269 by the second differences. Define
+\[
+                 L(x)=J(x)+\tau_d\LL{g_i(h\sigma x)} .
+\]
+In particular $|L-J|\le0.262$.
+
+Use $X=h|\sigma x|$, and similarly $Y,Z,W$ for $y,z,w$.
+Then $Y^2+Z^2+W^2=1+X^2$. Write $g=g_i$ and
+\[
+             s=(X\pm Y\pm Z)/2,\qquad t=s\pm W/2,\qquad p=t\pm a_0/2
+\]
+with independent signs and expectation $\E$. The five objectives,
+before multiplying by $\tau_d$, are
+\[
+ \begin{split}
+ F_{0,2,4}&=\tfrac{M_0}2(X^2-a_0^2-h^2)+g(X)-\E g(p),\\
+ F_1&=M_0 X^2,\\
+ F_3&=\tfrac{M_0}2(X^2+W^2-1)+g(X)-(g(Y)+g(Z))/2 .
+ \end{split}
+\]
+Their scaled embedding means are $D,T,D'$ respectively, since
+$\E p^2=(X^2+a_0^2+h^2)/2$. Evenness and sign averaging justify
+using absolute images.
+
+Let $\mathcal L(v)=\log|v|$. For the terms of positive coefficient
+in the following table use
+\[
+\begin{aligned}
+ P&=\tfrac12\E\mathcal L(t^2-a_0^2/4),&
+ Y_0&=(\mathcal L(Y)+\mathcal L(Z))/2,\\
+ A&=\tfrac12\E\mathcal L(s^2-5a_0^2/4),&
+ S_0&=\tfrac12\E\mathcal L(s^2-a_0^2/4-h^2),\\
+ V&=\tfrac14\E\!\sum_{\pm}\mathcal L(s^2-(a_0/2\pm h)^2),&
+ W_0&=\mathcal L(W),\\
+ W_1&=\mathcal L(W^2-h^2),& W_u&=\mathcal L(W^2-a_0^2).
+\end{aligned}
+\]
+With $r_0=(\pm a_0X\pm YZ-h^2)/2$ over four independent sign pairs use
+\[
+ R_0=\tfrac12\E\mathcal L(r_0^2-a_0^2h^2),\qquad
+ R_1=\E\mathcal L(r_0+a_0^2),\qquad W_*=M_0W^2-1.76 .
+\]
+The five lines following the first line of each group give vectors
+$\gamma$ in millionths of lengths $20,20,12,12,12$ respectively.
+Use $E=\E\mathcal E_{1,\gamma}(s)$ for the indicated mode. Subtract
+from $F_j$ the indicated linear combination divided by $1000$,
+calling the result $H_j$. Zeros in the table mean that the term is
+omitted entirely.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c*{12}{r}}
+\toprule
+$j$ & $P$ & $Y_0$ & $A$ & $S_0$ & $V$ & $R_0$ & $R_1$ & $W_0$ &
+ $W_1$ & $W_u$ & $E$ & $W_*$\\
+\midrule
+0&4210&10&126&135&600&166&52&0&0&0&970&0\\
+1&7170&4&9&0&520&212&18&0&0&0&2720&0\\
+2&4760&0&0&0&0&0&0&0&0&0&1110&0\\
+3&3060&0&0&0&0&0&0&1045&345&272&2130&0\\
+4&2200&0&0&0&0&0&0&334&22&40&2620&35\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Put $N_j=2048,512,256,256,256$ in order. Section $j$ of
+\listfile{uniform_bounds.txt} has header $j,N_j$ followed by $N_j$
+values in millionths. Let $m_j(a_0)$ be the value at index
+$\lfloor N_j a_0\rfloor$ counting from zero, with the same endpoint
+convention. The finite calculation gives
+\begin{equation}\label{eq:score}
+                             H_j\ge m_j(a_0).
+\end{equation}
+This holds on each closed bin with that bin's coefficients for
+$X,Y,Z,W\ge0$ on the preceding quadric, $W=0$ in modes 0 and 1,
+$W=h$ in mode 2 and no extra real constraint in modes 3 and 4.
+Only nonzero log arguments of positive coefficient are required.
+
+The scaling degrees are one for $P,Y_0,A,S_0,V,W_0,E$, two for
+$R_0,R_1,W_1,W_u$ and zero for $W_*$. Their weighted sums are
+\[
+                     A_j=6.487,\ 10.883,\ 5.870,\ 7.469,\ 5.278 .
+\]
+The second calculation bounds
+$\tau_d\LL{m_j(a_0)+A_j\log h}$ from below. The following entries
+are lower bounds in millionths.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$d$ & 0th mode & 1st & 2nd & 3rd & 4th\\
+\midrule
+0&563370&2839512&620080&668406&504839\\
+1&244527&2491516&434132&364223&190464\\
+2&76167&2242393&257340&170302&66071\\
+$\ge3$&3578&2101233&199807&62948&13853\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How the real calculation implies the proposition}
+In this paragraph let $j$ denote the fractional lattice level again.
+The term $P$ is the mean log of absolute values of the halves scaled
+by $h$. Its zeros prescribe a signed sum for fixed $w$. At $w=0$ put
+$k=x\pm y\pm z$. The terms $A,S_0$ before scaling inside the logs
+use $(k^2-u^2)/4-u^2$ and $(k^2-u^2)/4-1$. For $V$ use
+$(k^2-(u\pm2)^2)/4$. All belong to $I_{2j+2}$ by the two corresponding
+halves. Zeros prescribe one of boundedly many $k$.
+
+Still at $w=0$, we have $a^j(y+z)\equiv a^j(x+u)$ modulo two at
+each unramified dyadic place. Squaring modulo four and using
+\eqref{eq:node} gives $a^{2j}(yz-xu-1)\in2O_v$. Hence
+\[
+                         R_0'=(\pm ux\pm yz-1)/2\in I_{2j+3},
+\]
+since $3\lfloor e_v/2\rfloor\ge e_v$ at ramified places.
+The two log terms $R_0,R_1$ use $R_0'\pm u$ and $R_0'+u^2$ scaled
+by $h^2$ individually. Their zeros are exactly of type (c).
+All other log terms concern individual roots and fixed polynomials,
+with zeros covered by the hypotheses or exceptions. Thus each
+nonzero log term of scaling degree $e_0$ has mean at least
+$e_0\LL{\log h}-o(1)$ by the norm. The term $W_*$ has nonnegative
+mean when used, since $\tau_d\le1$.
+
+If a mode failed and no bounded list sufficed, one could choose
+arbitrarily long lists of failures with a common $w$ within each
+list and all four sign columns $k=x\pm y\pm z$ separately injective.
+Indeed, greedily exclude each selected triple's four sums and their
+negatives until none remains. A bound on this process gives the
+desired list. Differences of $k/2$ within each sign column lie in
+$I_{j+1}$ by subtracting the corresponding halves with unchanged
+signs on $w,u$. Apply the log-distance bound to the signed values
+$h\sigma k/2$ with $H_0=\LL{\log h}$. Evenness and averaging over
+the four columns then give mean $E\ge\LL{\log h}-o(1)$. Consequently
+\eqref{eq:score} and the table of lower bounds contradict failure on
+the entire list, since every bound is strictly above the corresponding
+threshold. The union of the five exceptional lists is still bounded.
+This proves Proposition~\ref{prop:cost} once the calculations are verified.
+
+\subsection{Verification of the compact inequalities}
+For $X\ge5$ one has
+$|s|\le(X+\sqrt{2(X^2+1)})/2\le1.25X$ and
+$|t|\le(X+\sqrt{3(X^2+1)})/2<1.4X$. Except for the energy, all
+log terms are bounded above by their scaling degree times $\log(2X)$,
+including the factors in front of the sign averages. For instance
+$|r_0|\le(X+(X^2+1)/2+1)/2<X^2$. For the energy,
+$(1+s^2)/2\le X^2$ and every chart satisfies
+$\sum_l(\gamma_l^2+2|\gamma_l|)/l<3$. Here the energy log must be
+counted \emph{twice} for growth at infinity, although it used one
+log distance for arithmetic scaling. Thus outside mode 1 a lower
+bound for $H_j$ is
+\[
+  3.29\big((X^2-1)/2-0.035(X^2+1)\big)
+          -0.524-9.599\log(2X)-3\cdot2.62 .
+\]
+For mode 1 use $3.29 X^2-13.603\log(2X)-3\cdot2.72$.
+Both are increasing from 5 and exceed 5 and 10 respectively at 5,
+by $\log10<2.31$. These caps on the witness data are checked.
+
+On $0\le X\le5$ the program \listfile{uniform_descent.cpp} uses
+intervals of mesh $2^{-36}$ with outward rounding and signed 128-bit
+products. To upper-bound a log it rounds a mantissa upwards on a
+mesh of step $2^{-15}$ in $[1,2]$, with a power of two. On this
+interval use $2\operatorname{arctanh}((v-1)/(v+1))$ through degree
+17. The tail is at most $18/(8\cdot19\cdot3^{19})<8\cdot2^{-36}$.
+Use the appropriate endpoint for $\log2$ according to the sign of
+the exponent. For an upper argument of zero one unit of mesh gives
+a valid upper log bound. Square roots are enclosed by consecutive
+integer squares. The floating point operation in the square root
+routine is only a starting guess for the integer comparisons.
+
+The program uses univariate tables on $[0,8]$ of mesh $1/N$,
+$N=2048$. Linear interpolation between the stored values gives lower
+bounds throughout each cell, uniformly in the parameters of its chart.
+Here are the rules justifying the construction.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For a smooth part with derivative Lipschitz constant $D$ subtract
+$D/(8N^2)$ at both vertices by the linear interpolation error bound.
+For $g$ use $4(0.262)16^2<269$. On a parameter interval use the
+center in the scaled variable, the first derivative there and error
+at most $0.524$ times the squared distance in that variable. The
+bound holds across knots, with the constant $(3G_{39}+G_{38})/4$
+beyond 39.
+\item The derivative and second derivative of $2\arctan t$ are
+bounded in absolute value by 2. Thus
+$2+\sum_l(8l+4)|\gamma_l|$ bounds the absolute second derivative of
+the energy. Use $T_{2l}=2T_l^2-1$ and
+$T_{2l+1}=2T_lT_{l+1}-T_1$, intersecting with $[-1,1]$.
+\item For $-A\log|t^2-p|$, $A\ge0$, take upper bounds on the absolute
+argument at the two endpoints for the whole parameter interval and
+add $1/(4N^2)$ to each, giving $l,r$. The line joining them is an
+upper bound by interpolation of $t^2$ and the triangle inequality.
+The tangent of minus log at their mean gives endpoint values
+$-\log((l+r)/2)\pm(r-l)/(r+l)$. Multiply by $A$ and keep the lower of
+adjacent proposals at each vertex. This also bounds cells containing
+log singularities.
+\end{enumerate}
+The smooth derivative bounds for the $X,Y,W$ tables are $277,135,4$,
+respectively, by the displayed quadratic and spline coefficients.
+The table for $t$ handles $P$, the shifted spline terms when present
+and, in modes 0 and 1, $A,S_0,V,E$. Its smooth bound uses 269 plus
+the energy bound times its coefficient when present. The other modes
+use a separate table in $s$ for energy. The $R_0,R_1$ terms are bounded
+directly by interval arithmetic. A piecewise linear minimum on an
+interval occurs at an endpoint or a contained vertex. Consecutive
+vertices can be covered by two overlapping blocks of power-of-two
+length for the range minimum query. The relevant absolute arguments
+are in $[0,8]$ since $(5+\sqrt{78})/2<8$.
+
+Assume $Y\ge Z$ by symmetry. In modes 0 to 2 fix $W$ and solve for
+$Y$ on the quadric. Otherwise distinguish $Y\ge W$ and $W\ge Y$,
+solving for a largest output. Each free output is at most
+$\sqrt{26/2}<4$. Start with unit boxes in the free coordinates
+covering $[0,5]$ for $X$ and $[0,4]$ for the other free coordinates.
+Intersect with the order constraints and the interval for the square
+of the dependent output. Discard empty boxes. Where the table lower
+bounds and the direct terms do not yet prove \eqref{eq:score}, bisect
+all free coordinates and check every subbox. Splits are exact on the
+$2^{-21}$ mesh up to the depth cutoff 19, at which an unresolved box
+would abort verification. The completed calculation gives
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Mode & Parameter intervals & Boxes checked & Deepest subdivision\\
+\midrule
+0&2048&377\,711\,486&12\\
+1&512&27\,353\,219&10\\
+2&256&2\,886\,770&12\\
+3&256&134\,397\,180&9\\
+4&256&565\,215\,935&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Averages and reproduction}
+For the five averages, iterate \eqref{eq:compact} with outward rounding
+on the mesh $2^{-52}$. Up to depth 15 start at $1/2$. For every
+depth at least 16 take the last 16 steps from the entire interval
+$[0,1]$. Since $a_0=\sqrt{\omega/(2-\omega)}$, take the minimum over
+every intersected data interval at each leaf. For the remaining term
+use $\LL{\log h}=-\tfrac12\log F_d(2)$ and \eqref{eq:gm}, terminating
+at the initial condition or after 16 steps with $F_l(t)\le t+2$.
+The Python routines use rational operations and integer upper logs
+from \listfile{pair_certificate.py}, with the arctanh series through
+degree 15 and its geometric tail. The lower bounds reported above
+are rounded down to millionths.
+
+From the \href{https://github.com/HenryWu0728/math/tree/main/integral-pythagoras/dyadic}{\texttt{dyadic/} directory}, with Python 3.9 or later
+and a C++17 compiler supporting signed 128-bit integers, run the
+following with assertions enabled.
+\begin{quote}\small
+\begin{verbatim}
+python3 -B computations/uniform_cost.py
+clang++ -std=c++17 -O3 -Wall -Wextra -ftrapv \
+    computations/uniform_descent.cpp -o uniform_descent
+./uniform_descent
+python3 -B computations/uniform_average.py
+python3 -B computations/uniform_initial.py
+\end{verbatim}
+\end{quote}
+The program checks arithmetic right shift on signed integers.
+The supplementary package also includes a separate implementation
+of the finite checks.
+
+\section*{Scope and verification}
+\markright{Scope and references}
+The only input from the earlier working paper used for finiteness
+is its absolute root discriminant theorem. None of its provisional
+claims about tables is assumed here. The arguments give no uniform
+control of the least norm in an arbitrary inverse ideal class beyond
+the hypothesis of Theorem~\ref{thm:b}. In particular the unrestricted
+case of ramification at two is unresolved.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to the mathematical arguments,
+writing and code. Separate Codex instances reviewed the underlying
+proofs and independently checked the finite calculations. This working
+paper has not undergone human peer review or formal verification.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{BN} G. Binyamini and D. Novikov.
+\href{https://arxiv.org/abs/2009.02082}{The Yomdin--Gromov algebraic lemma revisited}.
+arXiv:2009.02082.
+\bibitem{D} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna.
+\href{https://doi.org/10.1007/s13163-026-00562-y}{Pythagoras numbers for infinite algebraic fields}.
+\emph{Rev. Mat. Complut.} (2026).
+\href{https://arxiv.org/abs/2502.11222}{arXiv:2502.11222}.
+\bibitem{EGHP} D. Eisenbud, M. Green, K. Hulek and S. Popescu.
+\href{https://arxiv.org/abs/math/0404517}{Small schemes and varieties of minimal degree}.
+arXiv:math/0404517.
+\bibitem{RD} Research project initiated by Z. Wu.
+\href{https://github.com/HenryWu0728/math/tree/4bd8941752cd516f8a72265b300cf2ec682f3baf/integral-pythagoras}{Integral Pythagoras numbers and root discriminants}.
+Working paper, 15 December 2026, Theorem A.
+\end{thebibliography}
+
+\end{document}

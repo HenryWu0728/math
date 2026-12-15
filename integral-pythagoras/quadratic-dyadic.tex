@@ -1,0 +1,1100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{booktabs,microtype,enumitem,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{teal}{HTML}{006666}
+\definecolor{mute}{HTML}{465B65}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Integral Pythagoras number three and quadratic completions over two},pdfauthor={Research project initiated by Zhuoheng Wu},
+  pdfsubject={On Question (5) of Daans, Gajovic, Man and Yatsyna},
+  pdfkeywords={totally real fields, sums of squares, Pythagoras number, root discriminant}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.7ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{mute}\small Pythagoras number three}
+\fancyhead[R]{\color{mute}\small\itshape\rightmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyfoot[L]{\color{mute}\footnotesize Working paper \enspace$\cdot$\enspace 16 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{ink}\thepage}}
+\setlist{nosep,leftmargin=1.7em}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\Q^{\mathrm{ab}}}\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\house}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathfrak b}
+\newcommand{\gm}{\operatorname{GM}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\LL}[1]{\left\langle #1 \right\rangle}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hh}{\operatorname{He}}
+\newcommand{\Th}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\listfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\subhead}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\EL}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Sg}{\mathcal G}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Integral Pythagoras number three and\\[4pt]
+ quadratic completions over two\par}
+ \vspace{10pt}
+ {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+ {\small Wuhan University\par}
+ \vspace{3pt}
+ {\small\color{mute} Working paper \enspace$\cdot$\enspace 16 December 2026}
+\end{center}
+
+\begin{abstract}
+Only finitely many totally real number fields, up to isomorphism,
+have integral Pythagoras number three and all their dyadic local
+degrees at most two. We allow a sufficiently small share of the
+total degree to come from larger completions. In particular, two
+may ramify at every place. We first show that concentration on
+ramified quadratic places forces a global copy of $\Q(\sqrt2)$ or
+$\Q(\sqrt3)$. We then test sums of four squares on a large set of
+short integers. A selection lemma turns pairwise tests with relatively
+few possible short outputs into local restrictions on the inputs.
+These restrictions force a lower bound for the trace that exceeds
+the available sum of squared lengths. The proof uses the root
+discriminant theorem of a preceding working paper and exact finite
+calculations.
+\end{abstract}
+
+\section{Statements and method}\label{intro}
+
+The Pythagoras number $P(R)$ of a commutative ring $R$ is the least
+$m$ such that every finite sum of squares in $R$ is a sum of $m$
+squares in $R$, allowing zeros. Set $P(R)=\infty$ if there is no such
+$m$. We work with finite totally real number fields $K$ of degree
+$n$, with full ring of integers $O=\sO_K$. For these rings
+$P(O)\ge3$ \cite[\S1]{D}. Daans, Gajovi\'c, Man and Yatsyna
+\cite[\S4, Question (5)]{D} ask whether infinitely many pairwise
+nonisomorphic $K$ satisfy $P(O)=3$.
+
+At a place $v\mid2$ write $e_v,f_v$ for the absolute ramification
+index and residue degree and $n_v=e_v f_v=[K_v:\Q_2]$. Thus
+$\sum_{v\mid2} n_v=n$. Our main result is a restricted negative answer.
+
+\begin{main}\label{main}
+There is an absolute $\eta>0$ such that only finitely many
+isomorphism classes of finite totally real number fields $K$ satisfy
+\[
+                 P(O)\le3,\qquad
+                 \sum_{\substack{v\mid2\\n_v>2}}n_v\le\eta n .
+\]
+\end{main}
+
+In particular this applies when every dyadic completion has degree
+at most two. The exceptional completions in Theorem~\ref{main} may
+have arbitrary ramification indices and residue degrees. The proof
+does not give a value of $\eta$ or an enumeration of the fields.
+The general question remains unresolved here.
+
+A separate paper \cite{U} treats unramified two in all residue
+degrees, with a further criterion involving the least norm in a
+dyadic ideal. Theorem~\ref{main} permits ramification at every
+place over two without any condition on the ideal class group.
+The only arithmetic input from our previous working papers needed
+here is the absolute root discriminant bound of \cite[Theorem A]{RD}
+for fields with $P(O)\le3$.
+
+\newpage
+\subsection{The global quadratic field}
+
+Write $H(x)=\Tr_{K/\Q}(x^2)/n$ and $L_d=\Q_2(\sqrt d)$.
+A first step is effective and does not require a discriminant bound.
+
+\begin{main}\label{concentration}
+Suppose $P(O)\le3$ and
+\[
+                  \frac{2}{n}\#\{v\mid2:e_v=2,\ f_v=1\}
+                     \ \ge\ \frac{49}{50}.
+\]
+Then $K$ contains exactly one of $\Q(\sqrt2)$ and $\Q(\sqrt3)$.
+Write $\Q(\sqrt d)$ for this field. Every $e_v$ is even, every
+dyadic completion of degree two is $L_d$, and
+\[
+ \{x\in O:H(x)\le3.001\}=
+ \begin{cases}
+ \{0,\pm1,\pm\sqrt2,\pm(1+\sqrt2),\pm(1-\sqrt2)\}&d=2,\\
+ \{0,\pm1,\pm\sqrt3\}&d=3.
+ \end{cases}
+\]
+\end{main}
+
+The fraction $49/50$ is a sufficient threshold for
+Theorem~\ref{concentration} only. It does not give $\eta=1/50$
+in Theorem~\ref{main}. In the argument for Theorem~\ref{main} the
+share of the exceptional places tends to zero.
+
+\subsection{Idea of the proof}
+
+A hypothetical sequence violating Theorem~\ref{main} has bounded
+root discriminant. The embedding lattice then contains exponentially
+many integers of bounded mean square. Let $R$ be the first squared
+radius of exponential growth for a suitable weighted trace.
+In a representation of $t^2+6+2\sqrt d$ by three squares, for $t$
+close to that threshold, one can fix the cheapest root on a large
+set. This leaves a binary equation. Its local solutions restrict the
+distribution of $t$ modulo small powers of two.
+
+A further test uses \emph{two} inputs in the same large set.
+Fixing an output in the new test need only give a sparse set of
+pairs. Section~\ref{pairs} shows how to preserve residue frequencies
+under this restriction. In the case $d=3$ the key observation is that
+three related inputs contain exactly one occurrence of a specified
+residue at each quadratic place. The pair test gives a lower bound
+for their joint cost incompatible with this count. In the case $d=2$
+the corresponding argument uses compatibility of residues modulo 16.
+
+\section{Two local minima and a trace test}\label{minima}
+
+We first reduce to the two quadratic fields in
+Theorem~\ref{concentration}. All finite comparisons below are
+detailed in Appendix~\ref{checks}.
+
+\subsection{Unramified quadratic places}
+
+\begin{lem}\label{unram}
+If $P(O)\le3$, there is no place above two of degree one and
+at most one unramified place above two of degree two.
+\end{lem}
+
+\begin{proof}
+The integer $7=2^2+1+1+1$ is not a sum of three squares modulo
+eight in $\Z_2$. For the unramified quadratic extension let
+$\omega^2+\omega+1=0$ in $\F_4$. If such a place exists, then for every $x\in O$,
+\begin{equation}\label{eq:goldtrace}
+ H(x)>1.756\quad\text{unless}\quad
+ x\in\{0,\pm1,\pm(1+\sqrt5)/2,\pm(1-\sqrt5)/2\}.
+\end{equation}
+This is the ten-polynomial trace test of Appendix~\ref{checks}.
+
+In the order $0,1,\omega,\omega^2$ the squares modulo four have
+coordinates $(0,0)$, $(1,0)$, $(0,1)$ and $(-1,-1)$ in the basis
+$1,\widetilde\omega^2$, where $\widetilde\omega$ is the Hensel
+lift satisfying the same quadratic. Choose $t$ of smallest $H$
+reducing outside $\F_2$. Such minima exist by surjectivity to the
+local quotient and discreteness in real embedding space. For input
+$\omega$ the only output triple of root residues in shortening
+$t^2+3$ is $\omega,\omega,\omega^2$, up to order. Frobenius gives
+the other case. Thus $H(t)+3\ge3H(t)$, forcing $\sqrt5\in K$
+by \eqref{eq:goldtrace}.
+
+If two such places exist, identify the residue fields so that
+$\phi=(1+\sqrt5)/2$ reduces to $\omega$ at both. Pick a minimizer
+$t$ for which the two residues differ by $\omega$, using the Chinese
+remainder theorem. The possible output triples for $t^2+2+\phi^2$ are
+\[
+\begin{array}{c|cccc}
+ t\bmod2&0&1&\omega&\omega^2\\ \hline
+ \text{roots}&(1,1,\omega)&(\omega,\omega,\omega^2)&
+ (0,\omega^2,\omega^2)&(0,0,1).
+\end{array}
+\]
+Under every matching of the two relevant triples, all residues
+differ and at least one difference is $\omega$. Each output lies
+outside $\Q(\sqrt5)$, and one costs at least $H(t)$. Thus
+$H(t)+7/2\ge H(t)+2\cdot1.756$, impossible.
+\end{proof}
+
+\subsection{A ramified quadratic place}
+
+The ramified quadratic completions have precisely the types
+$L_d$ for $d=2,6,10,14,3,7$. Indeed odd units in $\Z_2$ are
+squares exactly when they are 1 modulo eight. Sufficiency follows
+by correcting an odd root modulo $2^k$ by 0 or $2^{k-1}$ to
+solve modulo $2^{k+1}$ for $k\ge3$, obtaining a Cauchy sequence.
+The square class of 5 gives the unramified quadratic extension by
+the polynomial of $\phi$. For the six other nonsquare classes put
+$\pi=\sqrt d$. The uniformizer $\pi$ for even $d$, or $1+\pi$ for
+odd $d$, satisfies an Eisenstein quadratic, and the local integers
+have basis $1,\pi$. In the basis of 1 and the uniformizer the two
+terms have distinct valuation parities, which proves the assertion
+on integrality.
+
+\begin{lem}\label{oneplace}
+Suppose $P(O)\le3$ and $K_v=L_d$ at some dyadic place of the
+indicated ramified type. There is $x\in O$ with
+$x\equiv\pi\bmod2O_v$ and $H(x)\le2$ for even $d$, or $H(x)\le3$
+for odd $d$. In the even case, if there are at least $n/4$ prime
+ideals of norm 2, then $\sqrt2\in K$.
+\end{lem}
+
+\begin{proof}
+Choose $t$ of smallest $H$ in the local class $1+\pi$ modulo two.
+The squares of $0,1,\pi,1+\pi$ modulo four are
+$0,1,d,1+d+2\pi$. To represent $t^2+3\equiv d+2\pi$, exactly one
+output has class $1+\pi$. Three such outputs would give
+$3(1+d)\equiv d\bmod4$. The other two squares must sum to $-1$
+modulo four, giving root classes $\pi,1$ for even $d$ or
+$\pi,0$ for odd $d$. The root of class $1+\pi$ costs at least
+$H(t)$. A nonzero integer has $H\ge1$ by its norm. This proves
+the claimed bounds on the root $x$ of class $\pi$.
+
+For the last assertion write $m$ for the number of prime ideals of
+norm two. The seven-polynomial test in Appendix~\ref{checks} gives
+\[
+ H(x)>1.6544+1.014\,(2m/n)\log2
+\]
+unless one of its polynomials vanishes at $x^2$. This exceeds
+$2.005$ when $m\ge n/4$. But $x^2\equiv2\bmod4O_v$, and the only
+polynomial on the list vanishing at 2 modulo four is $X-2$.
+\end{proof}
+
+
+\subsection{Proof of Theorem~\ref{concentration}}
+
+For each row of the following table, assume that completions of
+the listed types contribute at least $49n/50$ to the total degree.
+The trace tests in Appendix~\ref{checks} leave these possibilities
+for the minimal polynomial of $x^2$ when $x\in O$ and $H(x)\le3.001$.
+The tests themselves require no bound on $P(O)$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Types & Possible polynomials\\
+\midrule
+$2$ & $X,\ X-1,\ X-2,\ X^2-6X+1$\\
+$3,7$ & $X,\ X-1,\ X-3,\ X^3-9X^2+20X-4$\\
+$3$ & $X,\ X-1,\ X-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If any even type occurs, Lemma~\ref{oneplace} forces $\sqrt2\in K$
+since $m\ge49n/100$. Every dyadic ramification index is then even.
+Every completion of degree two is $L_2$, giving the first row.
+The two roots of the quadratic are $(1\pm\sqrt2)^2$.
+
+Otherwise choose any ramified quadratic place. The lemma supplies
+$x$ with $H(x)\le3$ and $x^2\equiv3\bmod4O_v$. In the middle row
+only $X-3$ vanishes at 3 modulo four, since the cubic has value 2.
+Thus $\sqrt3\in K$. Again every dyadic ramification index is even,
+and the last row applies. In either case all the stated short
+elements occur by direct calculation. A quadratic completion could
+not contain both $L_2$ and $L_3$. This proves
+Theorem~\ref{concentration}.\hfill$\square$
+
+\section{The first radius of exponential growth}\label{threshold}
+
+Suppose Theorem~\ref{main} fails. Choose pairwise nonisomorphic
+fields $K$ with $P(O)\le3$ for which the fraction of the degree in
+places over two of local degree greater than two tends to zero.
+The root discriminant theorem \cite[Theorem A]{RD} gives
+$|\operatorname{disc}K|^{1/n}\le D_0$ for some absolute constant
+$D_0$. Hence $n\to\infty$ by Hermite--Minkowski. By Lemma~\ref{unram}
+the ramified quadratic places contribute $n-o(n)$ to the degree.
+By Theorem~\ref{concentration}, after passing to a subsequence
+there is a fixed $d\in\{2,3\}$ with $\pi=\sqrt d\in K$. Write
+$\Sg$ for the places with $K_v=L_d$, and put
+$\theta=2\#\Sg/n=1-o(1)$.
+
+\subsection{Two choices of trace}
+
+Put $J(x)=\Tr_{K/\Q}(\lambda x^2)/n$ and
+$c=6+2\pi$. Let $\gamma$ be the geometric mean of the real
+conjugates of $\lambda$ and $C=\Tr_{K/\Q}(\lambda c)/n$.
+We use the choices
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$d$ & $\lambda$ & $\gamma$ & $C$ & $c$ as three squares\\
+\midrule
+$2$ & $1$ & $1$ & $6$ & $1^2+\pi^2+(1+\pi)^2$\\
+$3$ & $1-\pi/3$ & $\sqrt{2/3}$ & $4$ & $1^2+1^2+(1+\pi)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases $J(1)=1$, and $J(x)\ge1$ for nonzero integers.
+For $d=3$, indeed $J(x)<1$ implies $H(x)<1/(1-1/\sqrt3)<3$,
+so Theorem~\ref{concentration} suffices. We extend $J$ to a
+squared norm on the real embedding space in the natural way.
+
+For $B_r=\{x\in O:J(x)\le r\}$ pass to a subsequence on which
+$n^{-1}\log|B_r|$ converges for every positive rational $r$. The
+rates are bounded for fixed $r$ by packing. Write $R$ for the
+infimum of the rational $r$ with positive limiting rate. It is
+finite. The embedding lattice has covolume at most $D_0^{n/2}$.
+By averaging over a fundamental domain, some translate of
+$[-\sqrt{D_0},\sqrt{D_0}]^n$ contains at least $2^n$ lattice points.
+Subtracting one gives as many integers with bounded $J$.
+Thus each fixed ball strictly above $R$ contains exponentially many
+integers, and each strictly below it has size $\exp(o(n))$.
+
+\subsection{Lists at the threshold}\label{lists}
+
+We shall work with lists of $N\to\infty$ distinct $t$ satisfying
+\begin{equation}\label{eq:list}
+    J(t)=R+o(1),\qquad |B_r|=N^{o(1)}
+                          \quad\text{for each fixed }0\le r<R .
+\end{equation}
+Take the balls $B_{R+\eps}$ with $\eps\downarrow0$ sufficiently
+slowly. For instance, at stage $m$ take $\eps=1/m$ and require
+size at least $m(1+|B_{\max(0,R-1/m)}|)^m$, possible for sufficiently
+large $n$. The lower bound for $R$ in Section~\ref{energy} can
+first be applied to each fixed ball above the threshold. By
+discarding the smaller ball we obtain the uniform convergence in
+\eqref{eq:list}.
+
+We can extract uniform limiting values for any fixed finite family of
+bounded real parameters on these lists. Take successively finer
+finite partitions of their ranges sufficiently slowly, retain a
+most frequent box and pass to a subsequence on which the centers
+converge. We need only retain at least $N^{1/2}$ entries in each
+such extraction. An integral coordinate whose limiting cost is
+strictly below $R$ can then be fixed across the list by pigeonhole.
+It may vary with the field. A fixed finite number of these
+restrictions preserves \eqref{eq:list} with the new list size.
+
+Choose the sign of $t$ to ensure $J(t+1)\le J(t)+1$, discarding
+repetitions. After extraction $-2\Tr(\lambda t)/n$ tends uniformly
+to some $q\in[0,1]$. Indeed $q>1$ would allow us to fix $t+1$.
+Thus $J(t+h)=R+h^2-hq+o(1)$ for $h=0,\pm1$.
+
+\section{Local collisions and the trace}\label{energy}
+
+At each $v\in\Sg$ choose the uniformizer $\varpi=\pi$ if $d=2$
+and $\varpi=1+\pi$ if $d=3$. Write $O_v$ for the local integers.
+For a probability distribution $\mu$ on $O_v$ put
+\[
+     I(\mu)=\sum_{j\ge1}\sum_{a\bmod\varpi^j}
+                            \mu(a+\varpi^j O_v)^2 .
+\]
+For a set $S$ of residues modulo $\varpi^l$, let $E(S)$ be the
+infimum of $I$ on distributions confined to those classes, capped
+at 4. Set $E(\varnothing)=4$. For prescribed empirical frequencies
+$p$ modulo $\varpi^l$ use $E(p)$ for the minimum with these masses,
+without the cap.
+
+Uniform independent subsequent digits give the minimizing tail by
+Cauchy--Schwarz. If $p_j$ denotes the vector of induced frequencies
+at depth $j$, then
+\begin{equation}\label{eq:freq}
+          E(p)=\sum_{j=1}^{l-1}\|p_j\|_2^2+2\|p_l\|_2^2 .
+\end{equation}
+For a support constraint the minimum is computed on the binary
+tree. An allowed leaf has coefficient 2 multiplying its mass
+squared, a forbidden leaf has coefficient $+\infty$. For two
+children with coefficients $a,b$, minimizing over the split of a
+mass gives the parent coefficient $1+(a^{-1}+b^{-1})^{-1}$.
+Omit the 1 at the root and apply the cap. The full set has value 1.
+
+\begin{lem}\label{variance}
+For any growing injective list of integers of bounded $J$, let
+$E_v$ be a bound obtained at each $v\in\Sg$ either from the support
+or from the empirical frequencies, with depths bounded uniformly.
+Let $\bar E$ be their arithmetic mean over $\Sg$. Then
+\[
+ \operatorname{mean} J\ \ge\ \calA(\bar E)-o(1),\qquad
+                     \calA(u)=\gamma\sqrt{\e}\,2^u .
+\]
+The same lower bound holds for the mean cost about the centroid.
+\end{lem}
+
+\begin{proof}
+For a list of length $m$, each collision probability at a finite
+level includes a diagonal contribution $1/m$. Take the first $k$
+levels with $k\ge l$. Their sum is at least $E_v-2^{l-k}$ by
+balancing the descendants of each depth-$l$ class. Removing the
+diagonal loses at most $k/m$ in the sum. For distinct entries,
+take norms of their differences and keep the contributions from
+$\Sg$ alone. Averaging over real embeddings and ordered distinct
+pairs gives a lower bound $(\theta\log2)\bar E/2-o(1)$ for the mean
+log distance, first letting $m$ tend to infinity and then $k$ tend
+to infinity. The divisor 2 comes from $\#\Sg/n=\theta/2$.
+
+At each embedding $\sigma$ rescale by $\sqrt{\sigma\lambda}$, adding
+$(\log\gamma)/2$ to the mean log distance. For $m$ real numbers of
+variance $V$, Schur's squared Vandermonde bound is
+\[
+       \prod_{i<j}(r_i-r_j)^2
+           \le \big(V/(m-1)\big)^{m(m-1)/2}\prod_{j=1}^m j^j .
+\]
+For completeness, after centering and scaling to variance $m-1$,
+the multiplier equations at a maximum give $P''-XP'+mP=0$ for the
+monic polynomial of the scaled roots. The resulting monic Hermite
+polynomials satisfy $P_m'=mP_{m-1}$ and
+$P_m=XP_{m-1}-(m-1)P_{m-2}$. Taking successive resultants gives the
+displayed product. Summing $j\log j$ now bounds the mean log
+distance by $\frac12\log V-\frac14+o(1)$ at each embedding.
+Jensen's inequality on the embeddings, followed by $\theta\to1$,
+gives the claim.
+\end{proof}
+
+In particular $R\ge\calA(1)$. At a place in $\Sg$ use $0,1,2,3$
+as labels for the classes of $0,1,\pi,1+\pi$ modulo two. Their
+squares modulo four are $0,1,d,1+d+2\pi$. In either case $c$
+is not binary, even modulo four. For each $h=0,1,-1$ choose
+\begin{equation}\label{eq:shift}
+             (t+h)^2+c=y_h^2+z_h^2+w_h^2
+\end{equation}
+in decreasing order of output cost $J$. The limiting total cost is
+$R+C+h^2-hq$. Pass to uniform limits of the individual costs as
+in Section~\ref{lists}.
+
+\subsection{The local comparisons}\label{local}
+
+Let $U_h(D)$ be the support of residues $t$ modulo 16 for which
+$(t+h)^2+D$ is a square modulo 16. Let $B_h(b)$ be the support for
+which $(t+h)^2+c-b$ is a sum of two squares modulo 16.
+Here $b,b'$ range over all local squares. The possible values
+$D=c-z^2-w^2$ lie in
+\[
+ \mathcal D=\{a+b\pi\bmod16:b\equiv0\bmod2,\quad
+                              (a,b)\not\equiv(0,0)\bmod4\}.
+\]
+Write $D,D',D''$ for arbitrary members of this set.
+The exact comparisons we need are as follows. Each cost threshold
+is a strict lower bound on $\calA(E(S))$ in the indicated case.
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+Support $S$ & $d$ & Minimum $E(S)$ & Cost threshold\\
+\midrule
+$U_0(D)$ & $2,3$ & $60/31$ & $6.3,\ 5$ resp.\\
+$U_0(D)\cap U_1(D')$ & $2,3$ & $11/4$ & $11,\ 8.5$ resp.\\
+$U_0(D)\cap B_1(0)$ & $2$ & $44/19$ & $8.1$\\
+$U_0(D)\cap U_1(D')\cap U_{-1}(D'')$ & $2$ & $66/23$ & $12$\\
+$U_0(c)$ & $2$ & $3$ & $13$\\
+$B_0(b)$ & $2$ & $326/267$ & $3.8$\\
+$B_0(b)\cap B_1(b')$ & $2$ & $222/163$ & $4.2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These use only the binary tree through depth eight since
+$(16)=(\varpi^8)$. Translation preserves the single-support bounds.
+A fixed $w_h$ gives the restriction $B_h(w_h^2)$. Fixing both
+$z_h,w_h$ gives $U_h(c-z_h^2-w_h^2)$. Thus each common lower bound
+on a support gives the corresponding threshold bound on $R$ by
+Lemma~\ref{variance}, even when the residues vary by place.
+
+
+\section{Excluding large radii}\label{large}
+
+We show that $R\le C$. Suppose $R>C$. At shift zero the two
+cheaper roots have limiting costs at most $(R+C)/2<R$, hence can
+be fixed. When $d=3$ the single square constraint gives $R>5$.
+Now the two cheaper roots can also be fixed at shift 1, so the
+paired square bound gives $R>8.5$. When $d=2$ either we can fix
+the two cheaper roots at shift 1, or the middle root has limiting
+cost at least $R$. In the latter case
+$\lim J(w_1)\le7-R<1$, giving $w_1=0$. In either case $R>8.1$
+by Section~\ref{local}.
+
+We could now use signed halves if all places belonged to $\Sg$.
+To accommodate the other places we work on translates of the
+integer lattice.
+
+\begin{lem}\label{trans}
+Suppose that, on a subsequence, a translate of the real ball
+$J\le T$ contains at least $\exp(an)$ integers for fixed $a>0$
+and $T$. Then $2R\le2T+C$.
+\end{lem}
+
+\begin{proof}
+Suppose $2T+C<2R$. Subtract one member of the set from every
+member to get a set $X$ of integers of bounded $H$, still contained
+in a translate of the ball. The mean $J$ on ordered differences
+equals twice the variance, at most $2T$. For any sufficiently
+small fixed $\eps>0$ a positive proportion of pairs $p,q\in X$
+have $J(p-q)\le2T+\eps$. Shorten
+\[
+                (p-q)^2+c=Y^2+Z^2+W^2 .
+\]
+The two cheaper roots $Z,W$ cost at most $(2T+C+\eps)/2<R$ each.
+Hence some fixed $Z,W$ occur on a set of pairs of relative size
+$\exp(-o(n))$. Put $D=c-Z^2-W^2\ne0$. For any fixed $m$ there
+are $m$ distinct $q_j$ with at least $\exp(an-o(n))$ common
+rows $p$ on which
+\[
+                      Y_j^2=(p-q_j)^2+D .
+\]
+Indeed the expected number of common rows for $m$ independent
+uniform columns is at least $|X|$ times the $m$-th power of the
+relative size by Jensen. Repetitions cost at most $\binom m2$ in
+this expectation.
+
+In $\overline K(P)$ the monic quadratics $(P-q_j)^2+D$ give
+distinct nontrivial square classes by their simple zero sets.
+Take $h$ independent classes among them spanning all the classes.
+Then $2^h\ge m+1$. The sum of their $h$ square roots generates the
+multiquadratic extension, since the independent sign changes give
+$2^h$ distinct sums. The product over the signs of the linear
+equations for this sum gives a geometrically irreducible plane
+equation over $K$ of total degree $2^h$. Indeed only even powers
+of the roots survive the product, and substituting the quadratics
+preserves the degree bound if each root has weight one.
+
+Each common row gives an integral point by taking the sum of the
+selected $Y_j$. Both coordinates have $H=O(m^2)$ with constants
+independent of $m$, by the uniform cost bound on the $Y_j$.
+Lemma~\ref{curve} in Appendix~\ref{curves} bounds the upper
+exponential rate by $O(\log(2+m)/m)$. There are only finitely
+many possible degrees for each fixed $m$. Choosing $m$ large gives
+a contradiction to the common lower rate $a$.
+\end{proof}
+
+\subsection{Halves in a fixed coset}
+
+For $t+h$ of class $0,1,2,3$, respectively, the possible unordered
+triples of root labels in \eqref{eq:shift}, written without commas,
+are
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$d$ & 0 & 1 & 2 & 3\\
+\midrule
+2 & $123$ & $003,223$ & $013$ & $001,122$\\
+3 & $113,223$ & $023$ & $013$ & $011,022$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular at each $v\in\Sg$ the sum of the roots modulo two
+is $(1+\pi)(t+h)$ for $d=2$ and $\pi(t+h)+1+\pi$ for $d=3$.
+
+For fixed small $\eps>0$ return to exponentially many $t$ of cost
+at most $R+\eps$ with $J(t+1)\le J(t)+1$. Since $R>C+1+\eps$,
+the four cheaper roots in the shortenings at $h=0,1$ can be fixed
+on a subset of positive exponential rate. At each $v\in\Sg$ the
+class of $y_0+y_1$ modulo two is now fixed by the preceding table.
+At the other dyadic places all simultaneous classes modulo two
+number only $2^{n(1-\theta)}=\exp(o(n))$. Thus the halves
+$(y_0\pm y_1)/2$ lie in $\exp(o(n))$ cosets of $O$.
+
+For each $t$ choose a sign with
+\begin{equation}\label{eq:halves}
+ J((y_0\pm y_1)/2)\le
+ \frac{2R+2\eps+2C+1-\sum_{h=0,1}(J(z_h)+J(w_h))}{4}.
+\end{equation}
+Each value for a fixed sign has at most two preimages. In fact
+$y_0^2=t^2+D_0,\ y_1^2=(t+1)^2+D_1$ for nonzero fixed
+$D_h=c-z_h^2-w_h^2$. If $y_0\pm y_1$ vanishes, subtracting the
+equations determines $t$. A fixed nonzero sum or difference makes
+$y_0$ affine in $t$, and $t^2+D_0$ is not a square polynomial.
+
+Fix a sign and coset with exponentially many distinct values.
+Subtract a coset representative. Applying Lemma~\ref{trans} to
+the resulting translated ball, dropping the subtracted costs
+in \eqref{eq:halves} and then letting $\eps$ tend to zero, gives
+$R\le2C+1/2$. This contradicts $R>8.5$ for $d=3$ and gives
+$R\le12.5$ for $d=2$.
+
+In the latter case neither pair $z_h,w_h$ can vanish simultaneously
+for sufficiently small $\eps$. Otherwise the support $U_h(c)$
+gives $R+\eps>13$ in the limit. Thus the sum subtracted in
+\eqref{eq:halves} is at least 2. Repeating the bound gives
+$R\le11.5$. But on the threshold lists the cheaper roots at all
+three shifts $0,1,-1$ can be fixed since $R>8.1$ and
+$J(t-1)\le R+2+o(1)$. The triple square bound gives $R>12$.
+This completes the proof that $R\le C$.
+
+\section{A selection lemma for pairs}\label{pairs}
+
+We will test sums of squares on ordered pairs. Their cheapest root
+will range over a list of size $N^{o(1)}$ on $N$ inputs.
+Simply fixing that root on the pairs need not give a complete
+rectangle. The following lemma lets us use each local restriction
+on a product of \emph{distributions}.
+
+\begin{lem}\label{select}
+Let $N\to\infty$. Each of $N$ indices carries a letter at each place
+of a finite set, with a fixed finite alphabet. The place set may vary.
+Color the ordered pairs of indices with $L=N^{o(1)}$ colors. At
+each place $v$ each color has a relation $G_v$ on the alphabet,
+and every pair with that color has its pair of letters in $G_v$.
+There is a sublist of growing size and a choice of color such that
+for the letter frequencies $p_v$ of the sublist
+\[
+               \operatorname{mean}_{v}
+               (p_v\otimes p_v)(G_v^{\,c})\longrightarrow0 .
+\]
+One sublist works simultaneously for any fixed number of such
+systems, with a separate color for each.
+\end{lem}
+
+\begin{proof}
+For each index $i$ let $F_i$ be the vector of indicators of the
+letters of all systems at all places. Use the inner product summing
+over letters and systems and averaging over places. Then
+$\|F_i\|^2=m$, the number of systems. For a set $I$ of indices
+write $p_I$ for its mean vector. Take $L$ the largest number of
+colors and choose $k\to\infty$ so slowly that
+$N^{1/(k+1)}>4(km+1)(L+1)$.
+
+For $0\le j\le k$ maximize $\|p_I\|^2$ over
+$|I|\ge N^{1-j/(k+1)}$, obtaining $M_j$. These numbers increase
+weakly and are at most $m$. Take $j<k$ with
+$M_{j+1}-M_j\le m/k$, a maximizer $I$ at $j$, and
+\[
+                C_0=\{i\in I:\langle F_i,p_I\rangle
+                                               \ge M_j-1/k\}.
+\]
+We have $|C_0|\ge |I|/(km+1)$ by averaging and the upper bound $m$.
+Every $B\subseteq C_0$ with $|B|\ge N^{1-(j+1)/(k+1)}$ satisfies
+\begin{equation}\label{eq:reg}
+                     \|p_B-p_I\|^2\le(m+2)/k .
+\end{equation}
+Indeed use $\|p_B\|^2\le M_{j+1}$ and the defining scalar inequality
+of $C_0$. This applies to $C_0$ itself.
+
+In one system take a most frequent color on $C_0\times C_0$.
+At least $|C_0|/(2L)$ rows have neighborhoods $B_i$ of this
+color of size at least $|C_0|/(2L)$, by counting pairs. Their
+set $T$ and every $B_i$ meet the size requirement of
+\eqref{eq:reg}. For each such row and each place the mass that
+$(p_{B_i})_v$ gives to letters incompatible with the row letter is
+zero. Replacing $p_{B_i}$ by $p_I$ costs $o(1)$ on average over
+places by \eqref{eq:reg} and Cauchy--Schwarz, since the alphabet
+is fixed. Averaging over $i\in T$ gives
+$\operatorname{mean}_v(p_{T,v}\otimes p_{I,v})(G_v^c)=o(1)$.
+By \eqref{eq:reg} we may replace both distributions by those on
+$C_0$ at another cost $o(1)$. The set $C_0$ works for all systems.
+\end{proof}
+
+\begin{cor}\label{cliques}
+For a fixed residue alphabet, a lower bound on $E$ for every
+distribution supported on a set $S$ with $S\times S\subseteq G_v$
+holds on average along the selected sublist up to $o(1)$. Any
+additional support conditions holding throughout the original
+list may be imposed in this comparison.
+\end{cor}
+\begin{proof}
+By Markov the incompatible mass tends uniformly to zero outside
+a vanishing proportion of places. Use compactness of the probability
+simplex and continuity of \eqref{eq:freq}. There are only finitely
+many possible relations and support conditions on a fixed alphabet.
+In a limit with zero incompatible mass the entire square of the
+support lies in the relation, including all diagonal pairs.
+\end{proof}
+
+
+\section{Finishing the two cases}\label{finish}
+
+We use \eqref{eq:list} and $R\le C$. In \eqref{eq:shift} a middle
+root with limiting cost below $R$ would allow us to fix that root
+and the cheapest one. The single square bound gives $R>C$, a
+contradiction. Hence
+\begin{equation}\label{eq:cheap}
+                   \lim J(w_h)\le C+h^2-hq-R .
+\end{equation}
+
+\subsection{The case of the square root of two}
+
+Here $R\ge2\sqrt{\e}>3.29$, so at shift zero $w_0$ can be fixed
+by \eqref{eq:cheap}. The first binary bound gives $R>3.8$,
+so $w_1$ can be fixed as well. The combined binary bound now
+gives $R>4.2$. For all ordered pairs of the retained inputs use
+\begin{equation}\label{eq:pair2}
+              (t_i+1)^2+t_j^2+3=Y^2+Z^2+W^2 ,
+\end{equation}
+choosing $W$ cheapest. The use of $P(O)\le3$ allows any finite
+sum of squares. Since $H(W)\le(2R+4)/3+o(1)<R$, there are
+$N^{o(1)}$ choices for $W$.
+
+Apply Lemma~\ref{select} with $W$ as the color and the residues
+of $t$ modulo 16 as letters. At each place in $\Sg$ the relation
+for that color is
+\[
+     G_b=\{(x,y):(x+1)^2+y^2+3-b\text{ is binary modulo }16\},
+                     \qquad b=W^2\bmod16 .
+\]
+The following exact minima over all local squares $b$ and all
+$S$ with $S\times S\subseteq G_b$ use the original support
+restriction $B_0(w_0^2)$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Additional restriction on $S$ & Minimum $E(S)$ & Cost threshold\\
+\midrule
+$S\subseteq B_0(a)$ for any local square $a$ & $21/13$ & $5$\\
+$S\subseteq B_0(0)$ & $117/62$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+See Appendix~\ref{checks} for the finite search. The first row,
+Corollary~\ref{cliques} and Lemma~\ref{variance} give $R>5$.
+Then $\lim H(w_0)\le6-R<1$, so $w_0=0$. The second row
+gives $R>6$, contradicting $R\le C$.
+
+\subsection{The case of the square root of three}
+
+Here $R\ge\calA(1)>2.69$. We may fix $w_0$ by
+\eqref{eq:cheap}. By the local table in Section~\ref{large},
+$t$ misses the class of $w_0$ modulo two at every place in $\Sg$.
+A distribution on at most three of the four classes has energy at
+least $6/5$, by the two levels of the tree. Thus
+$R\ge\calA(6/5)>3.09$, giving $\lim J(w_0)\le4-R<1$.
+Consequently $w_0=0$. Write $y=y_0,z=z_0$. In
+\begin{equation}\label{eq:triple}
+          t^2+c=y^2+z^2,\qquad J(t),J(y),J(z)\le4+o(1),
+\end{equation}
+all three entries have nonzero classes modulo two and exactly one
+has label 3 at each place in $\Sg$. Both assertions follow by
+reading the local table with a zero output. We can assume all
+three lists are injective. Otherwise an unbounded fiber for $y$
+or $z$ contradicts the single square bound by fixing that root and
+zero on the fiber. The bounded multiplicities allow greedy deletion
+of conflicts while retaining a positive proportion.
+
+For any one of these lists $x$, choose signs only inside the next
+test to ensure $J(\pm x_i+1)\le J(x_i)+1$. They preserve both
+labels and costs. For the variance estimate we always use the
+original injective lists. For each ordered pair shorten
+\begin{equation}\label{eq:pair3}
+                   (\pm x_i+1)^2+x_j^2+2=Y^2+Z^2+W^2 ,
+\end{equation}
+with $W$ cheapest. On the three letters $1,2,3$ the forbidden
+ordered pairs by the local label of $W$ are
+\[
+\begin{array}{c|cccc}
+ W&0&1&2&3\\\hline
+ \text{forbidden pairs}&(1,3)&(2,1)&(2,2),(3,3)&(2,3),(3,1).
+\end{array}
+\]
+Indeed subtract $W^2$ and exclude $2+2\pi$ modulo four, the
+missing sum of two squares with even coefficient of $\pi$.
+Thus every compatible support misses a letter.
+
+For a distribution $(a,b,s)$ on $1,2,3$ we have
+\begin{equation}\label{eq:abc}
+          E=(a+b)^2+s^2+2(a^2+b^2+s^2).
+\end{equation}
+The first digit groups 1 and 2 together, and the second digit
+separates all letters. If $s=0$ then $E\ge2$. If $ab=0$ then
+$E=3(s^2+(1-s)^2)\ge3/2$.
+
+First apply \eqref{eq:pair3} to $t$ only. The bound for $W$ is
+$(2R+3)/3+o(1)<R$, so $W$ is a color with $N^{o(1)}$ choices.
+Corollary~\ref{cliques} gives $R\ge\calA(3/2)>3.8$. Return to
+the original list of \eqref{eq:triple} with its growth property.
+For each of $t,y,z$ the cheapest root in \eqref{eq:pair3} costs
+at most $11/3+o(1)<R$. We can now apply Lemma~\ref{select}
+jointly to the three systems.
+
+At each place the three frequencies $s$ of label 3 add to one.
+When each system misses a letter, the three energies sum to at
+least 5. If one $s$ is zero use $2+3/2+3/2$. Otherwise use
+convexity of $3(s^2+(1-s)^2)$ and the mean $1/3$.
+This lower bound holds on average with an $o(1)$ error by the
+same compactness argument as in Corollary~\ref{cliques}, applied
+to the three distributions jointly with their sum constraint.
+Lemma~\ref{variance} applied to the three lists and Jensen's
+inequality therefore give
+\[
+   12+o(1)\ \ge\ \operatorname{mean}(J(t)+J(y)+J(z))
+                           \ \ge\ 3\calA(5/3)-o(1) .
+\]
+But $\calA(5/3)>4$, a contradiction. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\appendix
+\section{An integral point estimate}\label{curves}
+
+We give the plane curve argument used in Lemma~\ref{trans} to
+make the dependence on the degree explicit. This is the integral
+case of the determinant estimate in \cite[Appendix A]{U}.
+
+\begin{lem}\label{curve}
+Let $K$ vary through totally real number fields of degree
+$n\to\infty$. On a geometrically irreducible affine plane curve
+over $K$ of fixed degree $D$, let $M$ count integral pairs with
+both coordinates of $H$ at most a fixed $B$. Then
+\[
+      \limsup \frac{\log(1+M)}n\le\frac{2\log(1+2B)}D .
+\]
+The curves can vary with $K$.
+\end{lem}
+
+\begin{proof}
+Suppose a rate larger than the stated bound occurs. Choose $\xi$
+strictly between them and work on a subsequence of rate bounded
+away from $\xi$ on the upper side. For sufficiently large fixed $l\ge D$ choose
+$m=D(l-D+1)$ monomials of degree at most $l$ independent on the
+curve. This is possible by counting monomials and subtracting the
+dimension of multiples of its defining polynomial.
+
+At least $3n/4$ real embeddings of each point lie in a fixed large
+square by Markov. At each embedding the curve inside the square
+has a cover by at most $C_0$ charts with derivatives bounded through
+order $m$, depending only on $B,D,l$, by the Yomdin--Gromov
+lemma \cite[Theorem 1]{BN}. Subdivide each parameter interval into
+$k$ parts. On a single resulting cell the evaluation determinant
+on any $m$ points has log absolute value at most
+\[
+                   O_{B,D,l}(1)-\tfrac12m(m-1)\log k .
+\]
+Indeed Taylor expand the vector of monomial values at the
+midpoint through order $m-2$. Terms of lower order repeated
+in two rows have zero determinant, and each remainder is
+$O(k^{-(m-1)})$.
+
+Choose $q=\lfloor n\xi/\log(2C_0 k)\rfloor\le n/4$ for large
+fixed $k$. Sampling without replacement gives $q$ embeddings
+where a fraction at least $2^{-q}$ of the points lie in the square
+simultaneously. Retaining one cell per selected embedding leaves
+at least $M\exp(-\xi n)$ points. For large $n$ some $m$ of them
+give a nonzero determinant. Otherwise a linear combination of the
+monomials vanishes on all retained points without vanishing on
+the curve, contrary to B\'ezout.
+
+At the other embeddings bound the determinant by
+$m!\prod_i\max(1,\|x_i\|_\infty)^l$, with $x_i$ the real point
+in row $i$. Each $\log^+\|x_i\|_\infty$ has embedding mean at
+most $\tfrac12\log(1+2B)$ by Jensen. A nonzero integral determinant
+has nonnegative mean log absolute value. First letting $n$ and
+then $k$ tend to infinity with $l$ fixed gives
+\[
+       \tfrac12 m(m-1)\xi
+                   \le\log m!+\tfrac12 ml\log(1+2B).
+\]
+As $l\to\infty$ the upper bound on $\xi$ tends to
+$\log(1+2B)/D$, a contradiction.
+\end{proof}
+
+
+\section{Exact finite comparisons}\label{checks}
+
+We describe the finite inputs and how to verify their coverage.
+All decimals in the paper are rational numbers. Integer lists of
+polynomials, coefficients and nodes in the source package are part
+of the certificates. Running \listfile{python3 -B verify.py}
+from the \href{https://github.com/HenryWu0728/math/tree/main/integral-pythagoras/quadratic}{\texttt{quadratic/} directory} uses only the Python standard library.
+Assertions must be enabled. No sample of number fields is used.
+
+\subsection{Real trace inequalities}
+
+For monic polynomials $P$ with positive rational weights $c_P$ use
+\[
+             g(r)=r-\sum_P c_P\log|P(r)|,\qquad r\ge0 .
+\]
+At a point of definition, $g$ is strictly convex between consecutive
+poles once all roots of the polynomials are real. The data below
+use four lists, with polynomials written in descending order
+of coefficients. The first two weight denominators are 1000, the
+last two are $10^5$. In the table $T$ is the endpoint for the
+tangent checks. Each node has $g$ greater than the entry in the
+next column and $|g'|$ less than the indicated bound.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+List & Nodes & $T$ & At nodes & Slope bound & Global lower bound\\
+\midrule
+Unramified quadratic &24&6&1.762&$10^{-3}$&1.756\\
+Norm two &10&6&1.655&$10^{-4}$&1.6544\\
+Even &13&18&0.8858&$2\cdot10^{-6}$&0.885764\\
+Odd &58&18&0.8603&$2\cdot10^{-6}$&0.860264\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each product has a zero at 0 and changes sign between successive
+nodes. The degree equals the node count, so these exhaust the
+roots and account for one node in every interval. The tangent
+loss up to $T$ is bounded by $T$ times the slope bound, and
+$g'(T)>0$ controls the tail. To evaluate logs the routine
+\listfile{pair_certificate.py} reduces the argument to $[1,2]$
+using powers of two. For $s=(r-1)/(r+1)\in[0,1/3]$ use
+$2\sum_{j=0}^7s^{2j+1}/(2j+1)$, bounding the tail by
+$18/(8\cdot17\cdot3^{17})$. The routine uses outward rounding
+with denominator $2^{44}$, accounting for the sign of the
+exponent in the power of two.
+
+For $x\in O$ with no $P(x^2)$ vanishing, averaging $g$ gives
+\begin{equation}\label{eq:trace}
+ H(x)>\text{global lower bound}+
+           \sum_P c_P\,\frac{\log|\Nm_{K/\Q}(P(x^2))|}{n}.
+\end{equation}
+All norm terms are nonnegative.
+
+\subhead{Unramified quadratic.}
+Use the ten polynomials in \listfile{four_trace.py}.
+The last five have no root modulo two over $\F_4$ by direct
+evaluation. The first five are
+$X,X-1,X-2,X^2-3X+1,X^2-4X+2$.
+A square root of 2 would contradict unramifiedness at the given
+place, so the third and fifth do not occur. The fourth gives
+exactly the squares of the two golden roots. This proves
+\eqref{eq:goldtrace}.
+
+\subhead{Norm two.}
+Use \listfile{ramified_trace.py}, with polynomials and weights
+in the order
+\[
+ \begin{array}{c|rrrrrrr}
+ P&X&X-1&X-2&X-3&X^2-4X+1&X^2-4X+2&X^2-3X+1\\ \hline
+ 1000c_P&755&803&235&73&139&24&119 .
+ \end{array}
+\]
+At each prime $\frp$ of norm two the index $e_v$ is at least two
+by Lemma~\ref{unram}. Then $x^2\equiv0$ or $1\bmod\frp^2$,
+by expanding at either digit. Every polynomial with even value
+at the digit contributes valuation at least two. Their weights
+sum to 1.014 and 1.015 at 0 and 1. This proves the estimate of
+Lemma~\ref{oneplace} by \eqref{eq:trace}.
+
+\subsection{The two concentration tests}
+
+Use the lists \listfile{EVEN} and \listfile{ODD} of
+\listfile{quadratic_concentration.py} for types $\{2\}$ and
+$\{3,7\}$ respectively, using the latter also for $\{3\}$.
+For each type on the indicated list the local valuation with
+$v_2(2)=1$ satisfies, for $y\in O_{L_d}$,
+\[
+            \sum_P c_P\min(5,v_2(P(y^2)))\ \ge\
+            \begin{cases}
+                    3.22244 &\text{even},\\
+                    3.152115 &\text{odd}.
+            \end{cases}
+\]
+Write $y=a+b\sqrt d$. Representatives $0\le a,b<16$ suffice
+since $y^2\bmod32$ is fixed by $y\bmod16$. For
+$P(y^2)=u+v\sqrt d$ the number of $1\le j\le10$ with
+$2^j\mid u^2-dv^2$ is twice the truncated valuation, by the
+local norm. Thus the two tests use 256 cases per type.
+At each such place the normalized valuation has weight $2/n$
+in \eqref{eq:trace}. Consequently the lower bound on $H$ away
+from the zeros exceeds $3.001$ in both cases, since
+\[
+ \begin{split}
+   0.885764+(49/50)\cdot0.69314\cdot3.22244&>3.001,\\
+   0.860264+(49/50)\cdot0.69314\cdot3.152115&>3.001
+ \end{split}
+\]
+and $\log2>0.69314$.
+
+We detail the handling of zeros, since they are essential to
+Theorem~\ref{concentration}. Each polynomial $P$ of these lists
+is irreducible over $\Q$ by reduction at one of $2,3,5,7$,
+testing all monic factors of degree at most half the degree.
+If $P(x^2)=0$, then $H(x)$ is minus the second coefficient
+divided by the degree. Discard values above 3.001.
+The field $E=\Q(x^2)$ has degree at most four, so every dyadic
+place of $E$ contributes at least $n/4$ in local degrees after
+extension to $K$. Indeed its local degree is multiplied by $[K:E]$
+when summed over all extensions. Thus each such place has an
+extension of a type on the designated list. Each irreducible
+factor of $P$ over $\Q_2$ must have a root $(a+b\sqrt d)^2$
+in one of these types with $a,b\in\Z_2$. Hence the factor is one of
+\[
+ X-a^2,\qquad X-db^2,\qquad
+ X^2-2(a^2+db^2)X+(a^2-db^2)^2 .
+\]
+Indeed the linear case requires $2ab=0$. Enumerate these factors
+modulo 16, allowing the type to change between factors, and take
+all products of total degree at most four. The surviving
+polynomials are exactly those tabulated in Section~\ref{minima}.
+
+\subsection{Local supports and pairs}\label{supportchecks}
+
+The computations \listfile{split_sqrt2.py},
+\listfile{split_sqrt3.py} and \listfile{quadratic_density.py}
+use all 256 words of eight uniformizer digits. The ring operations
+are performed modulo 16 in the basis $1,\pi$. For each shift
+they form the supports of the square or binary test in
+Section~\ref{local}. Their intersections are evaluated by the
+tree formula of Section~\ref{energy}. Equal supports may be merged,
+since every subsequent operation uses only the set of words.
+The checks for the type 2 argument in this paper use only the
+single and paired support calculations from \listfile{split_sqrt2.py}
+and the three shifts in \listfile{quadratic_density.py}.
+The source of the former retains additional tests for a separate
+proof of that case.
+
+The calculation in \listfile{quadratic_pair.py} uses all 24
+squares $b$ modulo 16 for \eqref{eq:pair2}. Both $x^2$ and
+$(x+1)^2$ modulo 16 depend only on $x$ modulo eight.
+Use the resulting 64 vertices. Discard vertices incompatible
+with themselves and join two vertices when compatible in both
+orders. We need only consider cliques, since every square of
+a support must lie in $G_b$. Vertices with identical closed
+neighborhoods can be grouped. A clique using one such vertex
+may include the entire group. For a vertex adjacent to every
+other one, include it and recurse on the rest. Otherwise take
+the union of two families, omitting the vertex or including it
+and recursing on its neighbors. The resulting family contains
+a superset of every clique. Restore all lifts modulo 16 and
+intersect with $B_0(a)$ for each allowed $a$. Enlarging support
+can only decrease the minimum energy, so this procedure verifies
+both bounds of Section~\ref{finish}.
+
+For the cost comparisons use
+$\sqrt\e\,2^u>\sum_{j=0}^{12}(1/2+0.693u)^j/j!$ for $u>0$.
+In type 3 multiply by $\gamma=\sqrt{2/3}$, or square and clear
+denominators. The remaining comparisons at $u=1,6/5,3/2,5/3$
+follow from $\e>2.718$ by raising to integer powers.
+
+\section*{Scope and verification}
+\markright{Scope and references}
+
+Theorem~\ref{main} implies that any infinite sequence of pairwise
+nonisomorphic totally real number fields with $P(O)\le3$ must
+eventually have a uniform positive share of its degree in dyadic
+completions of local degree greater than two. The argument gives
+no classification of fields with such a share. The source package
+contains the exact certificates and independent arithmetic checks.
+The root discriminant bound enters through the initial supply of
+short integers and through the passage to unbounded degrees.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to the arguments, writing
+and code. Separate Codex instances reviewed the underlying proofs
+and carried out independent calculations. This working paper has
+not undergone human peer review or formal verification.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{BN} G. Binyamini and D. Novikov.
+\href{https://arxiv.org/abs/2009.02082}{The Yomdin--Gromov algebraic lemma revisited}.
+arXiv:2009.02082.
+\bibitem{D} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna.
+\href{https://doi.org/10.1007/s13163-026-00562-y}{Pythagoras numbers for infinite algebraic fields}.
+\emph{Rev. Mat. Complut.} (2026).
+\href{https://arxiv.org/abs/2502.11222}{arXiv:2502.11222}.
+\bibitem{RD} Research project initiated by Z. Wu.
+\href{https://github.com/HenryWu0728/math/tree/4bd8941752cd516f8a72265b300cf2ec682f3baf/integral-pythagoras}{Integral Pythagoras numbers and root discriminants}.
+Working paper, 15 December 2026, Theorem A.
+\bibitem{U} Research project initiated by Z. Wu.
+\href{https://github.com/HenryWu0728/math/blob/main/integral-pythagoras/dyadic-finiteness.pdf}{Finiteness for integral Pythagoras number three at unramified two}.
+Working paper, 15 December 2026.
+\end{thebibliography}
+\end{document}
