@@ -1,0 +1,974 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{microtype,enumitem,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12344A}
+\definecolor{teal}{HTML}{006666}
+\definecolor{mute}{HTML}{465B65}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Integral Pythagoras numbers and root discriminants},pdfauthor={Research project initiated by Zhuoheng Wu},
+  pdfsubject={On Questions (3) and (5) of Daans, Gajovic, Man and Yatsyna},
+  pdfkeywords={totally real fields, sums of squares, Pythagoras number, root discriminant}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{.7ex}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{mute}\small Integral Pythagoras numbers}
+\fancyhead[R]{\color{mute}\small\itshape\rightmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyfoot[L]{\color{mute}\footnotesize Working paper \enspace$\cdot$\enspace 15 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{ink}\thepage}}
+\setlist{nosep,leftmargin=1.7em}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\ab}{\Q^{\mathrm{ab}}}\newcommand{\ovQ}{\overline{\Q}}
+\newcommand{\sO}{\mathcal O}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\house}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\tor}{\mathbb T}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Integral Pythagoras numbers\\[3pt]
+  and root discriminants\par}
+  \vspace{7pt}
+  {\large On two questions of Daans, Gajovi\'c, Man and Yatsyna\par}
+  \vspace{10pt}
+  {\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
+  {\small Wuhan University\par}
+  \vspace{3pt}
+  {\small\color{mute} Working paper \enspace$\cdot$\enspace 15 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove that a totally real number field in which every sum of integral
+squares is a sum of three integral squares has absolutely bounded root
+discriminant. The bound is independent of the degree. It implies
+finiteness at bounded degree over a subfield whose normal closure
+is solvable of bounded derived length. The proof uses Fourier analysis
+on the lattice of integers to produce an index-two subfield whenever
+the root discriminant is large. A relative height estimate rules out
+this subfield. For infinite totally real algebraic extensions we prove
+that finite degree over the maximal abelian subfield forces infinite
+integral Pythagoras number. The general finiteness question for number
+fields remains open.
+\end{abstract}
+
+\section{Two questions about integral squares}\label{intro}
+For a ring $R$ let $\Sigma R^2$ be the set of finite sums of squares in
+$R$. Write $P(R)$ for the supremum, over this set, of the least number
+of squares required, with zero of length zero. We use the full ring of
+integers $\sO_K$ of an algebraic extension $K/\Q$. A number field has
+finite degree. All algebraic extensions of $\Q$ are taken in a fixed algebraic closure.
+
+Daans, Gajovi\'c, Man and Yatsyna \cite[\S4(5)]{D} ask whether infinitely
+many pairwise non-isomorphic totally real number fields $K$ have
+$P(\sO_K)=3$. The value three occurs, for example, in $\Q(\sqrt2)$
+\cite[\S1]{D}. The real cubic field of conductor seven requires
+four squares \cite{Kras}. The condition $P(\sO_K)\le3$ asks precisely
+that every sum of \emph{four} integral squares can be shortened to
+three, since the operation can be repeated. It imposes no representation
+requirement outside $\Sigma\sO_K^2$.
+
+For a number field $K$ write $n=[K:\Q]$ and
+$\rd(K)=|\operatorname{disc}K|^{1/n}$.
+\begin{main}\label{main}
+There is an absolute constant $D_0$ such that every totally real number
+field $K$ satisfies
+\[
+               P(\sO_K)\le3 \quad\Longrightarrow\quad \rd(K)\le D_0 .
+\]
+\end{main}
+\begin{main}\label{solv}
+Fix an integer $h\ge0$. As $K$ ranges over the totally real number
+fields with $P(\sO_K)\le3$, the subfields $E\subseteq K$ whose normal
+closures over $\Q$ are solvable of derived length at most $h$ form a
+finite set. For each fixed $d\ge1$ only finitely many such $K$ have
+$[K:E]\le d$ for some such $E$.
+\end{main}
+
+In particular take $E=K$, or take $h=1$ and $E=K\cap\ab$. The conclusions
+apply also to nonnormal fields. Theorem~\ref{main} is qualitative.
+An infinite family in Question~(5) would have degrees tending to infinity
+by Hermite--Minkowski. There are indeed totally real towers of bounded
+root discriminant \cite[\S3.3.3]{HM}. The issue is whether the
+three-square condition can persist in any infinite family.
+
+For completeness, every totally real number field has $P(\sO_K)\ge3$.
+By Chebotarev applied to complex conjugation in the compositum of its
+totally real normal closure with $\Q(i)$, some prime $p\equiv3\bmod4$
+splits completely in $K$. It is a sum of four integer squares by
+Lagrange. At a place over $p$, a binary representation would force
+both entries to be divisible by $p$, contrary to valuation one.
+
+\subsection{Infinite extensions}
+The same authors ask in \cite[\S4(3)]{D} whether an infinite real
+cyclotomic field can have finite integral Pythagoras number. They treat
+certain multiquadratic and cyclotomic extensions in
+\cite[Theorems 1.1 and 1.2]{D}. We obtain the following general result.
+\begin{main}\label{infinite}
+Let $L/\Q$ be totally real of infinite degree. Then $P(\sO_L)=\infty$
+if either of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The algebraic integers in $L$ of bounded absolute logarithmic
+Weil height form a finite set for every height bound.
+\item $[L:L\cap\ab]<\infty$.
+\end{enumerate}
+\end{main}
+Part (ii) gives a negative answer to Question~(3) for every infinite
+totally real subfield of $\ab$. It includes the conjecture on infinite
+real multiquadratic fields in \cite[\S4]{D}. Without extra hypotheses,
+infinite totally real fields with $P(\sO_L)=3$ exist
+\cite[Proposition 2.1]{D}. A representation in an infinite union need
+not occur in the number field containing its target.
+
+Part (i) follows in Section~\ref{gap} from the same relative estimate
+that finishes Theorem~\ref{main}. The proof of (ii) is given in
+Part~I of the supplement. It compares a lower bound obtained by branching
+representations modulo four with an upper bound for a theta series in
+abelian extensions. Section~\ref{small} describes an additional
+restriction on the number fields left by Theorem~\ref{main}.
+
+\subsection{Outline of the root discriminant argument}
+Suppose there is a sequence of totally real number fields
+with $P(\sO_K)\le3$ and $D=\rd(K)\to\infty$.
+We use asymptotics at scale $N=n\log D$. Thus errors $O(n)$ are $o(N)$
+even for sequences with unbounded degree. Put
+\[
+       L=\sO_K\subset\R^n,\qquad M=L^*,\qquad \det L=D^{n/2}
+\]
+in the real embeddings with the ordinary unnormalized Euclidean norm.
+The dual $M$ is the codifferent. We use $\det$ for covolume in the real
+span, equal to 1 in rank zero. Real vector products and positive diagonal
+weights act coordinatewise.
+
+By Shapira--Weiss we can weight $L$ so that all sublattices satisfy a
+sharp determinant lower bound. We count squares at scale $R=D^a$ with
+$a$ just below 1 and put $b=a-1/2$. Ternary shortening bounds the number of
+sums of any fixed number of products by $\exp(3bN+o(N))$ for inputs in
+a suitable ball. Fourier inversion gives a set of frequencies of measure
+at least $\exp(-3bN-o(N))$ with large Fourier coefficients.
+
+At each such frequency a lattice of pairs has a dense part of rank close
+to $n$. If it lies on a $K$-line, the possible frequencies have measure
+at most $\exp((-2a+1/2+o_{a\to1}(1))N+O(n))$. We keep the loss smaller
+than the gap $2a-1/2-3b=1-a$. Otherwise the determinants of pairs have
+large rational rank. Testing against one short
+pair gives a large sublattice of small covolume in the \emph{unweighted}
+codifferent. This forces almost half the ranks of $L$ to occur at each
+of the extreme normalized slopes. A similar estimate on multiplication
+then produces a quadratic extension $K/E$ with $\log\rd(E)=o(\log D)$.
+We rule it out by a small obstruction to binary representation over $E$
+and a relative height estimate reproved in Section~\ref{gap}.
+
+A key geometric input is the covering-radius bound of Regev and
+Stephens-Davidowitz \cite{RS} combined with the slicing theorem of
+Klartag and Lehec \cite{KL}. In particular every class modulo twice an
+initial lattice admits a short representative at the scale of its last
+filtration value. The multiplicity version of Schwartz--Zippel
+\cite{DKSS} turns rank estimates on these representatives into a rank
+estimate over $\Q$.
+
+\section{Euclidean lattices}\label{lattices}
+For a full lattice $A$ in its real span, write
+$\lambda_1(A)\le\cdots\le\lambda_{\rk A}(A)$ for its Harder--Narasimhan
+values. Our convention takes the \emph{log covolume per rank} of each
+successive semistable quotient with the quotient metric, with multiplicity
+its rank. These are the negatives of the usual Arakelov slopes. A lattice
+is semistable if every nonzero sublattice has log covolume per rank at
+least that of the whole lattice. We call a unimodular semistable lattice
+stable following \cite{SW}. Denote the saturated initial lattice with
+values at most $t$ by $A_{\le t}$.
+
+\begin{lem}\label{filtration}
+The following facts hold for Euclidean lattices.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The values sum to $\log\det A$. Every rank-$j$ sublattice has log
+covolume at least $\sum_{i\le j}\lambda_i(A)$, with equality at each break
+for the associated initial lattice. Duality negates and reverses the values.
+\item A rank-$s$ orthogonal lattice quotient has log covolume at most
+the sum of the last $s$ values. The quotient by $A_{\le t}$ has only
+values greater than $t$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (i) choose the largest-rank sublattice of minimum log covolume per
+rank and repeat on the orthogonal projection to its complement. Minima
+exist by discreteness of the exterior powers, and the chosen lattices are
+saturated. Adjoining lifts of the next lattice shows the successive
+values strictly increase. For any test sublattice intersect it with the
+successive initial spaces and project to their quotients. Covolumes can
+only decrease relative to the quotient metrics of the test sublattice.
+Multiplying the bounds from semistability proves (i)'s inequality.
+Equality at a strict break forces the corresponding rational span,
+which also gives uniqueness. A saturated sublattice and its orthogonal
+quotient have covolumes multiplying to that of the ambient lattice.
+Duality exchanges them with the dual quotient and dual sublattice, so
+it preserves semistability and reverses the filtration with opposite signs.
+
+Taking the dual sublattice of a quotient gives the first claim in
+(ii). Its second claim follows from the construction.
+\end{proof}
+
+\begin{lem}\label{covering}
+There is an absolute $C$ such that a rank-$d$ lattice $A$ with all values
+at most $t$ has Euclidean covering radius at most $C\sqrt d\,e^t$ in
+its span. In particular every class modulo $2A$ has a representative
+of length at most $2C\sqrt d\,e^t$.
+\end{lem}
+\begin{proof}
+A stable rank-$j$ lattice has covering radius at most $\sqrt{3j}\,L_j$
+by Regev and Stephens-Davidowitz \cite[Theorem~6.7]{RS}. Here $L_j$ is
+the supremum of the isotropic constant over centrally symmetric convex
+bodies in dimensions at most $j$, bounded absolutely by Klartag and Lehec
+\cite[Theorem~1.2]{KL}. Each semistable piece of value $u$ is $e^u$ times
+a stable lattice in its own metric. For a saturated sublattice, the
+squared covering radius of the whole lattice is at most the sum of those
+of the sublattice and the orthogonal quotient. Indeed round first in
+the quotient, then along the sublattice. Summing over pieces proves the
+bound and applying it to $2A$ gives the representatives.
+\end{proof}
+
+For $s>0$ write $\rho_s(A)=\sum_{x\in A}\exp(-\pi\|x\|^2/s^2)$, also
+using this notation for translates. Poisson summation gives
+\[
+      \rho_s(A)=\frac{s^{\rk A}}{\det A}\rho_{1/s}(A^*),\qquad
+      \rho_s(A+x)\le\rho_s(A).
+\]
+
+\begin{lem}\label{mass}
+For $A$ of rank $d$ one has
+\[
+  0\le\log\rho_1(A)-\sum_{i=1}^d\max(0,-\lambda_i(A))\le C_0d
+\]
+for an absolute $C_0$.
+\end{lem}
+\begin{proof}
+The sum equals $-\log\det B$ for an initial lattice $B$ of minimum
+covolume among all sublattices by Lemma~\ref{filtration}. Poisson on $B$
+gives the lower bound. First suppose all values of $A$ are nonnegative.
+Every point $x$ of the Voronoi cell of $A^*$ has norm at most $C\sqrt d$
+by Lemma~\ref{covering}. Pairing opposite vectors shows
+\[
+       \rho_1(A^*+x)\ge e^{-\pi\|x\|^2}\rho_1(A^*)
+                         \ge e^{-\pi C^2d}\rho_1(A^*) .
+\]
+The average of the left side over that cell is $1/\det A^*=\det A$.
+Poisson gives $\rho_1(A)\le e^{\pi C^2d}$. In general $B^*$ and $A/B$
+both have nonnegative values. Summing over fibers of the projection
+and applying Poisson on $B$ gives
+$\rho_1(A)\le \rho_1(B)\rho_1(A/B)\le e^{\pi C^2d}/\det B$.
+\end{proof}
+
+\begin{lem}\label{image}
+Let $f$ be a rank-$s$ lattice homomorphism on $A$ with $s>0$. If all
+values of $A$ are at most $t$, the image lattice satisfies
+\[
+        (\det f(A))^{1/s}\le e^t\|f\|_{\mathrm{HS}}/\sqrt s ,
+\]
+where the norm on the right is the Hilbert--Schmidt norm on the real
+spans.
+\end{lem}
+\begin{proof}
+The quotient by the kernel has determinant at most $e^{st}$ by
+Lemma~\ref{filtration}. Its volume factor under $f$ is the product of
+the $s$ positive singular values. Apply AM--GM to their squares.
+\end{proof}
+
+A rank-$j$ lattice of minimum length $h$ has
+$\det\ge(h/\sqrt j)^j$ by Minkowski's theorem on a cube in orthonormal
+coordinates of its span. Each nonzero vector of $M$ has norm at least
+$\sqrt n/D$ by the fractional ideal norm and AM--GM. Together with
+integrality of trace Gram determinants for $L$ and duality, this gives
+\begin{equation}\label{range}
+    0\le\lambda_i(L)\le\log D,\qquad
+    \sum_i\lambda_i(L)=\tfrac12 n\log D .
+\end{equation}
+\section{Short sums and large Fourier coefficients}\label{fourier}
+Choose a determinant-one positive diagonal $w$ such that $wL/\sqrt D$
+is stable. Theorem~1.1 of Shapira and Weiss \cite{SW} gives such a
+lattice in the diagonal orbit closure. Squared units stabilize $L$ and
+their logarithms have full rank in the trace-zero hyperplane by the
+unit theorem. Hence this orbit is compact, giving an actual $w$.
+In dimension one the assertion is immediate. Write
+\[
+       L_w=wL,\qquad M_w=w^{-1}M=L_w^* .
+\]
+The lattice $\sqrt D\,M_w$ is stable by duality.
+
+Fix $0<\eta<1/20$ and put
+\begin{equation}\label{parameters}
+ a=1-\eta,\qquad b=a-\tfrac12,\qquad R=D^a,\qquad
+ \ell=b-\eta,\qquad \eps=\eta^3/100.
+\end{equation}
+All limits until Section~\ref{conseq} are taken along the hypothetical
+sequence $D\to\infty$ from Section~\ref{intro}, keeping $\eta$ fixed. Poisson,
+monotonicity in the parameter and Lemma~\ref{mass} give
+\begin{equation}\label{twotheta}
+ \log\rho_{1/R}(M_w)=O(n),\qquad
+ \log\rho_R(L_w)=bN+\log\rho_{1/R}(M_w).
+\end{equation}
+
+\begin{lem}\label{products}
+Let $A$ consist of the coordinatewise squares of $u\in L_w$ with
+$\|u\|\le C\sqrt n R$, for a fixed sufficiently large absolute $C$.
+For every fixed positive integer $k$,
+\[
+                     \log |kA-kA|\le 3bN+o(N),
+\]
+where $kA$ denotes sums of $k$ terms of $A$.
+\end{lem}
+\begin{proof}
+A member of $jA$ equals $w^2\sum x_i^2$ for $x_i\in L$. Ternary
+shortening writes it as three squares from $L_w$ with the same sum of
+squared norms. Each of their roots has norm at most $C\sqrt{jn}R$.
+The ball contains at most $e^{\pi C^2 jn}\rho_R(L_w)$ elements. Thus
+$\log |jA|\le 3bN+O_j(n)$ for every fixed $j$.
+
+For positive integers $j,k$ we have
+$|kA-kA|\le |(j+k)A|^2/|jA|$. Indeed select one pair representing each
+difference and translate both terms by the same element of $jA$. The
+map from differences and translating elements to pairs is injective.
+Pass to a subsequence attaining the limsup for $N^{-1}\log |kA-kA|$,
+then a further one on which $N^{-1}\log |jA|$ converges for all $j$.
+Those limits are nondecreasing since $0\in A$, and bounded by $3b$.
+Taking limits in the difference bound and then letting $j\to\infty$
+proves the lemma.
+\end{proof}
+
+Let $X,Y$ be independent with probability mass proportional to
+$e^{-\pi\|x\|^2/R^2}$ on $L_w$. Products $XY$ lie in $w^2L$. On the
+torus $\tor=\R^n/w^{-2}M$ with probability Haar measure $\mu$ set
+\[
+                  F(\alpha)=\mathbb E\,e^{2\pi i\langle\alpha,XY\rangle}.
+\]
+Conditional on $X=wx$, Poisson summation on $Y$ gives
+\begin{equation}\label{conditional}
+ \mathbb E(e^{2\pi i\langle\alpha,XY\rangle}\mid X=wx)
+       =\frac{\rho_{1/R}(M_w-\alpha wx)}{\rho_{1/R}(M_w)}\in[0,1].
+\end{equation}
+In particular $F$ is real and nonnegative.
+
+\begin{lem}\label{large}
+The set $\mathcal B=\{\alpha:F(\alpha)\ge e^{-\eps N}\}$ has
+\[
+                        \mu(\mathcal B)\ge e^{-3bN-o(N)}.
+\]
+\end{lem}
+\begin{proof}
+For fixed $k$ the sum of $k$ independent products has probability at
+least $2^{-2k}$ of belonging to $\frac14(kA-kA)$. Indeed
+$4XY=(X+Y)^2-(X-Y)^2$, and a draw from the Gaussian lies in the ball
+of radius $C\sqrt n R/2$ with probability at least $1/2$. The tail is
+bounded by $e^{-\pi C^2n/8}\rho_{\sqrt2 R}(L_w)/\rho_R(L_w)$ and the
+mass ratio is at most $2^{n/2}$ by Poisson. Orthogonality of characters
+and Cauchy--Schwarz now give the collision bound
+\[
+       \int_{\tor} F^{2k}\,d\mu\ \ge\ 2^{-4k}/|kA-kA|
+                        \ \ge\ e^{-3bN-o(N)}
+\]
+by Lemma~\ref{products}. Take $2k\eps>3b$. Outside $\mathcal B$ the
+integrand is at most $e^{-2k\eps N}$, proving the assertion.
+\end{proof}
+
+\section{The lattice at a frequency}
+For a lift of $\alpha\in\mathcal B$ define the lattice
+\[
+ U_\alpha=\big\{(wx/R,\,R(w^{-1}v-\alpha wx)) :
+                            x\in L,\ v\in M\big\}\subset\R^{2n}.
+\]
+It has covolume 1. Its alternating pairing is
+$\Tr_{K/\Q}(xv'-x'v)\in\Z$. Hence the orthogonal symplectic rotation
+identifies it with its dual, so its filtration values are symmetric
+about zero. By \eqref{conditional} and \eqref{twotheta},
+\begin{equation}\label{frequency}
+  \rho_1(U_\alpha)=F(\alpha)\rho_R(L_w)\rho_{1/R}(M_w)
+                      \ge \exp((b-\eps)N).
+\end{equation}
+We use integral pairs $(x,v)$ to identify the rational span of
+$U_\alpha$ with $K^2$. Changing the lift of $\alpha$ changes the pair
+coordinates by a $K$-linear shear, which preserves collinearity.
+
+\begin{lem}\label{dense}
+Let $\Gamma=(U_\alpha)_{\le-\ell\log D}$ have rank $r$. Uniformly for
+$\alpha\in\mathcal B$ one has
+\[
+   (1-\eps/\eta-o(1))n\le r\le n,\qquad
+   \log\det\Gamma\le -rb\log D+\eps N+O(n).
+\]
+In particular $\Gamma$ is nonzero and is not contained in the vertical
+line $x=0$ for all sufficiently large $D$.
+\end{lem}
+\begin{proof}
+Every filtration value of $U_\alpha$ is at least $-b\log D$. Indeed, in
+any sublattice the first projection lies in $L_w/R$, with determinant
+at least $D^{-b}$ per rank, and the vertical kernel lies in $R M_w$
+with determinant at least $D^b$ per rank. Their product is a lower
+bound for the determinant of the sublattice.
+
+There are at most $n$ negative values. By Lemma~\ref{mass} and
+\eqref{frequency} the sum of their absolute values is at least
+$(b-\eps)N-O(n)$. It is at most
+$(rb+(n-r)\ell)\log D$. This proves the rank assertion since
+$b-\ell=\eta$. Removing the negative values outside $\Gamma$ costs at
+most $(n-r)b\log D$, which gives the determinant assertion. The vertical
+kernel bound excludes a vertical $\Gamma$.
+\end{proof}
+
+\subsection{The collinear frequencies}
+Suppose the pairs of $\Gamma$ span a line over $K$. Then they satisfy
+$v=cx$ for some $c\in K$. Define
+\[
+ \begin{split}
+ I&=\{x\in L:cx\in M\},\\
+ \gamma_i&=\big(1+R^4(\alpha_i-w_i^{-2}\sigma_i c)^2\big)^{1/2},
+       \qquad 1\le i\le n,\\
+ z&=N^{-1}\log\big([L:I]\textstyle\prod_i\gamma_i\big).
+ \end{split}
+\]
+Here $\sigma_i$ are the real embeddings, $I$ is a nonzero integral ideal
+and $z\ge0$. Put $V=\gamma wI$ in the real embedding space.
+Then $\det V=D^{n/2}e^{zN}$. The entire lattice of pairs in $U_\alpha$
+satisfying $v=cx$ is isometric to $V/R$, by expanding the squared norm.
+Lemma~\ref{dense} gives a rank-$r$ sublattice of $V$ of log determinant
+at most
+\[
+                     \tfrac r2\log D+\eps N+O(n).
+\]
+On the other hand $V^*=\gamma^{-1}w^{-1}I^{-1}M$ has minimum length
+at least $\sqrt n D^{-1-z}$ by the norm inequality. The sublattice in
+$V^*$ perpendicular to this rank-$r$ space has determinant at least
+$D^{-(1+z)(n-r)}$ by the cube bound. Its determinant is that of the
+saturation in $V$ divided by $\det V$, by duality of the projection.
+It follows that
+\[
+  (1/2+z)N\le\tfrac r2\log D+\eps N+O(n)+(1+z)(n-r)\log D,
+  \qquad
+  \frac rn z\le \eps+\frac{1-r/n}{2}+o(1).
+\]
+The argument includes $r=n$. Using \eqref{parameters} and
+Lemma~\ref{dense} gives $z\le u:=\eta/10$ for $D$ sufficiently large.
+
+There are at most $e^{2uN}\zeta(2)^n$ ideals of norm at most $e^{uN}$,
+by summing inverse squared norms and bounding the Euler factors of
+$\zeta_K(2)$. For each ideal $I$ the allowed classes of $c\bmod M$
+lie in $I^{-1}M/M$ of cardinality $[L:I]\le e^{uN}$. For a given class
+the frequencies lie in the projection to $\tor$ of the translate
+by $w^{-2}c$ of the region
+\[
+            \big\{t:\textstyle\prod_i(1+R^4t_i^2)^{1/2}\le e^{uN}\big\}.
+\]
+Its volume is at most $e^{2uN}(\pi/R^2)^n$ by integrating the inverse
+squared product. Divide by $\det(w^{-2}M)=D^{-n/2}$ to bound Haar
+measure. The entire collinear case is thus covered by a set of measure
+at most
+\[
+   \exp\big((-2a+1/2+5u)N+O(n)\big)
+                =\exp\big((-3b-\eta/2)N+O(n)\big).
+\]
+By Lemma~\ref{large}, for each fixed $\eta$ there is a noncollinear
+case in every sufficiently late field.
+
+\subsection{The determinant map}
+Choose such a frequency. The coordinatewise alternating determinant
+of two pairs in $U_\alpha$ is
+\begin{equation}\label{cancel}
+ \frac{wx}{R}R(w^{-1}v'-\alpha wx')-
+ \frac{wx'}{R}R(w^{-1}v-\alpha wx)=xv'-x'v\in M .
+\end{equation}
+Both the weight and the frequency cancel. By Lemma~\ref{covering},
+$\Gamma$ contains a spanning set over $\Q$ of vectors of length at most
+$2C\sqrt r\,D^{-\ell}$. Indeed lift a basis modulo $2\Gamma$, so that
+the determinant of the coordinate matrix in a lattice basis is odd.
+Select two $K$-independent pairs from this set. Taking determinants
+against both pairs gives a rational injection on the span of $\Gamma$.
+For one of these pairs the determinant map $f:\Gamma\to M$ therefore
+has rank $s\ge r/2$.
+
+For a fixed first pair $(u_1,u_2)$ in Euclidean coordinates, the map
+$(z_1,z_2)\mapsto u_1 z_2-u_2 z_1$ on the ambient space has
+Hilbert--Schmidt norm $\|(u_1,u_2)\|$. Restriction cannot increase this
+norm. Lemma~\ref{image} gives
+\[
+      (\det f(\Gamma))^{1/s}\le
+             2C\sqrt{r/s}\,D^{-2\ell}\le 2\sqrt2 C D^{-2\ell}.
+\]
+Hence the largest $s$ values of $L$ have average at least
+$2\ell\log D-O(1)$ by Lemma~\ref{filtration} and duality.
+
+\begin{prop}\label{concentration}
+Along the hypothetical sequence of fields, the empirical measures of
+$\lambda_i(L)/\log D$ converge weakly to
+$\tfrac12(\delta_0+\delta_1)$.
+\end{prop}
+\begin{proof}
+By \eqref{range} the measures are supported on $[0,1]$ with mean $1/2$.
+Among the largest $s$ normalized values the average deficit from 1 is
+at most $4\eta+o(1)$. For each fixed $0<\beta<1$ and $4\eta<\beta$,
+the mass on the closed interval $[1-\beta,1]$ is therefore at least
+\[
+       \tfrac12(1-\eta^2/100-o(1))(1-4\eta/\beta-o(1)).
+\]
+The same lower bound in the limit holds for every subsequential weak
+limit. Let $\eta$ tend to zero, then $\beta$ tend to zero. Each limit
+has mass at least $1/2$ at one. The mean forces the remaining half at zero.
+\end{proof}
+
+\section{An index-two subfield}
+We use two elementary facts about ranks. All spaces in this section
+before reduction modulo two are finite dimensional over $\Q$.
+
+\begin{lem}\label{transfer}
+Let $A$ be a lattice and $x\mapsto T_x$ a linear family of rational
+matrices on its rational span. If the ranks on a set of representatives
+of $A/2A$ are at most $q$, then the maximum rank over $\Q$ is at
+most $2q$.
+\end{lem}
+\begin{proof}
+Suppose the maximum rank is $j>0$. In lattice coordinates choose a
+nonzero $j$-minor as a polynomial in $x$. Multiply by a rational scalar
+to obtain a primitive integer polynomial $P$ of degree $j$. At a
+representative $x$ its order of vanishing is at least $j-q$, by expanding
+the determinant in the columns of $T_x+T_h$ in powers of the increment
+$h$. Thus the reduction $\overline P$ over $\mathbb F_2$ is nonzero and
+has multiplicity at least $j-q$ at every point. Indeed all the lower
+degree coefficients of $P(x+h)$ vanish as integers.
+
+The average multiplicity over the binary cube is at most $j/2$ by
+\cite[Lemma~8]{DKSS}. To see this, write the polynomial in its last
+variable, with degree $k$ and leading coefficient $Q$. If $Q$ has
+multiplicity $m$ at a base point, expand in the first variables about
+that point. Some coefficient of order $m$ is a univariate polynomial
+of degree $k$. At the two last coordinates the total multiplicity is
+at most $2m+k$ by the univariate root bound. Induction applied to $Q$
+of degree at most $j-k$ proves the claim. Thus $j-q\le j/2$.
+\end{proof}
+
+\begin{lem}\label{pencil}
+For a linear space of maps between two given spaces, if $T$ has maximum
+rank then every member $S$ satisfies $S(\ker T)\subseteq\operatorname{im}T$.
+\end{lem}
+\begin{proof}
+Choose bases putting $T$ in block form with an identity of size
+$\rk T$ and all other entries zero. In each minor of $T+tS$ obtained
+by adjoining a row and column to this block, the coefficient of $t$ is
+the corresponding entry of the bottom right block of $S$. It vanishes
+since the minor vanishes for every rational $t$.
+\end{proof}
+
+\begin{prop}\label{index}
+In every sufficiently late field there is a subfield $E$ with
+\[
+                      [K:E]=2,\qquad
+                      \log\rd(E)=o(\log D).
+\]
+\end{prop}
+\begin{proof}
+Let $V,W$ denote the rational spans of the initial lattices of $L$ cut
+at $(\log D)/8$ and $(\log D)/2$, respectively. Both have dimension
+$(1/2+o(1))n$ by Proposition~\ref{concentration}, and the initial lattices
+have log determinants $o(N)$ by the truncated first moments.
+Consider the family
+\[
+          T_x: V\longrightarrow K/W,\qquad y\longmapsto xy+W
+                           \qquad (x\in V).
+\]
+The corresponding lattices are $A=L\cap V$ and the orthogonal quotient
+$L/(L\cap W)$. For $x\in A$ the image is integral in this quotient.
+For a representative $x$ modulo $2A$ chosen by Lemma~\ref{covering},
+$\|T_x\|_{\mathrm{HS}}\le\|x\|\le2C\sqrt n D^{1/8}$ since multiplication
+in the ambient space is diagonal. If $q=\rk T_x$ is positive then
+Lemmas~\ref{filtration} and \ref{image} give
+\[
+       D^{1/2}\le(\det T_x(A))^{1/q}
+                     \le 2C\sqrt{n/q}\,D^{1/4}.
+\]
+Thus every chosen representative has rank at most $4C^2 n D^{-1/2}$.
+Lemma~\ref{transfer} bounds the maximum rank over $V$ by $o(n)$.
+
+Choose $x$ of maximum rank and set $U=\ker T_x$. By Lemma~\ref{pencil},
+\[
+          VU\subseteq W+xV,\qquad
+          \dim U=(1/2+o(1))n,\quad
+          \dim(W+xV)=(1/2+o(1))n ,
+\]
+where products of spaces denote the span of products of elements.
+
+We spell out the resulting small-product argument, also a consequence
+of the linear Kneser theorem \cite{BSZ}. Put $a_0=\dim U$ and
+$b_0=\dim U^2$, so $a_0\le b_0<3a_0/2$ eventually. Define
+$E=\{u/v:u,v\in U,\ v\ne0\}$. For $t\in E^\times$ (here meaning
+$E\setminus\{0\}$), $\dim(U+tU)\le b_0$ by clearing its denominator.
+Thus $\dim(U\cap tU)>a_0/2$. For nonzero $s,t\in E$ the spaces
+$U\cap sU$ and $U\cap t^{-1}U$ have a common nonzero vector. Writing it
+as $su=t^{-1}v$ gives $ts=v/u\in E$. Inversion, negation and the map
+$t\mapsto 1+t$ preserve the set wherever defined, so $E$ is a field.
+
+Apply Lemma~\ref{pencil} to the maps $U\to K/U$ given by multiplication
+by $t\in E$. At a maximum-rank $t$ the kernel contains some nonzero $u$
+because the rank is at most $b_0-a_0<a_0$. Then $uE\subseteq U+tU$
+and $U\subseteq uE$ by the definition of $E$. In particular
+$a_0\le [E:\Q]\le b_0$. Hence $[K:E]=2$ eventually.
+For every nonzero $v\in V$, $vU$ and $uU$ intersect nontrivially
+inside $W+xV$ by dimension. Thus $v/u\in E$ and $V\subseteq uE$.
+Since $U\subseteq V\subseteq W$, also $U$ and $uU$ intersect nontrivially,
+so $u\in E$ and $V\subseteq E$.
+
+Write $m=n/2$ and $D_E=\rd(E)$. The rank-$s$ lattice $L\cap V$,
+$s=m-o(n)$, lies in $\sO_E$. Passage to its metric over $E$ multiplies
+the determinant by $2^{-s/2}$ since every embedding extends twice.
+The sum of the first $s$ filtration values of $\sO_E$ is therefore at
+most $o(N)$. The other $m-s=o(n)$ values are at most $\log D_E\le\log D$
+by \eqref{range} applied in $E$ and discriminant transitivity. Hence
+$(m/2)\log D_E=o(N)$.
+\end{proof}
+
+\section{A relative height obstruction}\label{gap}
+For a totally real field $E$ of degree $m$, put $D_E=\rd(E)$. Write
+$J(t)=\operatorname{av}_\sigma\sqrt{|\sigma t|}$ and for a totally positive
+$c$ write $A(c)=\operatorname{av}_\sigma(\sigma c)^{1/4}$.
+These means are unchanged under finite extension of the averaging field.
+The constants in this section are absolute.
+
+\begin{lem}\label{binary}
+Every finite totally real $E$ contains a nonzero sum $c$ of integral
+squares that is not a sum of two squares even in $E$ and satisfies
+$A(c)\le (C D_E)^C$.
+\end{lem}
+\begin{proof}
+The extension $E(i)/E$ is quadratic and its absolute discriminant
+has modulus at most $4^mD_E^{2m}$ by the order $\sO_E[i]$.
+Apply the unconditional least-prime theorem of Zaman
+\cite[Theorem~1.1]{Zaman} to the nonidentity element. There is an
+unramified inert prime ideal $\frp$ of $E$ with
+$(\Nm\frp)^{1/m}\le (C D_E)^C$. The cited bound is an absolute constant
+times the fortieth power of the extension field's absolute discriminant.
+At this place every nonzero norm from $E(i)$ has even valuation. It
+suffices to prescribe a sum with odd valuation.
+
+At odd residue characteristic, take residues $1,a,b$ whose squares
+sum to zero. The sets of $a^2$ and $-1-b^2$ intersect by cardinality.
+Adjust the first entry modulo $\frp^2$ to give valuation one, using
+its unit derivative. At residue characteristic two, write $e=v_\frp(2)$
+in uniformizer units and use the local integral isotropic vector
+$(1,1,1,2,\sqrt{-7})$, since $-7$ is a square in $\Z_2$. Replacing the
+first entry by $1+2\pi_0$ for a uniformizer $\pi_0$ gives the sum
+$4\pi_0(1+\pi_0)$, of valuation $2e+1$. Prescribe these residues modulo
+$\frp^{2e+2}$. The specifying ideal $\mathfrak a$ satisfies
+$(\Nm\mathfrak a)^{1/m}\le(CD_E)^C$ in both cases, using
+$ef_{\frp}\le m$ for the dyadic residue degree $f_{\frp}$.
+
+In each residue class modulo $\mathfrak a$ there is an
+integral lift of Euclidean length at most $C\sqrt m\,T$, where
+$T=D_E(\Nm\mathfrak a)^{1/m}$. Indeed the dual fractional ideal has
+minimum length at least $\sqrt m/T$ by AM--GM. The cube bound
+and duality give $\lambda_{\max}(\mathfrak a)\le\log T$, so this follows
+from Lemma~\ref{covering}. Taking these lifts and summing
+their squares gives $c\ne0$. Its mean trace is at most $5C^2T^2$,
+so Jensen proves the result.
+\end{proof}
+
+The following relative estimate is adapted from \cite[\S2]{Project}.
+For a totally real algebraic number the means $J$ and $A$ are computed
+in any number field containing the argument.
+
+\begin{lem}\label{rel}
+Suppose $E\subsetneq K$ are totally real algebraic extensions of $\Q$
+and $P(\sO_K)\le m<\infty$. Let $c\in\sO_E$ be a nonzero sum of integral
+squares in $K$ with no representation by $m-1$ squares in $\sO_E$.
+If $J$ attains its minimum on $\sO_K\setminus E$, then
+\[
+                 \min_{t\in\sO_K\setminus E} J(t)\le C(1+A(c))
+\]
+with an absolute constant $C$.
+\end{lem}
+\begin{proof}
+Take a minimizer $t$. Choose $s=t$ or $t+1$ with $s^2\notin E$ by
+subtracting the two squares. Then $J(s)\le J(t)+1$. Write $s^2+c$ as
+$m$ integral squares in $K$. At least one coordinate lies outside $E$.
+If two do, say $y,z$, then at each embedding
+$\sqrt{|y|}+\sqrt{|z|}\le2^{3/4}(s^2+c)^{1/4}$ by power means.
+Averaging gives $2J(t)\le2^{3/4}(J(t)+1+A(c))$.
+
+With a unique outside coordinate $y$, we have $y^2-s^2\in E^\times$ by
+the hypothesis on $c$. Thus both $s+y$ and $s-y$ lie outside $E$, since
+otherwise their product would put both in $E$. At each real embedding
+the sum of the square roots of the absolute values of $s,y,s+y,s-y$ is
+at most $\kappa(s^2+c)^{1/4}$, where
+\[
+       \kappa=\max_{0\le u\le1}
+       (1+\sqrt u+\sqrt{1-u}+\sqrt{1+u})<4 .
+\]
+Indeed normalize by the larger of $|s|,|y|$. The first two terms and
+the last two terms attain their respective maxima of 2 at different
+points. Averaging gives $4J(t)\le\kappa(J(t)+1+A(c))$. Both bounds
+imply the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{infinite}\textup{(i)}]
+For an algebraic integer $t$ the absolute logarithmic Weil height
+is at most $2\log(1+J(t))$ by Jensen. Thus each $J$-ball is finite.
+If $P(\sO_L)=m<\infty$, choose a nonzero sum $c$ of length $m$. For
+each $T>0$ take the number field $E$ generated by $c$ and all the
+integers in $L$ with $J\le T$. It is proper in $L$ and the minimum
+outside it exists by finiteness of the balls. Lemma~\ref{rel}
+bounds this minimum independently of $T$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The minimum in Lemma~\ref{rel} exists for finite $K$ by discreteness
+of $\sO_K$ and boundedness of each $J$-ball in this fixed dimension.
+Use Proposition~\ref{index} and Lemmas~\ref{binary} and \ref{rel}
+with $m=3$ in the latter to obtain $t\in\sO_K\setminus E$ with $J(t)\le(CD_E)^C$.
+Write $g$ for the nonidentity automorphism over $E$. The relative
+discriminant divides the discriminant of the order $\sO_E[t]$ with
+basis $1,t$, namely the ideal generated by $(t-gt)^2$. Transitivity and
+AM--GM therefore give
+\[
+    \frac D{D_E}\le |\Nm_{K/\Q}(t-gt)|^{1/n}
+                \le J(t-gt)^2\le 4J(t)^2 .
+\]
+As $D\to\infty$ this contradicts $\log D_E=o(\log D)$.
+\end{proof}
+
+\section{Bounded derived length}\label{conseq}
+Leshin \cite[Theorem~1]{Leshin} proves finiteness for solvable Galois
+extensions of bounded derived length and bounded root discriminant
+over a fixed base. We explain the passage to fields which need not
+themselves be Galois. No total reality assumption is needed for this
+step.
+
+\begin{prop}\label{non-normal}
+Fix $B>0$ and an integer $h\ge0$. There are only finitely many number
+fields $E$ in a fixed algebraic closure with $\rd(E)\le B$ and with
+normal closure over $\Q$ solvable of derived length at most $h$.
+\end{prop}
+\begin{proof}
+Write $T$ for the normal closure of $E$, $G=\gal(T/\Q)$ and
+$H=\gal(T/E)$. Let $\Omega=G/H$ be the embeddings. This action is faithful.
+For $\sigma\in G$ let $m(\sigma)$ be the fraction of points moved.
+If all nonidentity elements move at least a fraction $\nu>0$, then
+\begin{equation}\label{motion}
+                        \log\rd(E)\ge\nu\log\rd(T).
+\end{equation}
+To see this, fix a rational prime $p$ and a prime of $T$ above it,
+and let $G_i$ for $i\ge0$ be the lower ramification groups, starting
+with inertia. Hilbert's different formula gives the contribution of $p$
+to $\log\rd(T)$ as
+\[
+                  \frac{\log p}{|G_0|}\sum_{i\ge0}(|G_i|-1).
+\]
+For $\log\rd(T)-\log\rd(E)$ use transitivity and the relative different
+of $T/E$, averaging over the primes of $T$ over $p$, all of equal norm.
+The summand $|G_i|-1$ is replaced by
+$\operatorname{av}_{g\in G}(|G_i\cap gHg^{-1}|-1)$, since lower
+ramification groups restrict by intersection. Subtraction thus gives
+the contribution to $\log\rd(E)$ as
+\[
+       \frac{\log p}{|G_0|}
+           \sum_{i\ge0}\sum_{\sigma\in G_i\setminus\{1\}}m(\sigma),
+\]
+which proves \eqref{motion}.
+
+Induct on $h$, with $h=0$ immediate. We may assume the derived length
+is exactly $h>0$. Let $A=G^{(h-1)}$ be the last nontrivial derived group,
+which is abelian and normal. Its orbits on $\Omega$ are blocks of equal
+size. Their number is $s=[G:AH]=[E\cap T^A:\Q]$, bounded in terms of
+$B,h$ by induction, since that subfield has root discriminant at most $B$
+and its normal closure lies in $T^A$.
+
+Every nonidentity element either moves a block to another block or
+acts nontrivially on some setwise fixed block. The image of $A$ on that
+block is transitive abelian, hence regular. The block stabilizer
+normalizes this regular group. Identifying the block with the group,
+each such permutation has the form $x\mapsto b+\phi(x)$ for an
+automorphism $\phi$, by conjugating translations. A nonidentity
+permutation of this form has no fixed points or a coset of a proper
+subgroup as its fixed set. It therefore moves at least half the block.
+We can use $\nu=1/(2s)$ in \eqref{motion}. Now $\rd(T)\le B^{2s}$,
+so \cite[Theorem~1]{Leshin} applied to $T/\Q$ leaves only finitely
+many possibilities for $T$, each with finitely many subfields.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{solv}]
+Theorem~\ref{main} gives $\rd(E)\le\rd(K)\le D_0$. By
+Proposition~\ref{non-normal} there are only finitely many possibilities for $E$,
+proving the first assertion. The bound
+on $[K:E]$ bounds $[K:\Q]$, so the absolute discriminants of $K$ are
+bounded. Apply Hermite--Minkowski.
+\end{proof}
+
+\section{A restriction at small primes}\label{small}
+Let $K$ be totally real of degree $n$ with $P(\sO_K)=3$. Write
+\[
+       H(t)=\frac1n\Tr_{K/\Q}(t^2),\qquad
+       \rho(K)=\frac1n\sum_{\substack{v\mid2\\e_v>1}}e_vf_v ,
+\]
+where $e_v,f_v$ are the ramification index and residue degree. By
+Theorem~\ref{main} and averaging, a translate of $[0,2\sqrt{D_0}]^n$ contains at
+least $2^n$ points of $\sO_K$ in the real embeddings.
+Subtract one of them to get at least $2^n$ distinct $t$ with
+$H(t)\le4D_0$. The following refinement has a threshold independent
+of the unknown size of $D_0$.
+
+\begin{main}\label{local}
+There exist absolute constants $\eta,\alpha,c>0$ and $n_0$ with the
+following property. Let $K$ be totally real of degree $n\ge n_0$ with
+$P(\sO_K)=3$, $\sqrt5\notin K$ and $\rho(K)\le\eta$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are at least $\exp(cn)$ distinct $t\in\sO_K$ such that
+\[
+    H(t)\le2-\alpha,\qquad
+    t^2+2\notin\{x^2+y^2:x,y\in\sO_K\},\qquad
+    (t-1)^2+4\in\{z^2:z\in\sO_K\} .
+\]
+\item No rational prime $p\le401$ splits completely in $K$, and
+\[
+              \prod_{\substack{\frp\ {\rm prime\ in}\ \sO_K\\
+                                \Nm\frp\le401}} \Nm\frp < 401^n .
+\]
+\end{enumerate}
+\end{main}
+The two conclusions in (ii) are separate. Complete splitting of a
+smaller prime $p$ accounts for $p^n$ in the product. In particular,
+fixing any prime $p\le401$, only finitely many fields with
+$P(\sO_K)=3$, $\sqrt5\notin K$, $2$ unramified and $p$ completely
+split are possible, by Theorem~\ref{main} and Hermite--Minkowski.
+
+\subsection{Why curves enter the problem}
+Here is a tool from the proof of Theorem~\ref{local}. It is uniform in
+the field and the coefficients of the curve. Write $h$ for the absolute
+logarithmic Weil height.
+\begin{prop}\label{curve}
+Let the totally real fields $K$ vary with $n=[K:\Q]\to\infty$. For each
+$K$ take an irreducible $F\in K[T,U]$ of bounded total degree and fixed
+$U$-degree $d\ge1$. Fix $R,B>0$ and let $S_K$ consist of the points
+$(t,u)\in\sO_K\times K$ satisfying $F(t,u)=0$, $H(t)\le R$ and
+$h(u)\le B$. If $c=\limsup n^{-1}\log(1+|S_K|)>0$, then
+\[
+                       d c\le \tfrac12\log R-\tfrac14 .
+\]
+\end{prop}
+For the application, start with $t^2+3=y^2+z^2+w^2$. If $w$ and
+$k=y+z-t$ can be fixed on a large subset, then
+\[
+    (y-k)(z-k)=a,\qquad a=(k^2+w^2-3)/2,\qquad
+    t=y+\frac{a}{y-k}\quad(a\ne0).
+\]
+Here $a=0$ would give a binary representation of 3, excluded under the
+hypotheses of Theorem~\ref{local} for sufficiently small $\eta$.
+A composition of $r$ such maps has degree $2^r$. If each fixed
+prefix of $r$ steps uses only $\exp(o(n))$ choices of coefficients and
+has endpoints of bounded height, Proposition~\ref{curve} forces
+$2^r c\le\frac12\log R-\frac14$ for distinct integral inputs $t$
+with $H(t)\le R$ of positive exponential rate $c$. This bounds the number of steps. The proof in
+Part~II of the supplement uses this fact to locate many short inputs,
+then uses congruences of their inverse images to restrict splitting.
+
+\subsection{Further consequences}
+Two consequences of Theorem~\ref{main} hold without the local hypotheses.
+The lattice $\sO_K$ is generated over $\Z$ by elements with
+$H(t)\le4C^2D_0^2$, where $C$ is as in Lemma~\ref{covering}. Indeed
+\eqref{range} bounds its covering radius by $C\sqrt n D_0$. For a vector
+longer than twice this radius, use a lattice point nearest its midpoint
+to write it as a sum of two strictly shorter vectors and use induction.
+Also every totally positive $\delta$ in the codifferent satisfies
+$\Tr_{K/\Q}(\delta)\ge n/D_0$ by AM--GM and the norm bound. Thus imposing
+any fixed upper bound on the least such trace leaves only finitely many
+fields, even with wild ramification at two.
+
+The supplement gives a height bound of $\log7$ for additive generators
+when $2$ is unramified. An embedding into the unramified quartic extension
+of $\Q_2$ forces $\sqrt5\in K$. If $K$ embeds into the unramified quadratic
+extension, each embedding of $\Q(\sqrt5)$ there extends uniquely.
+For $\rho(K)\to0$, Part~III bounds the dimension of spaces covering rows
+of representations of $t^2+u^2+2$ for short $t,u$ and excludes a special
+case of small rank.
+
+\paragraph{Scope.}
+In unbounded degree with bounded root discriminant the errors of
+order $n$ in the proof of Theorem~\ref{main} are comparable to the
+main terms of order $n\log\rd(K)$. Theorem~\ref{local} restricts some
+of these fields. Question~(5) remains open.
+
+\medskip
+\noindent\textbf{Proofs.} The supplement proves Theorem~\ref{infinite}(ii) in
+Part~I and Proposition~\ref{curve} and Theorem~\ref{local} in Part~II.
+Of these, only Theorem~\ref{local} uses the accompanying exact checks.
+Theorem numbers in citations refer to the linked preprints.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+OpenAI Codex contributed substantially to the arguments, proofs, writing
+and code. A separate Codex instance reviewed the arguments internally.
+This manuscript has not undergone human peer review.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1.6pt}\setlength{\parsep}{0pt}
+\bibitem{BSZ} C. Bachoc, O. Serra and G. Z\'emor.
+\href{https://arxiv.org/abs/1510.01354}{Revisiting Kneser's theorem for field extensions}.
+arXiv:1510.01354v2, 2017.
+\bibitem{D} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna.
+\href{https://doi.org/10.1007/s13163-026-00562-y}{Pythagoras numbers for infinite algebraic fields}.
+\emph{Rev. Mat. Complut.} (2026).
+\href{https://arxiv.org/abs/2502.11222}{arXiv:2502.11222}.
+\bibitem{DKSS} Z. Dvir, S. Kopparty, S. Saraf and M. Sudan.
+\href{https://doi.org/10.1137/100783704}{Extensions to the method of multiplicities, with applications to Kakeya sets and mergers}.
+\emph{SIAM J. Comput.} 42 (2013), 2305--2328.
+\href{https://arxiv.org/abs/0901.2529}{arXiv:0901.2529}.
+\bibitem{HM} F. Hajir, C. Maire and R. Ramakrishna.
+\href{https://arxiv.org/abs/1901.04354}{Cutting towers of number fields}.
+\emph{Ann. Math. Qu\'ebec} 45 (2021), 321--345. arXiv:1901.04354.
+\bibitem{KL} B. Klartag and J. Lehec.
+\href{https://doi.org/10.1007/s00039-025-00718-w}{Affirmative resolution of Bourgain's slicing problem using Guan's bound}.
+\emph{Geom. Funct. Anal.} 35 (2025), 1147--1168.
+\href{https://arxiv.org/abs/2412.15044}{arXiv:2412.15044}.
+\bibitem{Kras} J. Kr\'asensk\'y.
+\href{https://doi.org/10.1007/s00013-021-01662-5}{A cubic ring of integers with the smallest Pythagoras number}.
+\emph{Arch. Math. (Basel)} 118 (2022), 39--48.
+\bibitem{Leshin} J. Leshin.
+\href{https://doi.org/10.1090/S0002-9939-2013-12015-0}{Solvable number field extensions of bounded root discriminant}.
+\emph{Proc. Amer. Math. Soc.} 141 (2013), 3341--3352.
+\href{https://arxiv.org/abs/1111.5651}{arXiv:1111.5651v4}.
+\bibitem{RS} O. Regev and N. Stephens-Davidowitz.
+\href{https://doi.org/10.4007/annals.2024.199.1.1}{A reverse Minkowski theorem}.
+\emph{Ann. of Math.} 199 (2024), 1--49.
+\href{https://arxiv.org/abs/1611.05979}{arXiv:1611.05979}.
+\bibitem{SW} U. Shapira and B. Weiss.
+\href{https://ems.press/journals/jems/articles/13935}{Stable lattices and the diagonal group}.
+\emph{J. Eur. Math. Soc.} 18 (2016), 1753--1767. \href{https://arxiv.org/abs/1609.08481}{arXiv:1609.08481}.
+\bibitem{Project} \emph{Integral Pythagoras numbers of totally real algebraic fields.
+Height, cyclotomic and local obstructions}. Earlier unpublished project
+manuscript, 14 December 2026, \S2.
+\bibitem{Zaman} A. Zaman.
+\href{https://arxiv.org/abs/1508.00287}{Bounding the least prime ideal in the Chebotarev density theorem}.
+\href{https://doi.org/10.7169/facm/1651}{\emph{Funct. Approx. Comment. Math.} 57 (2017), 115--142}.
+\href{https://arxiv.org/abs/1508.00287}{arXiv:1508.00287v3}.
+\end{thebibliography}
+\end{document}

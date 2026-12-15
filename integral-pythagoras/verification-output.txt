@@ -1,0 +1,34 @@
+
+four_trace.py
+All 24 trace nodes, derivatives and sign changes verified.
+Five root exclusions and all F4 residue tests passed.
+
+quartic.py
+All four Frobenius rows over F16 verified.
+
+pair_certificate.py
+left certified leaves 9 max depth 6 direct 3 tangent 6
+right certified leaves 1 max depth 0 direct 0 tangent 1
+unsigned pair certified leaves 658 max depth 23 direct 130 tangent 528
+
+binary_certificate.py
+binary t^2+2 margin 1/10 certified leaves 100 max depth 15 direct 22 tangent 78
+
+local_energy.py
+Upper <= 2500921/10^8 < 3022190/10^8 <= lower
+Upper <= 5393047/10^8 < 5477126/10^8 <= lower
+Upper <= 6031351/10^8 < 6044380/10^8 <= lower
+Upper <= 8757661/10^8 < 9210935/10^8 <= lower
+All four comparisons and elementary margins passed.
+
+local_401.py
+Upper <= 2500921/10^8 < 2996980/10^8 <= lower
+Upper <= 5393047/10^8 < 5432477/10^8 <= lower
+Upper <= 6031351/10^8 < 6039142/10^8 <= lower
+Upper <= 8757661/10^8 < 9138984/10^8 <= lower
+
+coset_certificate.cpp
+Chart 1: 121397 visits, 59323 certified, 1376 empty, depth 26
+Chart 3: 186256 visits, 89899 certified, 3230 empty, depth 26
+
+All exact certificate checks completed.

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   manuscripts:
-    name: Compile all four manuscripts with pdfLaTeX
+    name: Compile all manuscripts and supplements with pdfLaTeX
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -28,10 +28,11 @@ jobs:
         shell: bash
         run: |
           pdflatex --version
-          for paper in flandrin-wigner multiple-curve type-bound trace-index; do
+          for source in */*.tex; do
+            paper=$(basename "$source" .tex)
             echo "::group::$paper"
             (
-              cd "$paper"
+              cd "$(dirname "$source")"
               out=$(mktemp -d)
               for pass in 1 2 3; do
                 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error \
@@ -68,21 +69,22 @@ jobs:
 
           root = Path.cwd()
           count = 0
-          for link in re.findall(r"\]\(([^)\s]+)\)", Path("README.md").read_text()):
-              url = urlsplit(link)
-              if url.scheme or url.netloc or not url.path:
-                  continue
-              target = (root / unquote(url.path)).resolve()
-              if root not in target.parents or not target.exists():
-                  raise SystemExit(f"Invalid README path: {link}")
-              if url.fragment.startswith("L"):
-                  lines = re.fullmatch(r"L(\d+)(?:-L(\d+))?", url.fragment)
-                  if not lines or not target.is_file():
-                      raise SystemExit(f"Invalid line anchor: {link}")
-                  start, end = lines.groups()
-                  if not 1 <= int(start) <= int(end or start) <= len(target.read_text().splitlines()):
-                      raise SystemExit(f"Out-of-range line anchor: {link}")
-              count += 1
+          for doc in [root / "README.md", *root.glob("*/README.md")]:
+              for link in re.findall(r"\]\(([^)\s]+)\)", doc.read_text()):
+                  url = urlsplit(link)
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  target = (doc.parent / unquote(url.path)).resolve()
+                  if not target.is_relative_to(root) or not target.exists():
+                      raise SystemExit(f"Invalid README path: {link}")
+                  if url.fragment.startswith("L"):
+                      lines = re.fullmatch(r"L(\d+)(?:-L(\d+))?", url.fragment)
+                      if not lines or not target.is_file():
+                          raise SystemExit(f"Invalid line anchor: {link}")
+                      start, end = lines.groups()
+                      if not 1 <= int(start) <= int(end or start) <= len(target.read_text().splitlines()):
+                          raise SystemExit(f"Out-of-range line anchor: {link}")
+                  count += 1
           print(f"Checked {count} local README links.")
           PY
 
@@ -91,6 +93,11 @@ jobs:
           python3 -B trace-index/verify_certificates.py trace-index/census-certificates.json \
             | tee "$RUNNER_TEMP/certificates.log"
           tail -n 1 "$RUNNER_TEMP/certificates.log" | grep -Fx 'Verified 174 records.'
+
+      - name: Reproduce the integral Pythagoras certificates
+        run: |
+          python3 -B integral-pythagoras/verify.py | tee "$RUNNER_TEMP/pythagoras.log"
+          diff -u integral-pythagoras/verification-output.txt "$RUNNER_TEMP/pythagoras.log"
 
       - name: Check TypeBound.lean with Lean 4.19.0
         run: |
