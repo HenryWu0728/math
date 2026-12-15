@@ -10,7 +10,7 @@ Five research manuscripts on algebraic number theory, harmonic analysis, algebra
 
 Zhuoheng Wu initiated these projects. OpenAI Codex contributed substantially to the mathematical arguments, writing, software and formalization. Separate Codex sessions reviewed the arguments internally. **None of the manuscripts has undergone external peer review.** No claim of priority is made.
 
-The summaries describe the manuscripts’ claims. Lean checks the statements listed in the [Type Bound guide](type-bound/README.md#verification-scope). The finite checks cover specific calculations or examples. The Wigner and Picard group arguments use no computer calculations.
+The summaries describe the manuscripts’ claims. The [Type Bound guide](type-bound/README.md#verification-scope) and [Trace Index guide](trace-index/lean/VERIFICATION.md) specify which statements Lean checks. The finite checks cover specific calculations or examples. The Wigner and Picard group arguments use no computer calculations.
 
 ## Manuscript directory
 
@@ -22,7 +22,7 @@ Select a problem for its proof guide and verification details, or a title for th
 | [Bennett–Gutiérrez–Nakamura–Oliveira 11.4](flandrin-wigner/README.md) | [A polylogarithmic bound for convex Wigner integrals in four dimensions](flandrin-wigner/flandrin-wigner.pdf) | [TeX](flandrin-wigner/flandrin-wigner.tex) | Written proof · Direction count in §4 |
 | [Brevik–Nollet 5.1](multiple-curve/README.md) | [Picard groups of surfaces through a multiple curve](multiple-curve/multiple-curve.pdf) | [TeX](multiple-curve/multiple-curve.tex) | Written proof · Rank and index in §§2–4 |
 | [Bhardwaj–Cisto 3.5](type-bound/README.md) | [Embedding dimension and type of Frobenius generalized numerical semigroups](type-bound/type-bound.pdf) | [TeX](type-bound/type-bound.tex) · [Figure](type-bound/figures/genus8.pdf) | [Lean 4](type-bound/TypeBound.lean) · Conjecture, sharp bounds and selected classification results |
-| [Hoang–Matsuoka 4.7](trace-index/README.md) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [TeX](trace-index/trace-index.tex) · [Figure](trace-index/runs.pdf) | Written proof + [174 examples](trace-index/census-certificates.json) checked in [Python](trace-index/verify_certificates.py) |
+| [Hoang–Matsuoka 4.7](trace-index/README.md) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [TeX](trace-index/trace-index.tex) · [Figure](trace-index/runs.pdf) | [Lean 4](trace-index/lean/) · Type, four families and canonical powers · [174 examples checked in Python](trace-index/README.md#census-certificates) |
 
 ## Research summaries
 
@@ -89,7 +89,7 @@ Let $R=k[[H]]$ be a numerical semigroup ring over any field, with embedding dime
 
 When $v\ge 4$ and $\sigma(R)=v-2$, the manuscript classifies the semigroups into **four families**. The type is two or three. It is three exactly when $K^{v-2}\cong_R\mathfrak m$. In this case $\mathfrak m=t^eK^{v-2}$ for the normalized monomial canonical ideal $K$ of Section 1 and multiplicity $e$.
 
-Theorem 1.1 states the result. Sections 2–4 establish the classification, and [§5 completes the proof of Theorem 1.1](trace-index/trace-index.tex#L766-L773). The Python checker covers 174 individual examples from the census through genus 40. This check does not establish exhaustiveness or prove the general statement.
+Theorem 1.1 states the result. Sections 2–4 establish the classification, and [§5 completes the proof of Theorem 1.1](trace-index/trace-index.tex#L766-L773). The Lean development proves [the type and isomorphism criterion](trace-index/lean/Rank.lean#L143) and [both directions of the classification](trace-index/lean/RingClassification.lean#L19) for the normalized monomial canonical ideal. The Python checker separately verifies 174 examples from the census through genus 40.
 
 ## Reproduction and verification
 
@@ -109,7 +109,18 @@ python3 -B integral-pythagoras/verify.py
 lean -t0 -j1 -DwarningAsError=true type-bound/TypeBound.lean
 ~~~
 
-**Trace index.** Use Python 3.9+. A successful run ends with `Verified 174 records.`
+**Trace index.** The [Lean project](trace-index/lean/README.md) includes a [theorem index](trace-index/lean/DECLARATIONS.md), [verification scope](trace-index/lean/VERIFICATION.md) and [Chinese guide](trace-index/lean/GUIDE-ZH.md). To check the full development locally with Git, elan and Python 3.9+, run
+
+~~~sh
+(
+  cd trace-index/lean
+  elan toolchain install leanprover/lean4:v4.13.0-rc3
+  lake exe cache get
+  python3 -B verify.py --single
+)
+~~~
+
+The separate Python certificate check ends with `Verified 174 records.`
 
 ~~~sh
 python3 -B trace-index/verify_certificates.py trace-index/census-certificates.json

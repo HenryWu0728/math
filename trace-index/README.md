@@ -2,7 +2,7 @@
 
 Working paper · 12 December 2026 · Research project initiated by Zhuoheng Wu, Wuhan University.
 
-[Paper (PDF)](trace-index.pdf) · [LaTeX source](trace-index.tex) · [Figure](runs.pdf) · [All manuscripts](../README.md#manuscript-directory)
+[Paper (PDF)](trace-index.pdf) · [LaTeX source](trace-index.tex) · [Figure](runs.pdf) · [Lean 4](lean/) · [All manuscripts](../README.md#manuscript-directory)
 
 ## Problem and results
 
@@ -27,7 +27,17 @@ where $e$ is the multiplicity. The last equality uses the stated normalization o
 
 ## Verification scope
 
-The general argument is written and independent of the census. The [standalone checker](verify_certificates.py) checks the [174 records](census-certificates.json) in the first row of the [census table](trace-index.tex#L1192-L1203) through genus 40.
+### Lean proofs
+
+The [Lean 4 project](lean/README.md) proves the type and isomorphism criterion and the generator counts in [Theorem 1.1](lean/Rank.lean#L143), as well as both directions of the four-family classification in [Theorem 1.2](lean/RingClassification.lean#L19). The proofs work over an arbitrary field with the normalized monomial canonical ideal of §1. They use no census data.
+
+The [theorem index](lean/DECLARATIONS.md) links to all 659 named theorems, including auxiliary results. The [verification notes](lean/VERIFICATION.md) and [中文导读](lean/GUIDE-ZH.md) explain the scope. In §6 the formalization proves regularity and socle criteria for the fiber cone. The general homological characterizations of Cohen–Macaulay and Gorenstein rings and the construction of a dualizing module are outside its scope.
+
+The audit refers to the [earlier PDF](https://github.com/HenryWu0728/math/blob/c184f550eaade28f3006e3bd83c6f231d178ce8f/trace-index/trace-index.pdf). The statements of §§1–8 are unchanged in the current PDF. The appendix now specifies the public checks and parameter ranges.
+
+### Census certificates
+
+The [standalone checker](verify_certificates.py) checks the [174 records](census-certificates.json) in the first row of the [census table](trace-index.tex#L1192-L1203) through genus 40.
 
 | Family | A | B | C | D | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -37,7 +47,9 @@ For each record the script checks minimal generators, Apéry sets, the family pa
 
 ## Reproduction
 
-From this folder, use Python 3.9 or later with its standard library.
+For Lean, follow the [build and audit instructions](lean/README.md) from the `lean/` subdirectory. The [full audit log](lean/audit-4.13.0-rc3.txt) records the axiom dependencies. The repository workflow checks file hashes and the census certificates. The Trace Index Lean build runs separately.
+
+For the census certificates, run the following from this folder with Python 3.9 or later and its standard library.
 
 ~~~sh
 python3 -B verify_certificates.py census-certificates.json
