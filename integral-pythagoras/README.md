@@ -46,7 +46,7 @@ python3 -B spectral/verification/spectral_crosscheck.py
 
 The original runner checks six Python programs and one C++ certificate. Each runner with a `--suite` option accepts `primary`, `independent` or `both`. The default is `primary`. The two implementations share some data and check the indicated finite inequalities and residue tables. The dyadic C++ checks are the longest. The spectral output file records both commands in order. These calculations do not check the complete proofs or the external spectral input.
 
-The [repository workflow](../.github/workflows/verify.yml) builds the TeX sources, checks the file manifest and reruns the original seven certificates. The additional commands above can be run locally. To verify distributed files before rebuilding, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS from the [repository root](../). The [manifest](../SHA256SUMS) includes the guides, PDFs, sources, data and verification files.
+The [repository workflow](../.github/workflows/verify.yml) builds the TeX sources, checks the file manifest and reruns the original seven certificates. The [additional workflow](../.github/workflows/pythagoras.yml) runs the dyadic, quadratic, further and spectral checks in separate jobs. Each job runs both implementations. To verify distributed files before rebuilding, run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS from the [repository root](../). The [manifest](../SHA256SUMS) includes the guides, PDFs, sources, data and verification files.
 
 To build the seven PDFs with TeX Live 2026 and pdfLaTeX from this folder, run the following in a shell. PDF hashes may vary with the fonts and TeX distribution.
 

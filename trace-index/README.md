@@ -47,7 +47,7 @@ For each record the script checks minimal generators, Apéry sets, the family pa
 
 ## Reproduction
 
-For Lean, follow the [build and audit instructions](lean/README.md) from the `lean/` subdirectory. The [full audit log](lean/audit-4.13.0-rc3.txt) records the axiom dependencies. The repository workflow checks file hashes and the census certificates. The Trace Index Lean build runs separately.
+For Lean, follow the [build and audit instructions](lean/README.md) from the `lean/` subdirectory. The [full audit log](lean/audit-4.13.0-rc3.txt) records the axiom dependencies. The repository workflow checks file hashes and the census certificates. The [Trace Index Lean workflow](../.github/workflows/trace-lean.yml) fetches the pinned Mathlib build and runs the full axiom audit separately.
 
 For the census certificates, run the following from this folder with Python 3.9 or later and its standard library.
 

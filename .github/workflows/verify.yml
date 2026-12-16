@@ -69,7 +69,7 @@ jobs:
 
           root = Path.cwd()
           count = 0
-          for doc in [root / "README.md", *root.glob("*/README.md")]:
+          for doc in [root / "README.md", root / "GUIDE.md", *root.glob("*/README.md")]:
               for link in re.findall(r"\]\(([^)\s]+)\)", doc.read_text()):
                   url = urlsplit(link)
                   if url.scheme or url.netloc or not url.path:
