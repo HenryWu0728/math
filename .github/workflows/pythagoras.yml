@@ -1,0 +1,43 @@
+name: Integral Pythagoras checks
+
+on:
+  push:
+    paths:
+      - 'integral-pythagoras/**'
+      - '.github/workflows/pythagoras.yml'
+  pull_request:
+    paths:
+      - 'integral-pythagoras/**'
+      - '.github/workflows/pythagoras.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [dyadic, quadratic, further, spectral]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: integral-pythagoras
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run both implementations
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          if [[ "$SUITE" == spectral ]]; then
+            python3 -B spectral/computations/spectral_certificate.py
+            python3 -B spectral/verification/spectral_crosscheck.py
+          else
+            python3 -B "$SUITE/verify.py" --suite both
+          fi

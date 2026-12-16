@@ -1,0 +1,38 @@
+name: Trace index Lean audit
+
+on:
+  push:
+    paths:
+      - 'trace-index/lean/**'
+      - '.github/workflows/trace-lean.yml'
+  pull_request:
+    paths:
+      - 'trace-index/lean/**'
+      - '.github/workflows/trace-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: trace-index/lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends elan zstd
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Fetch the pinned Mathlib build
+        run: lake exe cache get
+      - name: Rebuild all modules and audit theorem axioms
+        run: python3 -B verify.py --single
