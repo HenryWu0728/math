@@ -21,7 +21,7 @@ theorem linear_R {a v : R} {n : ℕ} (hv : D.Lo v t) :
   rw [hr,show a*(1+n*v+v^2*r) = a+n*(a*v)+v^2*(a*r) by ring,
     map_add,((hv.pow 2).right _).vanish,add_zero]
 
-theorem large (hz : f.val=0) (ht : D.Lo p.T D.e) : f.a ≠ p.A := by
+theorem large (hz : D.Lo f.val (D.e*(f.s+1)+1)) (ht : D.Lo p.T D.e) : f.a ≠ p.A := by
   intro ha
   have hh := f.zero_like hz ha
   have hu := p.U_lo ht le_rfl

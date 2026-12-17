@@ -15,17 +15,17 @@ namespace Probe
 variable {p} (f : Probe p)
 
 omit [CharP k 3] [PerfectRing k 3] in
-theorem zero_like (hz : f.val=0) (ha : f.a=p.A) :
+theorem zero_like (hz : D.Lo f.val (D.e*(f.s+1)+1)) (ha : f.a=p.A) :
     D.Lo (p.eval p.A p.B (1+3^f.s*f.u)) (D.e*(f.s+1)+1) := by
   have h := f.like
-  rw [hz,zero_sub,ha,f.agree ha] at h
-  simpa [N] using h.neg
+  rw [ha,f.agree ha] at h
+  simpa [N] using hz.sub h
 
-theorem half (hz : f.val=0) (ht : D.Ex p.T t) (he : D.e=t*2) (hs : 0 < f.s)
+theorem half (hz : D.Lo f.val (D.e*(f.s+1)+1)) (ht : D.Ex p.T t) (he : D.e=t*2) (hs : 0 < f.s)
     (hZ : p.A=1 → ∃ w, p.T^2=3*w ∧ D.rd w=1) : False := by
   have tp := ht.le p.small
   have ha : f.a=p.A := by
-    by_contra h;exact (f.diff_pair ht (by omega) h).2.2.ne hz
+    by_contra h;exact (f.diff_pair ht (by omega) h).2.2.reject hz (by rw [Nat.mul_add,Nat.mul_one];omega)
   have hp := p.pair_lo (i:=0) ht (by simpa) hs (f.zero_like hz ha)
   rw [Nat.sub_zero] at hp
   obtain ⟨a,c,eq,ha',hc⟩ := p.term0_form f.u hs

@@ -40,7 +40,12 @@ theorem quad_formula {Z : R} (ho : f.order=2) (hZ : p.T^(2*3^(l+1))=3*Z)
   obtain ⟨ha,hs⟩ := f.ord_two ho
   obtain ⟨c,_,hc,h⟩ := m.formula (Z:=Z) (by rwa [ho])
   have hq : 3 ≤ 3^(l+1) := Nat.pow_le_pow_right (n:=3) (by decide) (Nat.succ_pos _)
-  have e := h hn hp (hn'.trans (Nat.mul_le_mul_left t hq))
+  have cut : n ≤ D.cut := by
+    have eq := m.he
+    rw [ho] at eq
+    have := Nat.mul_le_mul_left (t*2) hq
+    unfold Place.cut;omega
+  have e := h hn hp (hn'.trans (Nat.mul_le_mul_left t hq)) cut
   have hh : -c⁻¹^(3^(l+1)) = (p.A*p.B)^(3^(l+1)) := by
     rw [hc ho,inv_neg,inv_inv,Odd.neg_pow (by exact (by decide : Odd 3).pow),neg_neg]
   obtain ⟨x,y⟩ := f.quadratic m.ht.lo hn hn' hp hs ha

@@ -18,14 +18,27 @@ The key observation is local. If $x,y$ are units in $\overline{\mathbb Q}_3$ and
 
 ## Lean formalization
 
-[Theorem 1.1 in Lean](lean/CKW.lean) covers all positive degrees satisfying the hypotheses above. The proof uses finite polynomial expansions for the local argument.
+The [Lean development](lean/CKW.lean) proves Theorems 1.1 and 6.1. It uses finite polynomial expansions for the local argument.
+
+For Theorem 6.1, write $S_n=1+x^n+y^n$ for $3$-adic units $x,y$ in $\overline{\mathbb Q}_3$, with $v(3)=1$. For $I=\{a,b,c\}$ write $n=3^{r_n}d_n$ with $3\nmid d_n$. Assume the $r_n$ are not all equal. Let $s$ be the maximum of $0$ and the $v_3(d_j-d_i)$ for $i<j$ with $r_i=r_j$. Then
+
+$$
+\min_{n\in I}v(S_n)\le\max\{5/3,1+s\}.
+$$
+
+This holds for all $0<a<b<c$ satisfying the valuation hypothesis. For every integer $s\ge 0$, equality occurs even with $\gcd(I)=1$ and $6\mid abc$.
 
 | Declaration | Statement |
 | --- | --- |
-| [`CKW.ckw`](lean/CKW.lean#L17-L21) | The equivalence above, using mathlib’s `RingTheory.Sequence.IsRegular` |
-| [`CKW.ckw_zeros`](lean/CKW.lean#L24-L32) | The origin is the only common complex zero if and only if $6\mid abc$ |
+| [`CKW.ckw`](lean/CKW.lean#L17-L21) | Theorem 1.1, using mathlib’s `RingTheory.Sequence.IsRegular` |
+| [`CKW.ckw_zeros`](lean/CKW.lean#L24-L33) | The origin is the only common complex zero if and only if $6\mid abc$ |
+| [`CKW.theorem_6_1`](lean/CKW.lean#L35-L47) | The sharp bound and existence of equality for every spacing |
+| [`CKW.bound`](lean/CKW/Bound.lean#L129) | The upper bound without coprimality or parity assumptions |
+| [`CKW.sharpness`](lean/CKW/Sharpness.lean#L81) | Equality with both arithmetic conditions |
+| [`CKW.Sharp.at_zero`](lean/CKW/Sharpness.lean#L34) | $I=\{3,8,33\}$, $S_8=0$ and minimum $5/3$ |
+| [`CKW.Sharp.at_positive`](lean/CKW/Sharpness.lean#L51) | $I=\{1,6,3(2+3^s)\}$ for $s\ge 1$, $S_1=S_6=0$ and minimum $1+s$ |
 
-[Check.lean](lean/Check.lean) expands the power sums and checks the exact axiom dependencies of both theorems. They use only `propext`, `Classical.choice` and `Quot.sound`. The independent Nanoda checker verified all 61,238 declarations in the exported dependency graph. The quantitative estimate and sharpness examples in Theorem 6.1 remain outside the formalization.
+[Check.lean](lean/Check.lean) expands the power sums, valuation and spacing. It guards eight declarations against changes to their axiom dependencies. Each uses only `propext`, `Classical.choice` and `Quot.sound`. The independent Nanoda checker verified all 61,586 declarations in the exported dependency graph.
 
 [GitHub Actions](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml) runs the full verification on pushes and pull requests that change the Lean project or its workflow. You can also start a run manually. To reproduce it with Lean 4.37.0, run these commands from the repository root.
 

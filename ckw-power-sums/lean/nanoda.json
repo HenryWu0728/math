@@ -6,7 +6,16 @@
   "unpermitted_axiom_hard_error": true,
   "nat_extension": true,
   "string_extension": true,
-  "pp_declars": ["CKW.ckw", "CKW.ckw_zeros"],
+  "pp_declars": [
+    "CKW.ckw",
+    "CKW.ckw_zeros",
+    "CKW.theorem_6_1",
+    "CKW.bound",
+    "CKW.sharpness",
+    "CKW.Sharp.at_zero",
+    "CKW.Sharp.at_positive",
+    "CKW.normal"
+  ],
   "pp_output_path": ".lake/ckw.types",
   "pp_options": {"proofs": false, "width": 100},
   "print_success_message": true

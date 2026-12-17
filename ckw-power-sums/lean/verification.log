@@ -1,41 +1,50 @@
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-✔ [4994/5108] Built CKW.Break (312ms)
-✔ [5436/5788] Built CKW.Blocks (605ms)
-✔ [6126/6599] Built CKW.Depth (798ms)
-✔ [6533/6599] Built CKW.Regular (677ms)
-✔ [6535/6599] Built CKW.Residue (808ms)
-✔ [6537/6599] Built CKW.Socle (740ms)
-✔ [6539/6599] Built CKW.DVR (758ms)
-✔ [6541/6599] Built CKW.Cube (937ms)
-✔ [6543/6599] Built CKW.Approx (618ms)
-✔ [6545/6599] Built CKW.Cells (605ms)
-✔ [6547/6599] Built CKW.Chart (697ms)
-✔ [6549/6599] Built CKW.MainTerm (874ms)
-✔ [6551/6599] Built CKW.Order (788ms)
-✔ [6553/6599] Built CKW.Tie (691ms)
-✔ [6555/6599] Built CKW.Probe (727ms)
-✔ [6557/6599] Built CKW.Taylor (813ms)
-✔ [6559/6599] Built CKW.Lead (1.2s)
-✔ [6561/6599] Built CKW.Multiple (818ms)
-✔ [6563/6599] Built CKW.Coefficients (675ms)
-✔ [6565/6599] Built CKW.Distinct (1.1s)
-✔ [6567/6599] Built CKW.Pair (837ms)
-✔ [6569/6599] Built CKW.Quadratic (861ms)
-✔ [6571/6599] Built CKW.One (577ms)
-✔ [6573/6599] Built CKW.Half (709ms)
-✔ [6575/6599] Built CKW.Large (655ms)
-✔ [6577/6599] Built CKW.Constants (718ms)
-✔ [6579/6599] Built CKW.Base (759ms)
-✔ [6581/6599] Built CKW.Lift (842ms)
-✔ [6583/6599] Built CKW.Local (864ms)
-✔ [6585/6599] Built CKW.Units (588ms)
-✔ [6587/6599] Built CKW.Field (712ms)
-✔ [6589/6599] Built CKW.Zeros (747ms)
-✔ [6591/6599] Built CKW.Coprime (718ms)
-✔ [6593/6599] Built CKW.Sufficient (729ms)
-✔ [6595/6599] Built CKW.Necessary (730ms)
-✔ [6597/6599] Built CKW (609ms)
-Build completed successfully (6599 jobs).
+✔ [4988/5258] Built CKW.Break (286ms)
+✔ [6156/6619] Built CKW.Blocks (558ms)
+✔ [6533/6619] Built CKW.Depth (741ms)
+✔ [6535/6619] Built CKW.Regular (612ms)
+✔ [6537/6619] Built CKW.Residue (695ms)
+✔ [6539/6619] Built CKW.Socle (561ms)
+✔ [6541/6619] Built CKW.DVR (672ms)
+✔ [6543/6619] Built CKW.Cube (848ms)
+✔ [6545/6619] Built CKW.Approx (603ms)
+✔ [6547/6619] Built CKW.Cells (579ms)
+✔ [6549/6619] Built CKW.Chart (686ms)
+✔ [6551/6619] Built CKW.MainTerm (862ms)
+✔ [6553/6619] Built CKW.Order (760ms)
+✔ [6555/6619] Built CKW.Tie (677ms)
+✔ [6557/6619] Built CKW.Probe (699ms)
+✔ [6559/6619] Built CKW.Taylor (785ms)
+✔ [6561/6619] Built CKW.Lead (1.2s)
+✔ [6563/6619] Built CKW.Precision (619ms)
+✔ [6565/6619] Built CKW.Multiple (812ms)
+✔ [6567/6619] Built CKW.Coefficients (663ms)
+✔ [6569/6619] Built CKW.Distinct (1.1s)
+✔ [6571/6619] Built CKW.Pair (853ms)
+✔ [6573/6619] Built CKW.Quadratic (870ms)
+✔ [6575/6619] Built CKW.One (569ms)
+✔ [6577/6619] Built CKW.Half (701ms)
+✔ [6579/6619] Built CKW.Large (655ms)
+✔ [6581/6619] Built CKW.Constants (787ms)
+✔ [6583/6619] Built CKW.Base (802ms)
+✔ [6585/6619] Built CKW.Lift (825ms)
+✔ [6587/6619] Built CKW.Local (973ms)
+✔ [6589/6619] Built CKW.Units (773ms)
+✔ [6591/6619] Built CKW.Adjustment (861ms)
+✔ [6593/6619] Built CKW.Field (761ms)
+✔ [6595/6619] Built CKW.Indices (737ms)
+✔ [6597/6619] Built CKW.Zeros (832ms)
+✔ [6599/6619] Built CKW.Bound (850ms)
+✔ [6601/6619] Built CKW.Coprime (814ms)
+✔ [6603/6619] Built CKW.Roots (972ms)
+✔ [6605/6619] Built CKW.Sufficient (782ms)
+✔ [6607/6619] Built CKW.Positive (793ms)
+✔ [6609/6619] Built CKW.Eighth (825ms)
+✔ [6611/6619] Built CKW.Necessary (766ms)
+✔ [6613/6619] Built CKW.Endpoint (1.6s)
+✔ [6615/6619] Built CKW.Sharpness (671ms)
+✔ [6617/6619] Built CKW (612ms)
+Build completed successfully (6619 jobs).
 def CKW.powerSum.{u_1} : (k : Type u_1) → [inst : CommRing k] → ℕ → CKW.Poly k :=
 fun k [CommRing k] n => X 0 ^ n + X 1 ^ n + X 2 ^ n
 CKW.ckw {a b c : ℕ} (ap : 0 < a) (ab : a < b) (bc : b < c) (gcd : (a.gcd b).gcd c = 1) :
@@ -47,6 +56,36 @@ CKW.ckw_zeros {a b c : ℕ} (ap : 0 < a) (ab : a < b) (bc : b < c) (gcd : (a.gcd
     6 ∣ a * b * c
 'CKW.ckw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CKW.ckw_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+CKW.theorem_6_1 :
+  (∀ (a b c : ℕ),
+      0 < a →
+        a < b →
+          b < c →
+            CKW.Mixed a b c →
+              ∀ (x y : PadicAlgCl 3),
+                ‖x‖ = 1 →
+                  ‖y‖ = 1 →
+                    min (CKW.v3 (CKW.S x y a)) (min (CKW.v3 (CKW.S x y b)) (CKW.v3 (CKW.S x y c))) ≤
+                      ↑(max (5 / 3) (1 + ↑(CKW.spacing a b c)))) ∧
+    ∀ (s : ℕ),
+      ∃ a b c x y,
+        0 < a ∧
+          a < b ∧
+            b < c ∧
+              (a.gcd b).gcd c = 1 ∧
+                6 ∣ a * b * c ∧
+                  CKW.Mixed a b c ∧
+                    CKW.spacing a b c = s ∧
+                      ‖x‖ = 1 ∧
+                        ‖y‖ = 1 ∧
+                          min (CKW.v3 (CKW.S x y a)) (min (CKW.v3 (CKW.S x y b)) (CKW.v3 (CKW.S x y c))) =
+                            ↑(max (5 / 3) (1 + ↑s))
+'CKW.theorem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CKW.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CKW.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CKW.Sharp.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CKW.Sharp.at_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CKW.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying CKW
 replaying CKW.Pair
 replaying CKW.Units
@@ -68,7 +107,9 @@ replaying CKW.Coprime
 replaying CKW.Distinct
 replaying CKW.Probe
 replaying CKW.Depth
+replaying CKW.Bound
 replaying CKW.Blocks
+replaying CKW.Adjustment
 replaying CKW.Field
 replaying CKW.Order
 replaying CKW.Large
@@ -76,14 +117,27 @@ replaying CKW.Taylor
 replaying CKW.Lead
 replaying CKW.Base
 replaying CKW.Tie
+replaying CKW.Precision
 replaying CKW.Zeros
+replaying CKW.Indices
 replaying CKW.Chart
 replaying CKW.Local
 replaying CKW.Necessary
 replaying CKW.Quadratic
 replaying CKW.One
+replaying CKW.Roots
 replaying CKW.Socle
+replaying CKW.Eighth
+replaying CKW.Endpoint
+replaying CKW.Positive
+replaying CKW.Sharpness
 Lean default kernel accepts the solution
-Checked 61238 declarations with no errors
+Checked 61586 declarations with no errors
 theorem CKW.ckw :
 theorem CKW.ckw_zeros :
+theorem CKW.theorem_6_1 :
+theorem CKW.bound :
+theorem CKW.sharpness (s : Nat) :
+theorem CKW.Sharp.at_zero :
+theorem CKW.Sharp.at_positive (s : Nat) (hs : LT.lt (OfNat.ofNat 0) s) :
+theorem CKW.normal : Eq (CKW.v3 (OfNat.ofNat 3)) (OfNat.ofNat 1) := _

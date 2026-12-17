@@ -12,7 +12,7 @@ variable [CharP k 3] [PerfectRing k 3]
 
 namespace Base
 variable {B : Base D x y m} {f : B.chart.Probe} (M : f.Multiple t l)
-variable (C : Base D (x^(3^(l+1))) (y^(3^(l+1))) d)
+variable {Y : R} (C : Base D (x^(3^(l+1))) Y d)
 variable (hx : f.x=x^d) (ha : f.a=D.rd x ^ d)
 include hx ha M
 

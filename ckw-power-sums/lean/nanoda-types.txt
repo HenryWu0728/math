@@ -22,6 +22,89 @@ theorem CKW.ckw_zeros :
     (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul (HMul.hMul a b) c)) :=
   _
 
+theorem CKW.theorem_6_1 :
+  And
+    (forall (a b c : Nat),
+    LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt b c → CKW.Mixed a b c → (forall (x y :
+        PadicAlgCl (OfNat.ofNat 3)),
+    Eq (Norm.norm x) (OfNat.ofNat 1) → Eq (Norm.norm y) (OfNat.ofNat 1) → LE.le
+      (Min.min (CKW.v3 (CKW.S x y a)) (Min.min (CKW.v3 (CKW.S x y b)) (CKW.v3 (CKW.S x y c))))
+      (WithTop.some
+        (Max.max (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 3))
+          (HAdd.hAdd (OfNat.ofNat 1) (Nat.cast (CKW.spacing a b c)))))))
+    (forall (s : Nat),
+    Exists
+      (fun (a : Nat) =>
+      Exists
+        (fun (b : Nat) =>
+        Exists
+          (fun (c : Nat) =>
+          Exists
+            (fun (x : PadicAlgCl (OfNat.ofNat 3)) =>
+            Exists
+              (fun (y : PadicAlgCl (OfNat.ofNat 3)) =>
+              And (LT.lt (OfNat.ofNat 0) a)
+                (And (LT.lt a b)
+                  (And (LT.lt b c)
+                    (And (Eq (Nat.gcd (Nat.gcd a b) c) (OfNat.ofNat 1))
+                      (And (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul (HMul.hMul a b) c))
+                        (And (CKW.Mixed a b c)
+                          (And (Eq (CKW.spacing a b c) s)
+                            (And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                              (And (Eq (Norm.norm y) (OfNat.ofNat 1))
+                                (Eq
+                                  (Min.min (CKW.v3 (CKW.S x y a))
+                                    (Min.min (CKW.v3 (CKW.S x y b)) (CKW.v3 (CKW.S x y c))))
+                                  (WithTop.some
+                                    (Max.max (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 3))
+                                      (HAdd.hAdd (OfNat.ofNat 1) (Nat.cast s))))))))))))))))))) :=
+  _
+
+theorem CKW.bound :
+  forall {a b c : Nat},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt b c → CKW.Mixed a b c → (forall (x y :
+      CKW.K₃),
+  Eq (Norm.norm x) (OfNat.ofNat 1) → Eq (Norm.norm y) (OfNat.ofNat 1) → LE.le
+    (Min.min (CKW.v3 (CKW.S x y a)) (Min.min (CKW.v3 (CKW.S x y b)) (CKW.v3 (CKW.S x y c))))
+    (WithTop.some (CKW.threshold (CKW.spacing a b c)))) :=
+  _
+
+theorem CKW.sharpness (s : Nat) :
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (b : Nat) =>
+      Exists
+        (fun (c : Nat) =>
+        Exists
+          (fun (x : CKW.K₃) =>
+          Exists (fun (y : CKW.K₃) => CKW.Sharp.Attained a b c s x y))))) :=
+  _
+
+theorem CKW.Sharp.at_zero :
+  Exists
+    (fun (x : CKW.K₃) =>
+    Exists
+      (fun (y : CKW.K₃) =>
+      And (CKW.Sharp.Attained (OfNat.ofNat 3) (OfNat.ofNat 8) (OfNat.ofNat 33) (OfNat.ofNat 0) x y)
+        (Eq (CKW.S x y (OfNat.ofNat 8)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem CKW.Sharp.at_positive (s : Nat) (hs : LT.lt (OfNat.ofNat 0) s) :
+  Exists
+    (fun (x : CKW.K₃) =>
+    Exists
+      (fun (y : CKW.K₃) =>
+      And
+        (CKW.Sharp.Attained (OfNat.ofNat 1) (OfNat.ofNat 6)
+          (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd (OfNat.ofNat 2) (HPow.hPow (OfNat.ofNat 3) s))) s x
+          y)
+        (And (Eq (CKW.S x y (OfNat.ofNat 1)) (OfNat.ofNat 0))
+          (Eq (CKW.S x y (OfNat.ofNat 6)) (OfNat.ofNat 0))))) :=
+  _
+
+theorem CKW.normal : Eq (CKW.v3 (OfNat.ofNat 3)) (OfNat.ofNat 1) := _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

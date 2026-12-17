@@ -34,3 +34,71 @@ example (a b c : ℕ) (ha : 0 < a) (hab : a < b) (hbc : b < c)
 #print axioms CKW.ckw
 #print axioms CKW.ckw_zeros
 
+/- The two families are checked separately so their indices cannot silently change. -/
+noncomputable section
+namespace Specification
+
+open scoped Classical
+
+private def index (a : ℕ) := multiplicity 3 a
+private def gap (a b : ℕ) :=
+  if index a = index b then multiplicity 3 (b / 3^index b - a / 3^index a) else 0
+private def spacing (a b c : ℕ) := max (gap a b) (max (gap a c) (gap b c))
+private def val (x : PadicAlgCl 3) : WithTop ℝ :=
+  if x = 0 then ⊤ else ↑(Real.log ‖x‖ / Real.log ‖(3 : PadicAlgCl 3)‖)
+private def least (x y : PadicAlgCl 3) (a b c : ℕ) :=
+  min (val (1+x^a+y^a)) (min (val (1+x^b+y^b)) (val (1+x^c+y^c)))
+private def equality (a b c s : ℕ) (x y : PadicAlgCl 3) : Prop :=
+  0 < a ∧ a < b ∧ b < c ∧ Nat.gcd (Nat.gcd a b) c = 1 ∧ 6 ∣ a*b*c ∧
+  ¬(index a = index b ∧ index b = index c) ∧ spacing a b c = s ∧
+  ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ least x y a b c = ↑(max (5/3 : ℝ) (1+(s:ℝ)))
+
+example : val 3 = 1 := CKW.normal
+example : val 0 = ⊤ := by simp [val]
+
+example (a b c : ℕ) (ha : 0 < a) (hab : a < b) (hbc : b < c)
+    (mixed : ¬(index a = index b ∧ index b = index c))
+    (x y : PadicAlgCl 3) (hx : ‖x‖=1) (hy : ‖y‖=1) :
+    least x y a b c ≤ ↑(max (5/3 : ℝ) (1+(spacing a b c : ℝ))) :=
+  CKW.theorem_6_1.1 a b c ha hab hbc mixed x y hx hy
+
+example (s : ℕ) : ∃ a b c x y, equality a b c s x y := CKW.theorem_6_1.2 s
+example : ∃ x y, equality 3 8 33 0 x y ∧ 1+x^8+y^8=0 := CKW.Sharp.at_zero
+example (s : ℕ) (hs : 0 < s) :
+    ∃ x y, equality 1 6 (3*(2+3^s)) s x y ∧ 1+x^1+y^1=0 ∧ 1+x^6+y^6=0 :=
+  CKW.Sharp.at_positive s hs
+
+end Specification
+end
+
+#check CKW.theorem_6_1
+
+/-- info: 'CKW.theorem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CKW.theorem_6_1
+#print axioms CKW.theorem_6_1
+
+/-- info: 'CKW.bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CKW.bound
+#print axioms CKW.bound
+
+/-- info: 'CKW.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CKW.sharpness
+#print axioms CKW.sharpness
+
+/-- info: 'CKW.Sharp.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CKW.Sharp.at_zero
+#print axioms CKW.Sharp.at_zero
+
+/-- info: 'CKW.Sharp.at_positive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CKW.Sharp.at_positive
+#print axioms CKW.Sharp.at_positive
+
+/-- info: 'CKW.normal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CKW.normal
+#print axioms CKW.normal

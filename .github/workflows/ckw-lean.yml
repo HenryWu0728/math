@@ -38,5 +38,5 @@ jobs:
           lean --version
       - name: Fetch the mathlib dependencies of CKW
         run: lake exe cache get CKW
-      - name: Build, check both statements and axioms, and replay the proofs
+      - name: Check CKW, Theorem 6.1, sharpness and axiom dependencies
         run: sh verify.sh --external

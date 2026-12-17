@@ -56,8 +56,12 @@ theorem diff_index {g : Probe p} {u : ℕ} (r : g.Multiple u j) (hl : l<j) : Fal
   have hj : n ≤ t*3^j := hn.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hl))
   have he := hn.trans m.bound
   have np : 0 < n := by unfold n;omega
-  have e := (H he np hn).symm.trans (H' he np (hj.trans (Nat.mul_le_mul_left _
-    (Nat.pow_le_pow_right (by decide) (Nat.le_succ _)))))
+  have cut : n ≤ D.cut := by
+    have := m.bound
+    rw [pow_succ,← mul_assoc] at this
+    unfold n Place.cut;omega
+  have e := (H he np hn cut).symm.trans (H' he np (hj.trans (Nat.mul_le_mul_left _
+    (Nat.pow_le_pow_right (by decide) (Nat.le_succ _)))) cut)
   have lag : D.tr n g.x ^ (3^j) = D.co he g.a ^ (3^j) ∧
       D.tr n g.y ^ (3^j) = D.co he g.b ^ (3^j) := by
     have ht := m.ht.lo

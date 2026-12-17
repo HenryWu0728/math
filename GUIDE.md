@@ -32,7 +32,7 @@ Select a problem for its proof guide and verification details, or a title for th
 
 For $0<a<b<c$ with $\gcd(a,b,c)=1$, put $p_n=X^n+Y^n+Z^n$. **Theorem 1.1** proves that $p_a,p_b,p_c$ form a regular sequence over $\mathbb C$ exactly when $6\mid abc$.
 
-**Theorem 1.2** gives the local obstruction. For fixed $3$-adic units $x,y$, three distinct positive indices at which $1+x^n+y^n=0$ must have the same $3$-adic valuation. **Theorem 6.1** gives a sharp bound for approximate zeros. The proof uses no finite search. [Lean verifies Theorem 1.1](ckw-power-sums/lean/CKW.lean), including the equivalent common-zero criterion. Theorem 6.1 is proved in the paper.
+**Theorem 1.2** gives the local obstruction. For fixed $3$-adic units $x,y$, three distinct positive indices at which $1+x^n+y^n=0$ must have the same $3$-adic valuation. **Theorem 6.1** gives a sharp bound for approximate zeros. The proof uses no finite search. [Lean verifies Theorem 1.1](ckw-power-sums/lean/CKW.lean), including the equivalent common-zero criterion, and [Theorem 6.1](ckw-power-sums/lean/CKW.lean#L35-L47), including [both equality constructions](ckw-power-sums/lean/CKW/Sharpness.lean#L34-L88).
 
 ### Integral Pythagoras numbers and root discriminants
 

@@ -1,6 +1,6 @@
 module
 
-public import CKW.Lead
+public import CKW.Precision
 
 @[expose] public section
 
@@ -18,15 +18,14 @@ variable {l : ℕ}
 structure Multiple (f : Probe p) (t l : ℕ) : Prop where
   ht : D.Ex p.T t
   he : D.e = t*f.order*3^(l+1)
-  hz : 1+f.x^(3^(l+1))+f.y^(3^(l+1))=0
+  hz : D.Lo (1+f.x^(3^(l+1))+f.y^(3^(l+1))) (D.e+D.cut)
 
 theorem make_multiple (l : ℕ) (hx : D.rd f.x=f.a) (hy : D.rd f.y=f.b)
-    (hz : 1+f.x^(3^(l+1))+f.y^(3^(l+1))=0) : ∃ t, f.Multiple t l := by
+    (hz : D.Lo (1+f.x^(3^(l+1))+f.y^(3^(l+1))) (D.e+D.cut)) : ∃ t, f.Multiple t l := by
   have hx' : D.rd f.x ≠ 0 := hx ▸ f.ha
   have hy' : D.rd f.y ≠ 0 := hy ▸ f.hb
   have he : D.Ex (f.val^(3^(l+1))) D.e := by
-    rw [pow_succ] at hz ⊢
-    exact (D.from_multiple hx' hy' l hz).2.1
+    exact D.multi_ex hx' hy' hz
   obtain ⟨r,hr⟩ := D.at_some (show f.val ≠ 0 from fun h ↦ he.ne (by rw [h,zero_pow (by positivity)]))
   have eq := he.unique (hr.pow _)
   have rp : 0 < r := by by_contra! e; have := D.ep; rw [show r=0 by omega,zero_mul] at eq;omega
@@ -58,7 +57,7 @@ theorem ratio : ∃ Z : R, p.T^(f.order*3^(l+1))=3*Z := by
 
 theorem formula {Z : R} (hZ : p.T^(f.order*3^(l+1))=3*Z) :
     ∃ c : k, c ≠ 0 ∧ (f.order=2 → c= -(p.A*p.B)⁻¹) ∧
-    ∀ {n : ℕ} (hn : n ≤ D.e), 0 < n → n ≤ t*3^(l+1) →
+    ∀ {n : ℕ} (hn : n ≤ D.e), 0 < n → n ≤ t*3^(l+1) → n ≤ D.cut →
       D.tr n Z = D.co hn (-((c⁻¹)^(3^(l+1)))) * G (D.tr n f.x) (D.tr n f.y) ^ (3^l) := by
   have ht := m.ht
   have tp := m.tp
@@ -72,18 +71,20 @@ theorem formula {Z : R} (hZ : p.T^(f.order*3^(l+1))=3*Z) :
   have hv : f.val = p.T^f.order*(D.lf c+a) := by linear_combination ha
   have hsmall : D.Lo a t := (ht.pow f.order).cancel (by rw [← ha];exact D.same.mp hc')
   obtain ⟨g,hg,hg'⟩ := D.cube_bridge f.x f.y l
-  rw [← pow_succ, m.hz,← val,hv,mul_pow,← pow_mul,hZ] at hg
-  have eq : Z*(D.lf c+a)^(3^(l+1)) + g = 0 :=
-    mul_left_cancel₀ D.at_three.ne (by rw [mul_zero];linear_combination -hg)
+  rw [← pow_succ,← val,hv,mul_pow,← pow_mul,hZ] at hg
+  have eq : D.Lo (Z*(D.lf c+a)^(3^(l+1)) + g) D.cut := by
+    apply D.at_three.cancel
+    rw [mul_add,← mul_assoc,← hg]
+    exact m.hz
   refine ⟨c,hc,h2,?_⟩
-  intro n hn hp hq
+  intro n hn hp hq hcut
   have := D.third_char hp hn
   have hgn : D.tr n g = G (D.tr n f.x) (D.tr n f.y) ^ (3^l) := by
     have H : D.tr D.e g = D.tr D.e (G f.x f.y ^ (3^l)) := by rw [map_pow,mapG];exact hg'
     rw [((D.same.mp H).down hn).eq,map_pow,mapG]
-  have e := congrArg (D.tr n) eq
+  have e := (eq.down hcut).vanish
   have hh : D.tr n a^(3^(l+1))=0 := by rw [← map_pow];exact ((hsmall.pow _).down hq).vanish
-  rw [map_add,map_mul,map_pow,map_add,D.to_co hn,add_pow_expChar_pow,hh,add_zero,hgn,map_zero] at e
+  rw [map_add,map_mul,map_pow,map_add,D.to_co hn,add_pow_expChar_pow,hh,add_zero,hgn] at e
   have h1 : D.co hn c ^ (3^(l+1)) * D.co hn (c⁻¹) ^ (3^(l+1))=1 := by
     rw [← mul_pow,← map_mul,mul_inv_cancel₀ hc,map_one,one_pow]
   rw [map_neg,map_pow (D.co hn)]

@@ -14,11 +14,13 @@ lake env lean -DwarningAsError=true Check.lean
 lake env leanchecker -v CKW
 
 if [ "${1:-}" = "--external" ]; then
-  lake env leanexport CKW -- CKW.ckw CKW.ckw_zeros > .lake/ckw.ndjson
+  set -- CKW.ckw CKW.ckw_zeros CKW.theorem_6_1 CKW.bound CKW.sharpness \
+    CKW.Sharp.at_zero CKW.Sharp.at_positive CKW.normal
+  lake env leanexport CKW -- "$@" > .lake/ckw.ndjson
   lake env leanchecker-paranoid --from-export .lake/ckw.ndjson
   : > .lake/ckw.types
   lake env nanoda_bin nanoda.json
-  grep '^theorem CKW.ckw :' .lake/ckw.types
-  grep '^theorem CKW.ckw_zeros :' .lake/ckw.types
+  for name do
+    grep -F "theorem $name " .lake/ckw.types
+  done
 fi
-
