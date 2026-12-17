@@ -1,0 +1,52 @@
+{
+  "python": "3.13.18",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "comparison": {
+    "gcd_first_two": "x^16 + 2*x^15 + x^13 + x^12 + x^9 + x^8 + 2*x^6 + x^5",
+    "gcd_all": "x^6 + x^3",
+    "cubic": "x^3 + x^2 + x + 2",
+    "quadratic_remainder": "2*x + 2",
+    "v3_integer_resultant_2_84_119": 76
+  },
+  "binomial_coefficients": 64692,
+  "valuations_3_8_33_mod_27": [
+    "5/3",
+    null,
+    "5/3"
+  ],
+  "last_valuation_s_1_through_30": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31"
+  ]
+}

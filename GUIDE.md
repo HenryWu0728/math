@@ -14,6 +14,7 @@ Select a problem for its proof guide and verification details, or a title for th
 
 | Problem and guide | Manuscript (PDF) | Source | Verification scope |
 | --- | --- | --- | --- |
+| [Conca–Krattenthaler–Watanabe 2.10](ckw-power-sums/README.md) | [Regular sequences of three power sums](ckw-power-sums/three-power-sums.pdf) | [TeX](ckw-power-sums/three-power-sums.tex) | Written proof and [exact checks](ckw-power-sums/computations/README.md) |
 | [Daans–Gajović–Man–Yatsyna §4 (3), (5)](integral-pythagoras/README.md) | [Integral Pythagoras numbers and root discriminants](integral-pythagoras/integral-pythagoras.pdf) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.pdf) | [Paper](integral-pythagoras/integral-pythagoras.tex) · [Supplement](integral-pythagoras/integral-pythagoras-supplement.tex) | Written proof + [7 finite checks](integral-pythagoras/verify.py) |
 | [Question (5) · Dyadic results](integral-pythagoras/RESULTS.md) | [Unramified two](integral-pythagoras/dyadic-finiteness.pdf) · [Quadratic completions](integral-pythagoras/quadratic-dyadic.pdf) · [Further restrictions](integral-pythagoras/further-restrictions.pdf) | [TeX and data](integral-pythagoras/README.md#papers-and-supporting-files) | [Proofs and exact checks](integral-pythagoras/README.md#reproduction) |
 | [Mixed differences](integral-pythagoras/RESULTS.md#other-results) | [Determinant ideals and tables of three squares](integral-pythagoras/determinant-ideals.pdf) | [TeX](integral-pythagoras/determinant-ideals.tex) | Written proof · Rank and position hypotheses |
@@ -24,6 +25,14 @@ Select a problem for its proof guide and verification details, or a title for th
 | [Hoang–Matsuoka 4.7](trace-index/README.md) | [Canonical powers one step below the extremal trace index](trace-index/trace-index.pdf) | [TeX](trace-index/trace-index.tex) · [Figure](trace-index/runs.pdf) | [Lean 4](trace-index/lean/) · Type, four families and canonical powers · [174 examples checked in Python](trace-index/README.md#census-certificates) |
 
 ## Research summaries
+
+### Regular sequences of three power sums
+
+**Project** [Three power sums](ckw-power-sums/README.md) · [Conca, Krattenthaler and Watanabe, Conjecture 2.10](https://arxiv.org/pdf/0801.2662#page=6)
+
+For $0<a<b<c$ with $\gcd(a,b,c)=1$, put $p_n=X^n+Y^n+Z^n$. **Theorem 1.1** proves that $p_a,p_b,p_c$ form a regular sequence over $\mathbb C$ exactly when $6\mid abc$.
+
+**Theorem 1.2** gives the local obstruction. For fixed $3$-adic units $x,y$, three distinct positive indices at which $1+x^n+y^n=0$ must have the same $3$-adic valuation. **Theorem 6.1** gives a sharp bound for approximate zeros. The proof uses no finite search.
 
 ### Integral Pythagoras numbers and root discriminants
 
@@ -99,6 +108,8 @@ Theorem 1.1 states the result. Sections 2–4 establish the classification, and 
 Run the commands from the repository root. [SHA256SUMS](SHA256SUMS) covers the manuscripts, sources, figures and verification files.
 
 ### Check the mathematical evidence
+
+**Three power sums.** The [reproduction guide](ckw-power-sums/computations/README.md) describes both optional checks with Python and python-flint. One checks local calculations and the other uses elimination modulo auxiliary primes for all eligible triples up to maximum degree 100.
 
 To check the **integral Pythagoras numbers** project, use Python 3.9+ and a C++17 compiler supporting `__int128` and `-ftrapv`. The [reproduction guide](integral-pythagoras/README.md#reproduction) links the sample outputs, input data and separate implementations. The final two commands check numerical inequalities in the conditional note.
 

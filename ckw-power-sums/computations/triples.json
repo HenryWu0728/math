@@ -1,0 +1,47 @@
+{
+  "python": "3.13.18",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "max_degree": 100,
+  "eligible": 80954,
+  "by_3adic_order": {
+    "one divisible by three": 54384,
+    "two with equal positive orders": 13213,
+    "two with different positive orders": 13357
+  },
+  "prime_log": [
+    {
+      "prime": 5,
+      "certified": 69950,
+      "remaining": 11004
+    },
+    {
+      "prime": 7,
+      "certified": 10073,
+      "remaining": 931
+    },
+    {
+      "prime": 11,
+      "certified": 848,
+      "remaining": 83
+    },
+    {
+      "prime": 13,
+      "certified": 77,
+      "remaining": 6
+    },
+    {
+      "prime": 17,
+      "certified": 4,
+      "remaining": 2
+    },
+    {
+      "prime": 19,
+      "certified": 2,
+      "remaining": 0
+    }
+  ],
+  "uncertified": []
+}
