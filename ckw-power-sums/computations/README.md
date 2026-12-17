@@ -8,6 +8,7 @@ Run from the project directory with a local Python environment.
 uv venv --cache-dir .cache/uv --python 3.13 .venv
 uv pip install --cache-dir .cache/uv --python .venv/bin/python python-flint==0.9.0
 .venv/bin/python computations/check_local.py
+.venv/bin/python computations/check_examples.py
 .venv/bin/python computations/check_triples.py 100
 ```
 
@@ -21,6 +22,15 @@ The development environment also contained SymPy 1.14.0, mpmath 1.3.0 and NumPy 
 * The rational binomial identities and group bounds were tested on 64,692 coefficients. The code specifies the numerator and denominator lists, the six valuations of r−1 and the index range, including negative r−1 with positive r.
 * Independent arithmetic for the first sharpness example uses the ring modulo 27 obtained by adjoining i²=−1 and T³=3(i−T). The first polynomial is irreducible modulo 3 and the second is Eisenstein over that unramified ring. Since T has valuation 1/3, cubing a principal unit of depth at least 1/3 three times gives 1 modulo 27. Thus 8 can be inverted modulo 27 in the exponent. The power 81 lifts elements of the residue field with nine elements to their Teichmüller representatives modulo 27. The values for degrees 3, 8 and 33 are 5/3, at least 3, and 5/3. A JSON null means zero to working precision.
 * For s = 1 through 30, the exact quotient of precision 33 uses a root T of (1+(1+T)⁶+(2+T)⁶)/2. The leading coefficient is normalized by the modular inverse of 2. The defining polynomial is Eisenstein at 3. Setting x=1+T, y=−2−T, the third sum has valuation s+1 in every case. In either quotient the valuations of different nonzero terms of degree below the ramification degree have distinct fractional parts. This justifies reading valuations below the working precision from the power basis.
+
+## Direct checks of Sections 6 and 7
+
+[Source](check_examples.py) · CPython 3.13.18, python-flint 0.9.0, same environment as above. Run with assertions enabled.
+
+The script evaluates the sums directly modulo 9 in two separate rings over the unramified quadratic extension with $i^2=-1$. Each defining polynomial is Eisenstein, so in degree $h$ the order of 9 in the parameter $T$ is $2h$. These calculations use the power basis and the ring helper from the local checks.
+
+- For $T^3=3(i-T)$, the script lifts the two eighth roots one digit at a time, starting at $1+i$ and $1-i$. It finds $S_8=0$, $S_3=3T^2$ and $S_{33}=-3T^2$ modulo 9. Thus the two nonzero sums both have valuation $5/3$.
+- For $T^9=3i$, take $x=[1+i]+T$ and $y=-1-x$. The ninth power of $1+i$ gives its Teichmüller representative modulo 9. The script checks $S_1=0$, $v(S_{72})=4/3$ and $v(S_{75})=10/9$. This tests the first example of Theorem 7.1.
 
 ## Independent elimination test
 

@@ -2,9 +2,10 @@
 
 [![CKW Lean](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml)
 
-Working paper · 17 December 2026 · Research project initiated by Zhuoheng Wu
+Zhuoheng Wu · School of Mathematics and Statistics, Wuhan University  
+Preprint · 17 December 2026 · 16 pages
 
-[Paper (PDF)](three-power-sums.pdf) · [LaTeX source](three-power-sums.tex) · [Lean proof](lean/CKW.lean) · [Verification record](lean/VERIFICATION.md) · [Exact checks](computations/README.md) · [All manuscripts](../README.md#manuscript-directory)
+[Preprint (PDF)](three-power-sums.pdf) · [LaTeX source](three-power-sums.tex) · [Source ZIP](ckw-hexagon-source.zip) · [Lean proof](lean/CKW.lean) · [Verification record](lean/VERIFICATION.md) · [Exact checks](computations/README.md) · [All manuscripts](../README.md#manuscript-directory)
 
 ## Main result
 
@@ -15,6 +16,14 @@ p_a,p_b,p_c\text{ form a regular sequence in }\mathbb C[X,Y,Z]\quad\Longleftrigh
 $$
 
 The key observation is local. If $x,y$ are units in $\overline{\mathbb Q}_3$ and three distinct positive integers $n$ satisfy $1+x^n+y^n=0$, then all three integers have the same $3$-adic valuation. In the presence of an even degree, a common projective zero can be normalized to give such units. The gcd condition and divisibility by three then give a contradiction.
+
+## Further results
+
+- **Theorem 7.1.** For fixed degrees with pairwise distinct $3$-adic valuations, a finite calculation over the residue field determines the largest possible minimum of the three valuations of the sums. If the largest two degree valuations differ by $r$, the minimum is at most $1+3^{-r-1}$. The bound is sharp for every pair of gaps. For example, the optimum for degrees $1,72,75$ is $10/9$.
+- **Theorem 8.1.** For positive odd degrees $m<n<p$ of gcd one with $3\mid mnp$, a common projective zero with no zero coordinate requires degree valuations $(0,k,k+r)$ in that order, with $k,r\ge1$ and $3\mid r$.
+- **Proposition 8.3.** If all three degrees are prime to $3$ and have gcd one, a common zero at units with two coincident residue pairs must be the pair of primitive cube roots of unity.
+
+Section 8 leaves two cases of [Melánová, Sturmfels and Winter, Conjecture 12](https://arxiv.org/pdf/2106.13981#page=6) as Questions 8.2 and 8.4. The results in Sections 7–8 are outside the current Lean verification.
 
 ## Lean formalization
 
@@ -55,15 +64,18 @@ For the Lean-only checks, use `sh verify.sh`. See the [proof map and external ch
 | Pages | Argument |
 | --- | --- |
 | 1–2 | Theorems 1.1 and 1.2 and the reduction to units at 3 |
-| 3–4 | A multiple of 3 determines both the valuation of a local parameter and coefficients in a truncated polynomial ring |
+| 2–4 | A multiple of 3 determines both the valuation of a local parameter and coefficients in a truncated polynomial ring |
 | 5–6 | A binomial expansion restricts when two degrees prime to 3 can give simultaneous zeros |
-| 6–8 | Sections 4 and 5 exclude both divisibility patterns. Remark 5.1 shows why the quadratic term in (5.3) matters |
-| 9–10 | Theorem 6.1 gives a sharp bound for approximate zeros and examples attaining it |
+| 6–9 | Sections 4 and 5 exclude both divisibility patterns. Remark 5.1 shows why the quadratic term in (5.3) matters |
+| 9–11 | Theorem 6.1 gives a sharp bound for approximate zeros and examples attaining it |
+| 11–12 | Theorem 7.1 computes the optimum for distinct degree valuations |
+| 13–15 | Section 8 studies the possible common projective zeros beyond regularity |
+| 15–16 | Appendix A proves the regularity criterion and the local prerequisites |
 
-The paper addresses regularity. The more general description of all common projective zeros when $6\nmid abc$ in [Melánová, Sturmfels and Winter, Conjecture 12](https://arxiv.org/pdf/2106.13981#page=6) is outside its scope.
+The [source ZIP](ckw-hexagon-source.zip) contains only `main.tex`, byte-for-byte identical to [three-power-sums.tex](three-power-sums.tex). Both build with pdfLaTeX. See the [previous edition](https://github.com/HenryWu0728/math/tree/573a6b3334cfbee8eedb51e7ca2e6b75f90e60fc/ckw-power-sums) for the original presentation.
 
 ## Verification
 
-OpenAI Codex contributed substantially to the mathematical arguments, writing, software and formalization. A separate Codex session reviewed the written proof internally. The manuscript has not undergone external peer review. No priority claim is made.
+OpenAI Codex contributed substantially to the mathematical arguments, writing, software and formalization. Separate Codex sessions reviewed the proofs internally. Google Gemini provided editorial suggestions. The manuscript has not undergone external peer review. No priority claim is made.
 
 The proof is independent of computation. The [optional checks](computations/README.md) test the local expansions and sharpness examples, and separately exclude common zeros by modular elimination for all 80,954 eligible triples with $c\le100$. See the [build instructions](../README.md#rebuild-a-manuscript) to compile the standalone TeX file.

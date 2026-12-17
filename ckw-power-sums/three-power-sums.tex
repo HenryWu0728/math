@@ -1,30 +1,16 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[a4paper,textwidth=155mm,textheight=235mm,centering,headsep=8mm,footskip=12mm]{geometry}
-\usepackage[final]{microtype}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,textwidth=151mm,textheight=234mm,centering,headsep=7mm]{geometry}
+\usepackage{microtype}
 \usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage{needspace}
-\usepackage{fancyhdr}
-\definecolor{ink}{HTML}{173950}
-\definecolor{accent}{HTML}{125965}
-\usepackage[colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent,
+\usepackage[hidelinks,pdfauthor={Zhuoheng Wu},
  pdftitle={Regular sequences of three power sums},
- pdfsubject={A 3-adic proof of the Conca--Krattenthaler--Watanabe conjecture}]{hyperref}
+ pdfkeywords={power sums, regular sequences, common zeros, 3-adic valuations},
+ pdfsubject={The Conca--Krattenthaler--Watanabe conjecture in three variables}]{hyperref}
 \usepackage{bookmark}
-\pagestyle{fancy}
-\fancyhf{}
-\setlength{\headheight}{14pt}
-\ifdefined\JournalExport\renewcommand{\headrulewidth}{0pt}
-\else
-\fancyhead[L]{\footnotesize\scshape\color{ink}Regular sequences of three power sums}
-\fancyhead[R]{\footnotesize\color{ink}\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\fi
 \setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
-\setlength{\parindent}{1.3em}
 \setlength{\emergencystretch}{1em}
 \widowpenalty=10000
 \clubpenalty=10000
@@ -34,6 +20,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\C}{\mathbb C}
@@ -50,37 +38,36 @@
 \newcommand{\pair}[1]{P_{#1}}
 \newcommand{\eqn}[1]{\eqref{#1}}
 \newcommand{\casehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
-\newcommand{\preprintdate}{17 December 2026}
-\begin{document}
-\thispagestyle{empty}
-\begin{center}
-{\LARGE\bfseries\color{ink}Regular sequences of three power sums\par}
-\vspace{7pt}
-{\large A \(3\)-adic proof of the Conca--Krattenthaler--Watanabe conjecture\par}
-\vspace{9pt}
-{\normalsize Research project initiated by \textbf{Zhuoheng Wu}\par}
-{\small\color{accent}Working paper \quad\textperiodcentered\quad \preprintdate\par}
-\vspace{4pt}
-{\footnotesize OpenAI Codex contributed to the proof and writing. A separate Codex session reviewed the proof.\par}
-{\footnotesize This manuscript has not undergone external peer review.\par}
-\end{center}
-\begin{abstract}
-For positive integers \(a<b<c\) with \(\gcd(a,b,c)=1\), the forms \(X^n+Y^n+Z^n\) of
-degrees \(a,b,c\) form a regular sequence over \(\C\) exactly when
-\(6\mid abc\). We prove a local statement. For a pair of \(3\)-adic units
-\(x,y\), three distinct positive integers \(n\) satisfying
-\(1+x^n+y^n=0\) must have the same \(3\)-adic valuation.
-On the curve given by one degree prime to \(3\), a degree divisible by
-\(3\) determines the valuation of a local parameter \(T\) and the first
-coefficients of a unit \(T^H/3\). The third equation imposes incompatible
-conditions on these coefficients. We also obtain a sharp upper bound on
-the minimum valuation of the three sums. The proof is independent
-of any computation over a range of degrees.
-\end{abstract}
 
-\section{The conjecture and the local statement}\label{sec:intro}
-Put \(p_n=X^n+Y^n+Z^n\). Our main result is Conjecture~2.10 of
-Conca, Krattenthaler and Watanabe~\cite{CKW}.
+\title{Regular sequences of three power sums}
+\author{Zhuoheng Wu}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan, China}
+\email{2024302011099@whu.edu.cn}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 13F20, 05E05. Secondary 11S05}
+\keywords{Power sums, regular sequences, common zeros, \(3\)-adic valuations}
+
+\begin{document}
+\begin{abstract}
+Let \(p_n=X^n+Y^n+Z^n\). We prove the conjecture of Conca,
+Krattenthaler and Watanabe that for positive integers \(a<b<c\)
+with \(\gcd(a,b,c)=1\), the sequence \(p_a,p_b,p_c\) is regular
+in \(\C[X,Y,Z]\) if and only if \(6\mid abc\).
+The main step is local. For fixed units \(x,y\in\overline{\Q}_3\),
+any three distinct positive integers \(n\) satisfying \(1+x^n+y^n=0\)
+have the same \(3\)-adic valuation. We give sharp bounds for approximate
+zeros. If the degree valuations are pairwise distinct and the two
+largest differ by \(r\), at least one sum has valuation at most
+\(1+3^{-r-1}\). We determine the optimum for each such triple by
+a finite calculation over the residue field. We also restrict the
+possible common projective zeros when \(6\nmid abc\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For \(n\ge1\), let \(p_n=X^n+Y^n+Z^n\).
+We prove the following conjecture of Conca, Krattenthaler and
+Watanabe~\cite[Conjecture~2.10]{CKW}.
 
 \begin{theorem}\label{thm:ckw}
 Let \(0<a<b<c\) be integers with \(\gcd(a,b,c)=1\).
@@ -88,194 +75,189 @@ Then \(p_a,p_b,p_c\) form a regular sequence in \(\C[X,Y,Z]\)
 if and only if \(6\mid abc\).
 \end{theorem}
 
-The original paper proves the necessity and several families of the
-converse. Mel\'anov\'a, Sturmfels and Winter~\cite[Conjecture~12]{MSW}
-propose a stronger description of the projective zero set even when
-\(6\nmid abc\). Conca, Singh and Soundararajan~\cite[Theorems~4.1 and~5.1]{CSS}
-prove that description when \(a=1\) and show that for each fixed \(a\)
-only finitely many triples could violate Theorem~\ref{thm:ckw}.
-Abedelfatah~\cite{Ab} treats the degrees \(r,r+1,3r+j\) for \(j=1,2\).
-We use a local obstruction that is independent of the relative sizes of
-the three degrees.
+Conca, Krattenthaler and Watanabe~\cite{CKW} proved necessity
+and established sufficiency for several families of triples.
+Mel\'anov\'a, Sturmfels and Winter~\cite[Conjecture~12]{MSW}
+conjectured a description of all common projective zeros, including
+the case \(6\nmid abc\). Conca, Singh and Soundararajan~\cite[Theorems~4.1 and~5.1]{CSS}
+proved this description for \(a=1\) and showed that for each fixed
+\(a\) there are only finitely many possible counterexamples to
+Theorem~\ref{thm:ckw}. Abedelfatah~\cite{Ab} treated the triples
+\((r,r+1,3r+j)\) for \(j=1,2\).
 
-Write \(v\) for the valuation on \(\overline{\Q}_3\) with \(v(3)=1\),
-and \(\vthree\) for its restriction to rational numbers, with
-\(v(0)=\infty\). Put
-\(S_n(x,y)=1+x^n+y^n\).
+The two prime factors of \(6\) play different roles. Under the gcd hypothesis, an even
+degree forces all three coordinates of a suitably normalized common
+zero to be \(3\)-adic units. Divisibility of \(abc\) by \(3\)
+then conflicts with the next theorem, since the degrees have gcd \(1\).
+
+Let \(v\) be the valuation on \(\overline{\Q}_3\) normalized by
+\(v(3)=1\), with \(v(0)=\infty\). Write \(\vthree\) for its
+restriction to \(\Q_3\). For \(n\ge1\) put \(S_n(x,y)=1+x^n+y^n\).
 
 \begin{theorem}\label{thm:local}
 Let \(x,y\in\overline{\Q}_3\) satisfy \(v(x)=v(y)=0\).
-If \(S_n(x,y)=0\) for three distinct positive integers \(n\),
-then their \(3\)-adic valuations are equal.
+If \(S_a(x,y)=S_b(x,y)=S_c(x,y)=0\) for distinct positive
+integers \(a,b,c\), then \(\vthree(a)=\vthree(b)=\vthree(c)\).
 \end{theorem}
 
-To see the main difficulty, divide out the common power of \(3\)
-by raising \(x,y\) to that power. Suppose \(S_m=S_{Qd}=0\) with
-\(3\nmid md\) and \(Q=3^k>1\). Cubing shows that \(v(S_d)=1/Q\).
-On \(S_m=0\) let \(h\) be the order of vanishing of the reduction of
-\(S_d\) at the residue point. A local parameter \(T\) then satisfies
-\(v(T)=1/(Qh)\). If the third degree is also divisible by \(3\), we
-compare the two resulting formulas for \(T^{Qh}/3\). If the third
-degree is prime to \(3\), a binomial expansion restricts \(Qh\) to
-a short list of possible differences of exponents. The only remaining
-possibility is \(h=2\). In that case a comparison through degree two
-in \(T\) suffices.
+\begin{proof}[Proof of Theorem~\ref{thm:ckw} assuming Theorem~\ref{thm:local}]
+The sequence is regular if and only if the three forms have no
+common projective zero. We include an elementary proof of this
+criterion in Appendix~\ref{app:facts}.
 
-Section~\ref{sec:sharp} gives a quantitative version. When the
-degree valuations are not all equal, write \(s=0\) if they are
-pairwise distinct. Otherwise take the two degrees of equal valuation,
-remove the power of \(3\) from each and let \(s\) be the valuation of
-their difference. At any pair of units, at least one of the three
-sums has valuation at most \(\max\{5/3,1+s\}\). Both terms are needed,
-even for triples satisfying the hypotheses of Theorem~\ref{thm:ckw}
-with \(6\mid abc\).
+If \(2\nmid abc\), all three forms vanish at \([1:-1:0]\).
+If \(3\nmid abc\), they vanish at \([1:\omega:\omega^2]\),
+where \(\omega\) is a primitive cube root of unity.
 
-\clearpage
-\subsection*{Deduction of Theorem~\ref{thm:ckw}}
-\enlargethispage{2\baselineskip}
-First recall why it suffices to decide whether there is a common
-projective zero. For a regular sequence the Hilbert series of the
-quotient is \((1-t^a)(1-t^b)(1-t^c)/(1-t)^3\), a polynomial.
-A projective zero would give nonzero classes in arbitrarily high degrees
-by taking powers of a coordinate nonzero at that point.
-
-For the converse, the common projective zeros of \(p_a,p_b\) are finite
-and algebraic. Indeed, on \(Z=1\) elimination of \(Y\) gives
+Conversely, suppose \(6\mid abc\) and let \(P\) be a common
+projective zero. We first check that its coordinate ratios are
+algebraic. On the chart \(Z=1\), eliminating \(Y\) from the first
+two equations gives
 \begin{equation}\label{eq:elim}
  (1+X^a)^b-(-1)^{a+b}(1+X^b)^a=0.
 \end{equation}
-The coefficient of \(X^a\) is \(b\), so there are only finitely many
-possible \(X\), all algebraic. The same applies to \(Y\), and permuting
-the variables covers all three charts. Choose a linear form \(L\) whose line misses
-this finite set. The restrictions of \(p_a,p_b\) to \(L=0\) are coprime
-binary forms since a common linear factor would give a common point
-on the line. In particular \(p_a,p_b\) are coprime. Moreover, \(L\)
-is a nonzerodivisor on \(M=\C[X,Y,Z]/(p_a,p_b)\). Indeed, in a relation
-\(Lf=g p_a+h p_b\) the pair \((g,h)\) reduces modulo \(L\) to a multiple
-of \((p_b,-p_a)\). Subtract a lift of that multiple and cancel \(L\).
-Thus the first two forms are a regular sequence and \(M\) injects into
-\(M[L^{-1}]\). In the chart \(L=1\), the algebra of the two equations
-is finite dimensional. To see this, their top homogeneous parts are
-the two coprime binary forms, whose quotient has polynomial Hilbert
-series \((1-t^a)(1-t^b)/(1-t)^2\), so all sufficiently high monomials
-reduce to lower degree. If the three forms have no common projective
-zero, \(p_c\) is a unit in this chart algebra, since each maximal ideal
-has residue field \(\C\). Inverting \(L\) gives the chart algebra with
-\(L,L^{-1}\) adjoined, and \(p_c\) is the product of its chart restriction
-and \(L^c\). It is thus a unit in \(M[L^{-1}]\) and a nonzerodivisor
-on \(M\). The three forms generate a proper ideal by homogeneity.
+Since \(a<b\), the coefficient of \(X^a\) is \(b\ne0\).
+Thus \(X\) is algebraic, and the same holds for \(Y\).
+Symmetry covers the other charts. In particular the first two
+forms alone have only finitely many common projective zeros.
 
-If all degrees are odd, \([1:-1:0]\) is a common zero. If none is
-divisible by \(3\), so is \([1:\omega:\omega^2]\) for a primitive cube
-root \(\omega\). Conversely, suppose \(6\mid abc\) and take a projective
-zero. Its coordinate ratios generate a number field by
-\eqn{eq:elim}. Embed that field in \(\overline{\Q}_3\) by adjoining
-the generators successively and choosing roots of their minimal
-polynomials. Normalize by a coordinate of least valuation,
-so the point is \([x:y:1]\) with \(v(x),v(y)\ge0\).
-If \(x\) reduces to zero, then the reduction of \(y\) has all three
-powers equal to \(-1\). Its square is \(1\) by the gcd hypothesis,
-contradicting the even degree in characteristic \(3\). The same applies
-to \(y\). Both are units, so Theorem~\ref{thm:local} contradicts
-\(3\mid abc\) and \(\gcd(a,b,c)=1\). \hfill\(\square\)
+The coordinates in any such chart therefore generate a number field.
+Embed this field in \(\overline{\Q}_3\) by choosing roots of
+successive minimal polynomials. Divide by a coordinate of least
+valuation and permute the coordinates to write \(P=[x:y:1]\)
+with \(v(x),v(y)\ge0\).
+If \(x\) reduces to zero, the residue \(z\) of \(y\) satisfies
+\(z^a=z^b=z^c=-1\). Thus the order of \(z^2\) divides
+\(\gcd(a,b,c)=1\). An even exponent would then give
+\(1=-1\) in characteristic \(3\). Interchanging \(x\) and \(y\)
+excludes the other possibility.
+Both coordinates are units. By Theorem~\ref{thm:local} the three
+degrees have the same \(3\)-adic valuation. Their gcd is \(1\),
+so this valuation is zero, contrary to \(3\mid abc\).
+\end{proof}
 
-\section{What a degree divisible by three determines}\label{sec:ram}
-We work in a finite extension \(K/\Q_3\) containing \(x,y\), with
-valuation ring \(\OO\), maximal ideal \(\pp\) and residue field
-\(\kk\). A bar denotes reduction modulo \(\pp\).
-Congruences modulo \(3\) in \(\OO\) mean reduction modulo \(3\OO\),
-which can retain nilpotents.
+\subsection*{The local argument}
+Suppose that three sums vanish and that the degree valuations
+are not all equal. Divide the degrees by their largest common power
+of \(3\) and raise the coordinates to that power. We now have
+\(S_m=S_{Qd}=0\), where \(3\nmid md\) and \(Q=3^k>1\).
+Frobenius gives \(S_{Qd}\equiv S_d^Q\pmod 3\).
+The difference has valuation exactly \(1\) by \eqn{eq:mod9},
+so \(v(S_d)=1/Q\).
 
-For completeness, the facts about \(K\) that we need follow directly
-from the field norm. In a basis over \(\Q_3\), let \(\|z\|\) be the
-maximum of the coordinate absolute values, and put
-\[
- |z|=\bigl|\operatorname{N}_{K/\Q_3}(z)\bigr|_3^{1/[K:\Q_3]} .
-\]
-This multiplicative function extends \(|\cdot|_3\) and is compatible
-in towers. It is bounded above and away from zero on \(\|z\|=1\)
-by compactness, since the norm is a polynomial nonzero there.
-Here the compactness of \(\Z_3\) follows by successively fixing digits
-in a subsequence. Scaling gives \(c\|z\|\le |z|\le C\|z\|\)
-for positive constants \(c,C\). Thus
-\(\left|\sum z_i\right|\le (C/c)\max |z_i|\) for any finite sum.
-Apply this to the binomial expansion of \((x+y)^n\) and take
-\(n\)-th roots as \(n\to\infty\) to get the ultrametric inequality.
-It follows that \(v=-\log_3|\cdot|\) is a valuation. The comparison
-of norms gives completeness of \(K\) and compactness of its unit
-ball \(\OO\), so the discrete quotient \(\kk=\OO/\pp\) is finite.
+Section~\ref{sec:ram} parametrizes the curve \(S_m=0\) near the
+residue point. If the reduction of \(S_d\) has order \(h\) in
+the parameter \(T\), then \(v(T)=1/(Qh)\). There is more information
+in the next digit. The same calculation determines \(T^{Qh}/3\)
+modulo \(3\) as a truncated power series in \(T\).
+Terms of degree less than \(Qh\) can be read off separately
+because their valuations are distinct and less than \(1\).
 
-\clearpage
-\subsection*{Coefficients and parameters}
-We use a complete subring \(\mathcal R\subset\OO\) with residue field \(\kk\)
-and maximal ideal \(3\mathcal R\), all of whose nonzero elements have integral
-valuation. Here is a construction. Lift the minimal polynomial of a
-generator of \(\kk/\F_3\) to a monic polynomial over \(\Z_3\).
-The chosen simple root lifts to a root \(\eta\in\OO\) by Newton iteration,
-since the derivative is a unit and each step at least doubles the
-valuation of the error. Take \(\mathcal R=\Z_3[\eta]\). In the power basis of
-length \([\kk:\F_3]\) the valuation of a nonzero sum is the least
-valuation of its coefficients, by linear independence after reduction.
-This also gives completeness. Elements of valuation zero have inverses
-by lifting their residue inverses by a geometric series.
-For \(A\in\kk^\times\) let \(\tm A\in \mathcal R\) be the unique lift satisfying
-\(\tm A^{|\kk|-1}=1\), obtained by the same simple-root argument.
-These lifts are multiplicative.
+The third degree leads to three cases.
+\begin{itemize}
+\item If the two multiples of \(3\) have different valuations,
+their series for \(T^{Qh}/3\) disagree in a specific coefficient.
+\item If the two multiples have the same valuation, raising the
+coordinates to the power \(Q\) gives two degrees prime to \(3\).
+The cancellation criterion of Section~\ref{sec:two} then restricts
+\(h\). Section~\ref{sec:two-mult} treats both cases.
+\item If only one degree is divisible by \(3\), the same criterion
+forces \(h=2\). Section~\ref{sec:one-mult} rules this out by
+comparing coefficients through degree two.
+\end{itemize}
 
-For \(z\in\pp\) and a rational \(r\) with denominator prime to \(3\),
-we use the convergent series
-\[
- (1+z)^r=\sum_{j\ge0}\binom rj z^j.
-\]
-Its coefficients lie in \(\Z_3\) by approximating \(r\) with nonnegative
-integers. The tails have valuations tending uniformly to infinity
-for \(r\in\Z_3\) and fixed \(z\in\pp\). The exponent laws therefore
-follow by continuity, and the series gives
-the unique root with residue \(1\) when extracting a root of order
-prime to \(3\). Indeed, for such an order the geometric sum at a
-principal unit is a unit.
+\subsection*{Further results}
+When the degree valuations are not all equal, how large can the
+minimum of the three valuations \(v(S_n)\) be?
+Theorem~\ref{thm:sharp} gives a sharp bound in terms of the spacing
+of degrees with equal valuation. If all three valuations are distinct
+and the two largest differ by \(r\), Theorem~\ref{thm:profile}
+gives the sharper bound \(1+3^{-r-1}\) and a finite test for the
+optimal value for each triple. Finally, Section~\ref{sec:odd}
+uses Theorem~\ref{thm:local} to study the common zeros predicted
+by Mel\'anov\'a, Sturmfels and Winter, both for odd degrees and
+for degrees prime to \(3\).
 
-Assume \(x,y\) are units with \(S_m=0\) and \(3\nmid m\).
-Write \(S_j=S_j(x,y)\), and set
+\section{A local parameter and its leading terms}\label{sec:ram}
+On the curve \(S_m=0\), with \(3\nmid m\), a second equation of
+degree \(Qd\) divisible by \(3\) determines both the valuation of
+a parameter and a unit modulo \(3\). We keep the error term in
+Proposition~\ref{prop:Z} for use with approximate zeros.
+
+Work in a finite extension \(K/\Q_3\) containing \(x,y\).
+Let \(\OO\) be its valuation ring, \(\pp\) its maximal ideal
+and \(\kk=\OO/\pp\) its residue field. A bar denotes reduction
+modulo \(\pp\). We also reduce modulo \(3\OO\). An element of
+valuation strictly between \(0\) and \(1\) vanishes in \(\kk\)
+but survives in \(\OO/3\OO\). This distinction will let us
+compare coefficients in \eqn{eq:inject}.
+
+We use the complete subring \(\mathcal R\subseteq\OO\) with
+residue field \(\kk\) and maximal ideal \(3\mathcal R\).
+In particular, \(\kk=\mathcal R/3\mathcal R\) embeds in
+\(\OO/3\OO\). For \(A\in\kk^\times\) we write \(\tm A\)
+for its Teichm\"uller lift, the unique lift of order prime to \(3\).
+For \(z\in\pp\) and \(r\in\Z_3\), we define \((1+z)^r\)
+by the binomial series. Appendix~\ref{app:facts} recalls these
+constructions.
+
+\subsection*{A parameter on the curve}
+Fix units \(x,y\) with \(S_m(x,y)=0\) and \(3\nmid m\).
+Write \(S_j=S_j(x,y)\) and set
 \[
  \pair j=(A_j,B_j)=(\res x^{\,j},\res y^{\,j}),\qquad
  (A,B)=\pair m,\qquad D=AB,\qquad A+B=-1.
 \]
-On \(S_m=0\) write
+The Teichm\"uller lifts of \(A,B\) do not sum to \(-1\).
+Write \(P\) for the error and \(T,T_y\) for the deviations
+of \(x^m,y^m\) from their lifts. Thus
 \begin{equation}\label{eq:T}
  \alpha=\tm A,\quad \beta=\tm B,\quad P=1+\alpha+\beta,\quad
  T=x^m-\alpha,\qquad T_y=y^m-\beta=-P-T .
 \end{equation}
-We have \(v(P)=1\). In fact for any units \(U,V\), if
-\(F=1+U+V\) and \(E=U+V+UV\), then
+To see that \(v(P)=1\), we use the following identity. For
+\(F=1+U+V\) and \(E=U+V+UV\) we have
 \begin{equation}\label{eq:cube}
  1+U^3+V^3=F^3+3(UV-FE).
 \end{equation}
-Take \(U,V\) to be the lifts of the cube roots of \(A,B\) in \(\kk\).
-Then \(F\in3\mathcal R\) and \(UV-FE\) is a unit, so the right
-side of \eqn{eq:cube} has valuation exactly \(1\).
+Take \(U,V\) to be the Teichm\"uller lifts of the cube roots of
+\(A,B\) in \(\kk\). Then \(\res F^3=1+A+B=0\), so
+\(F\in3\mathcal R\). The left side of \eqn{eq:cube} is \(P\).
+On the right, \(UV-FE\) is a unit and \(F^3\in27\mathcal R\).
+Hence \(v(P)=1\).
 
-For \(3\nmid j\) put \(r=j/m\). Factoring each coordinate as its
-multiplicative lift times a principal unit gives
+For \(3\nmid j\) put \(r=j/m\).
+The principal unit \(x^j/\tm{A_j}\) has \(m\)-th power
+\((x^m/\alpha)^j=(1+T/\alpha)^j\).
+Uniqueness of the principal \(m\)-th root, applied also to \(y\), gives
 \begin{equation}\label{eq:series}
  x^j=\tm{A_j}(1+T/\alpha)^r,\qquad
  y^j=\tm{B_j}(1+T_y/\beta)^r .
 \end{equation}
-Reduction of these series in \(\mathcal R[[T]]\) modulo \(3\mathcal R\), with \(t\) the
-formal variable after reduction, gives
+In particular, \(T\) parametrizes the points of \(S_m=0\) in
+the residue class of \((x,y)\). For each \(T\in\pp\), take
+\(T_y=-P-T\) and \(j=1\) in \eqn{eq:series} to recover the
+unique pair in this class with the prescribed value of \(T\).
+
+Regard \(T\) for the moment as a formal variable.
+Substituting \(T_y=-P-T\) makes sense in \(\mathcal R[[T]]\),
+since the coefficient of \(T^i\) in \((-P-T)^\ell\) is divisible
+by \(P^{\ell-i}\) for \(\ell\ge i\) and \(P\in3\mathcal R\).
+Reducing the coefficients modulo \(3\mathcal R\) and writing
+\(t\) for the variable after reduction, we obtain
 \begin{equation}\label{eq:f}
  u_j=A_j(1+t/A)^r,\qquad
  w_j=B_j(1-t/B)^r,\qquad f_j=1+u_j+w_j
  \quad\text{in }\kk[[t]].
 \end{equation}
-The exponents here use the reduced binomial coefficients. The
-substitution \(T_y=-P-T\) is legitimate since \(P\in3\mathcal R\).
-In particular coefficients of any fixed degree converge in \(\mathcal R\).
-We write \(O(t^j)\) for an element of \(t^j\kk[[t]]\).
+Here the powers use reduced binomial coefficients. We write
+\(O(t^i)\) for an element of \(t^i\kk[[t]]\).
 
-\needspace{11\baselineskip}
+If \(v(S_j)<1\), the first nonzero term of \(f_j\) determines
+\(v(S_j)\). We now compute the degree of this term.
+
 \begin{lemma}\label{lem:h}
-Let \(j\ne m\), \(3\nmid j\), and \(1+A_j+B_j=0\). Put
+Let \(j\ne m\), \(3\nmid j\), and \(1+A_j+B_j=0\). For \(i\ge0\) put
 \(\epsilon_i=1\) if \(A^{3^i}=A\), and \(\epsilon_i=0\) otherwise.
 Then \(h(j)=\inord f_j\) is given by
 \begin{equation}\label{eq:h}
@@ -290,10 +272,12 @@ In particular, \(h(j)=2\) exactly when the pairs agree and
 \end{lemma}
 
 \begin{proof}
-The linear coefficient is \(r(A_j/A-B_j/B)\). Its vanishing is
-equivalent to equality of the two pairs since both pairs sum to \(-1\).
-If they agree and \(s=0\), the quadratic coefficient is
-\(\binom r2(A^{-1}+B^{-1})=-1/D\).
+The linear coefficient is \(r(A_j/A-B_j/B)\). Since \(r\) is a
+unit, this vanishes precisely when the pairs are proportional.
+Both coordinate sums are \(-1\), so proportional pairs are equal.
+Assume henceforth that \(\pair j=\pair m\).
+If \(s=0\), then \(r\equiv-1\pmod3\), and the quadratic coefficient
+is \(\binom r2(A^{-1}+B^{-1})=-1/D\).
 For \(s>0\) write \(q=3^s\) and \(r=1+q b\) with \(b\in\Z_3^\times\).
 In characteristic \(3\), \((1+z)^r=(1+z)(1+z^q)^b\).
 Consequently
@@ -301,21 +285,29 @@ Consequently
  f_j=\res b\,t^q\left(\frac{A^q-A}{D^q}-\frac{t}{D^q}\right)
        +O(t^{2q}).
 \end{equation}
-Here \(A^{1-q}-B^{1-q}=(A^q-A)/D^q\) and
-\(A^{-q}+B^{-q}=-1/D^q\). This proves \eqn{eq:h}.
+Here \(A^{1-q}-B^{1-q}=(AB^q-BA^q)/D^q=(A^q-A)/D^q\)
+and \(A^{-q}+B^{-q}=-1/D^q\).
+The coefficient of \(t^q\) vanishes precisely when \(A^q=A\).
+In that case the coefficient of \(t^{q+1}\) is nonzero, since
+\(q+1<2q\). This proves \eqn{eq:h}.
 \end{proof}
 
+\subsection*{Recovering coefficients from valuations}
 For a positive integer \(H\) with \(v(T)=1/H\), substitution gives an
 injection
 \begin{equation}\label{eq:inject}
  \kk[t]/(t^H)\ \longrightarrow\ \OO/3\OO,\qquad t\longmapsto T\bmod 3\OO .
 \end{equation}
-Indeed, lift coefficients to \(\mathcal R\). Nonzero terms of degree less than
-\(H\) have distinct valuations in \([0,1)\), so the first cannot cancel.
-We use this injection to compare coefficients in the following formula.
+Indeed, \(T^H\in3\OO\), so the map is well defined.
+Lift the coefficients of a nonzero polynomial of degree less
+than \(H\) to \(\mathcal R\), taking zero coefficients to zero.
+The nonzero terms have distinct valuations \(j/H<1\).
+The term of least degree therefore survives modulo \(3\OO\).
+We can thus recover the coefficients from the value at \(T\).
 
 \begin{proposition}\label{prop:Z}
-Suppose \(S_{Qd}=0\), where \(Q=3^k>1\) and \(3\nmid d\).
+Let \(x,y\) be units with \(S_m=0\) and \(3\nmid m\).
+Suppose also that \(v(S_{Qd})>1\), where \(Q=3^k>1\) and \(3\nmid d\).
 Then \(1+A_d+B_d=0\), \(d\ne m\), and
 \begin{equation}\label{eq:dist}
  v(S_d)=1/Q,\qquad v(T)=1/H,\qquad H=Q h(d).
@@ -324,51 +316,88 @@ Write
 \[
  g_d=u_d w_d-f_d(u_d+w_d+u_d w_d).
 \]
-Under \eqn{eq:inject} the class of \(T^H/3\) is represented by the unit
+Define the unit
 \begin{equation}\label{eq:Z}
  Z_{Q,d}(t)=-\frac{g_d(t)^{Q/3}}{(f_d(t)/t^{h(d)})^Q}
-                  \quad\bmod t^H .
+                  \quad\text{in }\kk[[t]] .
 \end{equation}
+Let \(L\in\mathcal R[[T]]\) lift \(f_d/t^{h(d)}\), and let
+\(\widetilde Z\in\mathcal R[[T]]\) lift \(Z_{Q,d}\).
+Then
+\begin{equation}\label{eq:error}
+ \frac{S_{Qd}}3\equiv L(T)^Q
+ \left(\frac{T^H}3-\widetilde Z(T)\right)\pmod{3\OO}.
+\end{equation}
+In particular, if \(S_{Qd}=0\), then \(Z_{Q,d}\bmod t^H\)
+represents \(T^H/3\) under \eqn{eq:inject}.
 \end{proposition}
 
 \begin{proof}
-Reduction modulo \(\pp\) gives \((1+A_d+B_d)^Q=0\). Write
-\(G_d=x^d y^d-S_d(x^d+y^d+x^d y^d)\).
-By \eqn{eq:cube} applied at degree \(Qd/3\),
+Reduction modulo \(\pp\) gives \((1+A_d+B_d)^Q=0\).
+For \(j\ge1\), put \(G_j=x^jy^j-S_j(x^j+y^j+x^jy^j)\).
+The identity \eqn{eq:cube} gives \(S_{3j}=S_j^3+3G_j\).
+Taking \(j=Qd/3\), we obtain
 \begin{equation}\label{eq:mod9}
  S_{Qd}\equiv S_d^Q+3G_d^{Q/3}\pmod{9\OO}.
 \end{equation}
-Indeed \(S_{Qd/3}\equiv S_d^{Q/3}\pmod{3\OO}\), and cubing improves
-a congruence modulo \(3\) to one modulo \(9\). The other factor
-\(G_{Qd/3}\) reduces to \(G_d^{Q/3}\) modulo \(3\).
-As \(G_d\) is a unit, \(v(S_d)=1/Q\). In particular \(d\ne m\).
-The congruence \eqn{eq:mod9} itself holds for every \(d\), even
-when \(S_{Qd}\) does not vanish.
+We have \(S_{Qd/3}\equiv S_d^{Q/3}\pmod{3\OO}\) by Frobenius,
+and cubing improves a congruence modulo \(3\) to one modulo \(9\).
+Similarly \(G_{Qd/3}\equiv G_d^{Q/3}\pmod{3\OO}\).
+The congruence \eqn{eq:mod9} holds whether or not \(S_{Qd}\)
+vanishes. Here \(G_d\) reduces to \(A_dB_d\ne0\).
+Since \(v(S_{Qd})>1\) and \(v(3G_d^{Q/3})=1\), the ultrametric
+inequality in \eqn{eq:mod9} forces \(Qv(S_d)=1\). In particular
+\(d\ne m\) because \(S_m=0\).
 
-Put \(h=h(d)\). By Lemma~\ref{lem:h} and \eqn{eq:series} we have
+Put \(h=h(d)\). For any lift \(L\) as above, Lemma~\ref{lem:h}
+and \eqn{eq:series} give
 \[
  S_d=T^h L(T)+3M(T),\qquad
  L,M\in \mathcal R[[T]],\qquad L\bmod 3=f_d(t)/t^h.
 \]
-The series \(L\) has unit constant term. Since \(v(S_d)<1\),
-\(h v(T)=1/Q\). Also \(S_d^Q\equiv T^{Qh}L(T)^Q\pmod{9\OO}\).
-Now divide \eqn{eq:mod9} by \(3\) and use \eqn{eq:inject}.
+Since \(L(T)\) is a unit and \(v(S_d)<1\), we have
+\(h\,v(T)=1/Q\). Cubing improves the congruence modulo \(3\)
+to one modulo \(9\), so \(S_d^Q\equiv T^HL(T)^Q\pmod{9\OO}\).
+Substitute in \eqn{eq:mod9} and divide by \(3\) to obtain
+\[
+ \frac{S_{Qd}}3\equiv (T^H/3)L(T)^Q+G_d^{Q/3}\pmod{3\OO}.
+\]
+Under \eqn{eq:inject}, \(L(T)\) and \(G_d\) are represented by
+\(f_d/t^h\) and \(g_d\), respectively. The definition of \(Z_{Q,d}\) now gives
+\eqn{eq:error}.
 \end{proof}
 
-\needspace{9\baselineskip}
+\begin{remark}\label{rem:reverse}
+For the constructions below, we also need the converse calculation.
+Suppose \(S_m=0\), \(d\ne m\), \(1+A_d+B_d=0\) and
+\(v(T)=1/(Qh(d))\), with the same conditions on \(m,Q,d\).
+Then \eqn{eq:error} holds without any assumption on \(v(S_{Qd})\).
+Indeed, once \(v(T)\) is given, the last paragraph of the proof
+uses only \eqn{eq:mod9} and the expansion of \(S_d\).
+\end{remark}
+
 \section{Two degrees prime to three}\label{sec:two}
-We next ask what valuations of \(T\) allow a second zero \(S_e=0\)
-with \(3\nmid e\). Continue to use \eqn{eq:T} and put
+We keep \(S_m=0\) and \(3\nmid m\). A second degree \(e\)
+prime to \(3\) restricts \(1/v(T)\) in a different way.
+The restriction already holds if \(v(S_e)\) is sufficiently large. With \(\epsilon_i\) as in
+Lemma~\ref{lem:h}, put
 \[
  b_i=3^i+\epsilon_i,\qquad
  \Delta_i=b_{i+1}-b_i=2\cdot 3^i+\epsilon_{i+1}-\epsilon_i.
 \]
-The differences \(\Delta_i\) are strictly increasing. In particular,
-\(b_0=2\) and \(\Delta_0\in\{1,2\}\).
+Since \(\epsilon_0=1\), we have \(b_0=2\) and
+\(\Delta_0\in\{1,2\}\). The differences increase strictly,
+as \(\Delta_{i+1}-\Delta_i\ge4\cdot3^i-2>0\).
+
+If a sum vanishes, the least valuation must occur at least twice.
+For \(0<v(T)<1/2\) we will group the terms so that only adjacent
+groups can attain this minimum together.
 
 \begin{lemma}\label{lem:break}
-Let \(e\ne m\) with \(3\nmid e\) and \(S_e=0\). If \(0<\lambda=v(T)<1\),
-then \(\pair e=\pair m\). If further \(\lambda<1/2\), there is an
+Let \(e\ne m\) with \(3\nmid e\) and put \(s=\vthree(e-m)\).
+Suppose \(0<\lambda=v(T)<1\) and \(v(S_e)>\lambda\).
+Then \(\pair e=\pair m\). If in addition \(\lambda<1/2\)
+and \(v(S_e)>s+2\lambda\), there is an
 \(i\) with \(0\le i<\vthree(e-m)\) such that
 \begin{equation}\label{eq:break}
                  1/\lambda=\Delta_i .
@@ -376,9 +405,12 @@ then \(\pair e=\pair m\). If further \(\lambda<1/2\), there is an
 \end{lemma}
 
 \begin{proof}
-For different residue pairs, Lemma~\ref{lem:h} gives a unit linear
-coefficient and a constant in \(3\mathcal R\), impossible at \(0<\lambda<1\).
-For equal pairs write
+Since \(v(S_e)>0\), we have \(1+A_e+B_e=0\).
+If the pairs differ, the constant term has valuation at least
+\(1\) and the linear coefficient is a unit by Lemma~\ref{lem:h}.
+The linear term has valuation \(\lambda\), while all higher terms
+have valuation at least \(2\lambda\). Hence \(v(S_e)=\lambda\),
+contrary to the hypothesis. Thus \(\pair e=\pair m\). Write
 \[
  r=e/m=1+u,\qquad s=\vthree(u),\qquad u=3^s b,\quad b\in\Z_3^\times .
 \]
@@ -387,58 +419,84 @@ By \eqn{eq:series}, the constant and linear terms combine to give
  S_e=-uP+\sum_{j\ge2}\binom{1+u}{j}
          \bigl(\alpha^{1-j}T^j+\beta^{1-j}T_y^j\bigr).
 \end{equation}
-Group the summands by \(i=\min\{s,\vthree(j(j-1))\}\), writing \(\mathcal B_i\)
-for the sum of group \(i\). Each coefficient has valuation at least
-\(s-i\) since it is integral and
+The denominator in the identity
 \begin{equation}\label{eq:binbound}
- \binom{1+u}{j}=\frac{(1+u)u}{j(j-1)}\binom{u-1}{j-2}.
+ \binom{1+u}{j}=\frac{(1+u)u}{j(j-1)}\binom{u-1}{j-2}
 \end{equation}
-We claim that for \(0<\lambda<1/2\),
+can cancel some of the factor \(3^s\) in \(u\).
+Since the coefficient is integral, its valuation is at least
+\(s-i\) for \(i=\min\{s,\vthree(j(j-1))\}\).
+Let \(\mathcal B_i\) be the sum of the terms with \(j\ge2\)
+giving this value of \(i\). We claim that for \(0<\lambda<1/2\),
 \begin{equation}\label{eq:group}
              v(\mathcal B_i)=s-i+b_i\lambda\qquad (0\le i\le s).
 \end{equation}
-In group zero the \(j=2\) coefficient has valuation \(s\). Its
-parenthesis divided by \(T^2\) reduces to \(-1/D\), since \(T_y/T\)
-reduces to \(-1\). Every later term in this group has strictly larger
-valuation.
 
-For \(1\le i\le s\) let \(q=3^i\). The first indices are \(q,q+1\)
-and all others are at least \(2q\). We have
+In \(\mathcal B_0\), the coefficient
+\(\binom{1+u}{2}=(1+u)u/2\) has valuation \(s\).
+Since \(T_y/T\) reduces to \(-1\), the factor
+\(\alpha^{-1}+\beta^{-1}(T_y/T)^2\) reduces to \(-1/D\).
+Thus the term \(j=2\) has valuation \(s+2\lambda\), strictly
+less than that of every later term in this group.
+
+For \(1\le i\le s\) put \(q=3^i\). Each index in \(\mathcal B_i\)
+is \(0\) or \(1\) modulo \(q\), since \(\gcd(j,j-1)=1\).
+The first two indices are \(q,q+1\), and all others are at least
+\(2q\). We have
 \begin{equation}\label{eq:two-coeff}
  3^{i-s}\binom{1+u}{q}\equiv
  3^{i-s}\binom{1+u}{q+1}\equiv b\pmod{3\Z_3}.
 \end{equation}
-In fact \(\binom uq=(u/q)\prod_{j=1}^{q-1}(u/j-1)\), with every
-\(u/j\in3\Z_3\) and \(q-1\) even. Use
-\(\binom{1+u}q=\binom uq+\binom u{q-1}\), where the second term is
-divisible by \(3^s\), and
-\(\binom{1+u}{q+1}=\frac{1+u}{q+1}\binom uq\).
-Thus
+To see this, write
+\(\binom uq=(u/q)\prod_{\ell=1}^{q-1}(u/\ell-1)\).
+Each \(u/\ell\) belongs to \(3\Z_3\), since
+\(\vthree(\ell)<i\le s\), and \(q-1\) is even.
+Now use
+\(\binom{1+u}q=\binom uq+\binom u{q-1}\), where
+\(\binom u{q-1}=\frac{u}{q-1}\binom{u-1}{q-2}\in3^s\Z_3\),
+and \(\binom{1+u}{q+1}=\frac{1+u}{q+1}\binom uq\).
+
+Keeping the terms at \(q,q+1\) gives
 \begin{equation}\label{eq:precision}
  \frac{\mathcal B_i}{3^{s-i}T^q}
    = b\left(\alpha^{1-q}-\beta^{1-q}
               +(\alpha^{-q}+\beta^{-q})T\right)+E_i,\qquad
  v(E_i)\ge\min\{1-\lambda,q\lambda\}.
 \end{equation}
-Replacing \(T_y/T\) by \(-1\) costs an error of valuation at least
-\(1-\lambda\) and the tail starts at relative valuation \(q\lambda\).
-The displayed error has valuation greater than \(\lambda\).
-The constant in parentheses reduces to \((A^q-A)/D^q\), and the
-coefficient of \(T\) reduces to \(-1/D^q\). This proves \eqn{eq:group}.
+Replacing \(T_y/T=-1-P/T\) by \(-1\) costs an error of valuation
+at least \(1-\lambda\), and all later terms have relative valuation
+at least \(q\lambda\). Both bounds exceed \(\lambda\).
+The constant in parentheses reduces to \((A^q-A)/D^q\).
+If \(A^q\ne A\), the parenthesis is a unit. Otherwise \(B^q=B\)
+as well, so the constant vanishes by multiplicativity of the lifts.
+The coefficient of \(T\) reduces to \(-1/D^q\ne0\), and the
+parenthesis has valuation \(\lambda\). This proves \eqn{eq:group}.
 
-Finally \(v(uP)=s+1>s+2\lambda\). The least of the valuations in
-\eqn{eq:group} must therefore occur twice. Successive differences
-are \(-1+\Delta_i\lambda\) and strictly increase, so the minimum is
-attained at two consecutive indices, proving \eqn{eq:break}.
+The term \(-uP\) has valuation \(s+1>s+2\lambda=v(\mathcal B_0)\).
+Since \(v(S_e)>s+2\lambda\), the minimum among the group valuations must occur
+at least twice. The successive differences in \eqn{eq:group}
+are \(-1+\Delta_i\lambda\) and increase strictly. Thus the
+minimum occurs at two adjacent indices \(i,i+1\), where
+\(-1+\Delta_i\lambda=0\). This proves \eqn{eq:break}.
 \end{proof}
 
-\needspace{6\baselineskip}
+In Section~\ref{sec:two-mult} we will have \(v(T)=1/h\) for an
+integer \(h\ge1\). Two values lie outside the range \(v(T)<1/2\).
+
 \begin{lemma}\label{lem:edge}
-Suppose \(S_m=S_e=0\) with \(m\ne e\), \(3\nmid me\) and
-\(\pair m=\pair e\).
+Suppose \(S_m=0\) with \(m\ne e\), \(3\nmid me\) and
+\(\pair m=\pair e\). Put \(s=\vthree(e-m)\).
 \begin{enumerate}[label=\textup{(\roman*)}]
- \item We cannot have \(v(T)=1\).
- \item If \(v(T)=1/2\) and \(e\equiv m\pmod3\), then \(x^m,y^m\)
+ \item If \(v(T)=1\), then \(v(S_e)=s+1\).
+ \item If \(v(T)=1/2\) and \(s\ge1\), then
+ \[
+  v(S_e)=
+  \begin{cases}
+   s+1/2 & \text{if }A\ne1,\\
+   s-1+2v(1-x^my^m) & \text{if }A=1 .
+  \end{cases}
+ \]
+ In particular, if \(S_e=0\) in this case, then \(x^m,y^m\)
  are the two primitive cube roots of unity.
 \end{enumerate}
 \end{lemma}
@@ -447,80 +505,106 @@ Suppose \(S_m=S_e=0\) with \(m\ne e\), \(3\nmid me\) and
 Keep the notation of \eqn{eq:bin}. For \(v(T)=1\) also \(v(T_y)\ge1\).
 Every term of index \(j\ge2\) has valuation at least
 \(s+j-\vthree(j(j-1))>s+1\), since \(\vthree(j(j-1))\le j-2\).
-This contradicts \(v(uP)=s+1\).
+Hence \(v(S_e)=v(uP)=s+1\).
 
-Now \(v(T)=v(T_y)=1/2\) and \(s\ge1\).
-If \(A^3\ne A\) the term \(j=3\) has valuation \(s+1/2\)
-by \eqn{eq:two-coeff}. The term \(j=2\) has valuation at least
-\(s+1\), as does every \(j\ge4\), since
-\(j/2-\vthree(j(j-1))\ge1\) for \(j\ge4\).
-Indeed, if the valuation is \(l\ge2\), then \(j\ge3^l\ge2l+2\),
-whereas the inequality for \(l\le1\) follows from \(j\ge4\).
-Hence \(A^3=A\), so \(A=B=1\) as neither can vanish.
+For part (ii), \(T_y=-P-T\) and \(v(P)=1\) give
+\(v(T_y)=v(T)=1/2\).
+If \(A^3\ne A\), the term \(j=3\) has valuation \(s+1/2\)
+by \eqn{eq:two-coeff}, since \(A^{-2}-B^{-2}\ne0\).
+The term \(-uP\) has valuation \(s+1\), and all other terms
+have valuation at least \(s+1\).
+For \(j\ge4\) this follows from
+\(j/2-\vthree(j(j-1))\ge1\). Indeed, if
+\(\ell=\vthree(j(j-1))\ge2\), then \(j\ge3^\ell\ge2\ell+2\),
+and the cases \(\ell\le1\) are immediate.
+It follows that \(v(S_e)=s+1/2\) when \(A^3\ne A\).
+Since \(A,B\ne0\) and \(A+B=-1\), the other possibility
+\(A^3=A\) is equivalent to \(A=B=1\).
 
-Put \(U=x^m,\ V=y^m\) and
+Put \(U=x^m\) and \(V=y^m\). Since \(U+V=-1\), the third
+cyclotomic polynomial takes the same value at \(U\) and \(V\).
+Write
 \[
  N=U^2+U+1=V^2+V+1=1-UV,\qquad \gamma=(e/m-1)/3 .
 \]
-Both \(U,V\) are principal units. Use \(U^3=1+N(U-1)\) and
-the same identity for \(V\). Expanding \(S_e-S_m\) gives
+Since \(\pair e=\pair m=(1,1)\), both \(x^e\) and \(y^e\)
+are principal units. By \eqn{eq:series},
+\(x^e=U(U^3)^\gamma\) and \(y^e=V(V^3)^\gamma\).
+Substitute \(U^3=1+N(U-1)\) and \(V^3=1+N(V-1)\)
+in \(S_e-S_m\) to obtain
 \[
- 0=\sum_{j\ge1}\binom{\gamma}{j} N^j
+ S_e=\sum_{j\ge1}\binom{\gamma}{j} N^j
                  \bigl(U(U-1)^j+V(V-1)^j\bigr).
 \]
-The first term is \(2\gamma N^2\). If \(N\ne0\), then \(v(N)\ge1\)
-by \(U=1+T\). Every term with \(j\ge2\) has valuation at least
+Since \(U(U-1)+V(V-1)=2(1-UV)=2N\), the first term is
+\(2\gamma N^2\). Suppose \(N\ne0\). The identity
+\(N=3+3T+T^2\) gives \(v(N)\ge1\).
+Every term with \(j\ge2\) has valuation at least
 \[
- v(\gamma)-\vthree(j)+j\bigl(v(N)+1/2\bigr)>v(\gamma)+2v(N),
+ v(\gamma)-\vthree(j)+j\bigl(v(N)+1/2\bigr)>v(\gamma)+2v(N).
 \]
-using \(\binom\gamma j=(\gamma/j)\binom{\gamma-1}{j-1}\).
-This is impossible, proving \(N=0\) and the assertion.
+Here we used \(\binom\gamma j=(\gamma/j)\binom{\gamma-1}{j-1}\)
+and \(\vthree(j)<j/2\) for \(j\ge2\).
+Thus \(v(S_e)=s-1+2v(N)\) when \(N\ne0\). If \(N=0\),
+the expansion gives \(S_e=0\), so the same formula holds
+with value \(\infty\). In this case \(U+V=-1\) and \(UV=1\),
+so the two numbers are the roots of \(z^2+z+1\).
 \end{proof}
 
 \section{Two degrees divisible by three}\label{sec:two-mult}
-We begin the proof of Theorem~\ref{thm:local}. Suppose the three
-valuations are not all equal. Replacing \(x,y\) by \(x^{3^a},y^{3^a}\)
-for the least valuation \(a\) of the three degrees and dividing the
-degrees by \(3^a\), we may assume one degree \(m\) is prime to \(3\)
-and at least one other is divisible by \(3\).
+Suppose that Theorem~\ref{thm:local} fails, and let \(r\) be the
+least of the three degree valuations. Divide the degrees by
+\(3^r\) and raise the coordinates to this power, using
+\(S_{3^r n}(x,y)=S_n(x^{3^r},y^{3^r})\). Now one degree \(m\)
+is prime to \(3\). We treat two multiples of \(3\) here and
+a single multiple in Section~\ref{sec:one-mult}.
 
-First suppose the other two degrees are \(Qd\) and \(Re\) with
-\(1<Q\le R\) powers of \(3\) and \(3\nmid de\).
-Proposition~\ref{prop:Z} gives
+Write the other two degrees as \(Qd,Re\), where
+\(1<Q\le R\) are powers of \(3\) and \(3\nmid de\).
+Apply Proposition~\ref{prop:Z} twice with the same parameter \(T\).
+Both values of \(H\) equal \(1/v(T)\), so the two series represent
+the same element \(T^H/3\) modulo \(3\OO\). By \eqn{eq:inject},
 \begin{equation}\label{eq:twoZ}
- H=Qh(d)=Rh(e),\qquad Z_{Q,d}(t)=Z_{R,e}(t)\pmod{t^H}.
+ H=Qh(d)=Rh(e),\qquad Z_{Q,d}(t)\equiv Z_{R,e}(t)\pmod{t^H}.
 \end{equation}
 
-\casehead{Unequal powers.}
+\subsection*{Unequal powers}
 If \(Q<R\), then \(3\mid h(d)\). By Lemma~\ref{lem:h},
 \(\pair d=\pair m\), \(h(d)=3^s\) for \(s\ge1\),
-\(A^{3^s}\ne A\), and \(d/m\equiv1\pmod3\). In particular \(A\ne B\).
-Since \(f_d\) has order at least three,
+\(A^{3^s}\ne A\) and \(d/m\equiv1\pmod3\).
+In particular \(A\ne B\), since \(A=B\) would force \(A=B=1\).
+As \(f_d\) has order at least three, the linear term of \(g_d\)
+comes from \(u_dw_d\), and
 \[
  g_d=D+(B-A)t+O(t^2).
 \]
-The denominator of \eqn{eq:Z} has terms only in degrees divisible by
-\(Q\), so \(Z_{Q,d}\) has a nonzero coefficient at \(t^{Q/3}\).
-But \(Z_{R,e}\) has only powers of \(t^{R/3}\). As \(Q/3<H\), this
-contradicts \eqn{eq:twoZ}.
+The denominator in \eqn{eq:Z} is a unit in \(\kk[[t^Q]]\).
+Thus the nonzero term of degree \(Q/3\) in \(g_d^{Q/3}\) survives
+in \(Z_{Q,d}\). But \(Z_{R,e}\) contains only powers of \(t^{R/3}\).
+Since \(Q/3<H\) and \(R/3\ge Q\), this contradicts \eqn{eq:twoZ}.
 
-\needspace{10\baselineskip}
-\casehead{Equal powers.}
-Let \(Q=R\), so \(d\ne e\). Write \(h=h(d)=h(e)\) and put
-\(X=x^Q,\ Y=y^Q\). Now \(S_d(X,Y)=S_e(X,Y)=0\).
-The parameter for this pair at degree \(d\) satisfies
+\subsection*{Equal powers}
+For \(Q=R\), put \(X=x^Q,\ Y=y^Q\). Now \(d\ne e\)
+and \(S_d(X,Y)=S_e(X,Y)=0\), so Section~\ref{sec:two} applies.
+Put \(h=h(d)=h(e)\). The new parameter at degree \(d\) satisfies
 \begin{equation}\label{eq:neww}
  v\bigl(X^d-\tm{A_d^Q}\bigr)=Qv(T)=1/h.
 \end{equation}
-Indeed, \(x^d-\tm{A_d}\) has valuation \(v(T)\) by \eqn{eq:series}.
-When taking the \(Q\)-th power, all interior binomial terms have
-valuation strictly greater than \(1\). The same reasoning applies to
-\(Y\), and also to \(X-\tm{\res x^Q}\) and \(Y-\tm{\res y^Q}\).
+By \eqn{eq:series}, \(x^d-\tm{A_d}\) has valuation \(v(T)\).
+Expand \((\tm{A_d}+(x^d-\tm{A_d}))^Q\). Each interior term
+has valuation strictly greater than \(1\), since it contains both
+a factor of \(3\) and a positive power of \(x^d-\tm{A_d}\). The last term has
+valuation \(Qv(T)=1/h\le1\), proving \eqn{eq:neww}.
+The same argument applies to \(y^d,x,y\), since \(v(T_y)=v(T)<1\).
+This calculation uses only the valuation of \(T\) and the unit
+linear coefficients in \eqn{eq:series}.
 
-If \(h\ge3\), apply Lemma~\ref{lem:break} to \(X,Y\) and the degrees
-\(d,e\). We would have \(h=2\cdot3^i+\delta\) with
-\(\delta\in\{-1,0,1\}\) for some \(i\ge1\), as \(\Delta_0\le2\).
-But \(h=3^s\) or \(3^s+1\), \(s\ge1\), by Lemma~\ref{lem:h}, and
+For \(h\ge3\), the new parameter has valuation \(1/h<1/2\).
+Lemma~\ref{lem:break} applied to \(X,Y\) with base degree \(d\)
+gives \(h=2\cdot3^i+\delta\), where \(\delta\in\{-1,0,1\}\)
+and \(i\ge1\) since the first difference is at most \(2\).
+Yet Lemma~\ref{lem:h} gives \(h=3^s\) or
+\(3^s+1\) for some \(s\ge1\), and
 \[
      3^i+1 < 2\cdot3^i-1\le 2\cdot3^i+\delta
                     \le 2\cdot3^i+1 <3^{i+1}.
@@ -528,88 +612,117 @@ But \(h=3^s\) or \(3^s+1\), \(s\ge1\), by Lemma~\ref{lem:h}, and
 This is impossible.
 
 If \(h=2\), Lemma~\ref{lem:h} gives \(\pair d=\pair e=\pair m\)
-and \(d\equiv e\equiv-m\pmod3\).
-Lemma~\ref{lem:edge}(ii) applied to \(X,Y\) makes \(x^{Qd},y^{Qd}\)
-primitive cube roots. Thus \(x,y\) are roots of unity. The equation
-\(S_m=0\) forces \(x^m,y^m\) to be primitive cube roots as well.
-Indeed, roots of unity can be viewed in \(\C\), where three unit
-vectors summing to zero form an equilateral triangle. This contradicts
-\(3\nmid m\) and \(3\mid Qd\), since the order of \(x\) would have
-\(3\)-adic valuation both \(1\) and \(1+\vthree(Q)\).
+and \(d\equiv e\equiv-m\pmod3\). The two pairs remain equal
+after raising the coordinates to the \(Q\)-th power.
+By Lemma~\ref{lem:edge}(ii), \(x^{Qd},y^{Qd}\) are primitive
+cube roots of unity. Thus \(x,y\) are roots of unity.
+Embed the field \(\Q(x,y)\) in \(\C\). Since three unit vectors
+summing to zero form an equilateral triangle, \(S_m=0\) makes
+\(x^m,y^m\) primitive cube roots as well. Since \(3\nmid m\), the order of \(x\) has \(3\)-adic valuation
+\(1\). But \(x^{Qd}\) has order \(3\), forcing the same valuation
+to be \(1+\vthree(Q)>1\).
 
+\subsection*{The case of a simple zero}
 It remains to handle \(h=1\). By \eqn{eq:neww} and
-Lemma~\ref{lem:edge}(i), the two residue pairs
-\((\res X^d,\res Y^d)\) and \((\res X^e,\res Y^e)\) are distinct.
-Write \(\xi=\tm{\res X}\), \(\eta=\tm{\res Y}\),
-\(X=\xi(1+3L)\) and \(Y=\eta(1+3M)\), with \(L,M\in\OO\).
-For \(j=d,e\) we have
+Lemma~\ref{lem:edge}(i), the residue pairs at \(d,e\) for
+\(X,Y\) are distinct. We will show that the class of
+\(S_m(X,Y)/3\) modulo \(3\OO\) is constant, then exhibit a
+nonconstant term.
+
+Write \(\xi=\tm{\res X}\) and \(\eta=\tm{\res Y}\).
+As noted after \eqn{eq:neww}, \(v(X-\xi)=v(Y-\eta)=1\).
+Thus \(X=\xi(1+3L)\) and \(Y=\eta(1+3M)\) for \(L,M\in\OO\).
+Expanding \(S_j(X,Y)=0\) modulo \(9\OO\) and dividing by \(3\)
+gives, for \(j=d,e\),
 \begin{equation}\label{eq:linear}
  j(\xi^jL+\eta^j M)\equiv-\frac{1+\xi^j+\eta^j}{3}\pmod{3\OO}.
 \end{equation}
-The right hand sides belong to the coefficient ring \(\mathcal R\), because the
-numerators reduce to zero. The matrix has unit determinant since the
-two residue pairs are distinct and both sum to \(-1\). Hence \(L,M\)
-modulo \(3\OO\) lie in the constant subfield \(\kk\) of \eqn{eq:inject}.
-Expanding at \(j=m\) now gives the same conclusion for
-\((1+X^m+Y^m)/3\).
+The numerators on the right reduce to zero, so they lie in
+\(3\mathcal R\).
+The determinant \(de(\xi^d\eta^e-\xi^e\eta^d)\) is a unit.
+Indeed, \(3\nmid de\) and the two distinct residue pairs cannot be
+proportional since both coordinate sums are \(-1\).
+The matrix is therefore invertible over \(\mathcal R\), and
+\(L,M\) modulo \(3\OO\) lie in the copy of \(\kk\) in \eqn{eq:inject}.
 
-On the other hand \eqn{eq:mod9} with \(d=m\) and \(S_m=0\) gives
+At \(j=m\), the numerator \(1+\xi^m+\eta^m\) also lies in
+\(3\mathcal R\), since it reduces to \((1+A+B)^Q=0\).
+Hence the following congruence has constant right side.
+\[
+ \frac{S_m(X,Y)}3\equiv
+ \frac{1+\xi^m+\eta^m}3 + m(\xi^m L+\eta^m M)\pmod{3\OO}.
+\]
+On the other hand, \eqn{eq:mod9} with \(m\)
+in place of \(d\) and \(S_m(x,y)=0\) gives
 \[
  \frac{1+X^m+Y^m}{3}\equiv (x^m y^m)^{Q/3}\pmod{3\OO}.
 \]
+Under \eqn{eq:inject} with \(H=Q\), the product \(x^my^m\)
+corresponds to \((A+t)(B-t)\).
 In \(\kk[t]/(t^Q)\) the right side is
-\(\bigl(D+(B-A)t-t^2\bigr)^{Q/3}\). Its term
-\(-t^{2Q/3}\) contradicts constancy by \eqn{eq:inject}.
-This finishes the case of two degrees divisible by \(3\).
+\(\bigl(D+(B-A)t-t^2\bigr)^{Q/3}\).
+Its term \(-t^{2Q/3}\) survives because \(2Q/3<Q\), contradicting
+constancy. The corresponding term in \(T\) has valuation \(2/3\).
+This is the precision we will need in Section~\ref{sec:sharp}.
 
 \section{One degree divisible by three}\label{sec:one-mult}
-Now suppose the degrees are \(m,e,Qd\), where \(3\nmid med\)
-and \(Q=3^k>1\). By Proposition~\ref{prop:Z},
-\(1/v(T)=H=Qh(d)\ge3\). Lemma~\ref{lem:break} yields
+It remains to consider the degrees \(m,e,Qd\), where
+\(3\nmid med\) and \(Q=3^k>1\).
+We now have two expressions for \(1/v(T)\).
+Proposition~\ref{prop:Z} gives \(Qh(d)\ge3\), so
+\(v(T)<1/2\) and Lemma~\ref{lem:break} applies. Equating
+the two expressions gives
 \begin{equation}\label{eq:tie}
  Qh(d)=2\cdot3^i+\epsilon_{i+1}-\epsilon_i,\qquad
  0\le i<s=\vthree(e-m),\qquad \pair e=\pair m .
 \end{equation}
-Since \(\Delta_0\le2\), we have \(i\ge1\). Divisibility by \(3\)
-gives \(\epsilon_i=\epsilon_{i+1}\), so \(h(d)=2\cdot3^{i-k}\)
-and \(i\ge k\). The only such integer in \eqn{eq:h} is \(2\).
-Consequently
+Since \(\Delta_0\le2\), we have \(i\ge1\). Reducing
+\eqn{eq:tie} modulo \(3\) gives \(\epsilon_i=\epsilon_{i+1}\),
+so \(3^kh(d)=2\cdot3^i\) and \(i\ge k\).
+If \(i>k\), then \(3\mid h(d)\), and \eqn{eq:h} forces
+\(h(d)\) to be a power of \(3\). This contradicts
+\(h(d)=2\cdot3^{i-k}\). Hence \(i=k\) and \(h(d)=2\), so
 \begin{equation}\label{eq:exception}
   i=k,\qquad s\ge k+1,\qquad H=2Q,\qquad
   \pair d=\pair m,\qquad d/m\equiv-1\pmod3 .
 \end{equation}
 
-\needspace{13\baselineskip}
 \subsection*{The comparison through degree two}
-Put \(W=A^Q-A\), \(W'=A^{3Q}-A\), and \(Z=Z_{Q,d}\).
-We show that the second prime-to-\(3\) degree \(e\) forces
+The two groups of least valuation have indices \(k,k+1\).
+The ratio of their normalizing factors will bring back the unit
+\(T^{2Q}/3\) from Proposition~\ref{prop:Z}. Put \(W=A^Q-A\),
+\(W'=A^{3Q}-A\) and \(Z=Z_{Q,d}\). We show that \(S_e=0\) forces
 \begin{equation}\label{eq:compare}
           Z(W'-t)+D^{2Q}(W-t)=0\qquad\text{in }\kk[t]/(t^3).
 \end{equation}
-We give the precision details since the quadratic coefficient is
-needed when \(Q=3\).
+When \(Q=3\), the quadratic coefficient can be essential,
+as Remark~\ref{rem:quadratic} shows.
+Use \eqn{eq:bin} with \(u=3^sb\) and divide by \(3^{s-k}T^Q\),
+whose valuation is \(s-k+1/2\). To compare the coefficients
+of \(1,t,t^2\), we may discard terms of relative valuation
+at least \(3v(T)=3/(2Q)\le1/2\). Only groups \(k,k+1\) remain.
 
-Use \eqn{eq:bin} for \(e\) with \(u=3^s b\).
-Divide by \(3^{s-k}T^Q\), of valuation \(s-k+1/2\), and keep terms
-of relative valuation less than \(3v(T)=3/(2Q)\le1/2\).
-Only groups \(k,k+1\) contribute. Indeed, the term \(-uP\) has
-valuation \(s+1\). For \(i<k\), \eqn{eq:group} gives valuation at
-least \(s-k+1\). For \(i=k+j\), \(j\ge2\), it gives at least
-\(s-k-j+3^j/2\ge s-k+5/2\). In \eqn{eq:precision} for both
-surviving groups the error has valuation at least \(1/2\).
-The extra factor for group \(k+1\) is
+The term \(-uP\) has valuation \(s+1\). For \(i<k\),
+\eqn{eq:group} gives valuation at least \(s-k+1\), and for
+\(i=k+j\) with \(j\ge2\) it gives at least
+\(s-k-j+3^j/2\ge s-k+5/2\). Each of these exceeds the
+normalizing valuation by at least \(1/2\).
+For the surviving groups, the errors in \eqn{eq:precision}
+have valuation at least \(1/2\), since \(q\ge Q\) and
+\(\lambda=1/(2Q)\).
+The second group contributes the extra factor
 \[
  \frac{3^{s-k-1}T^{3Q}}{3^{s-k}T^Q}=\frac{T^{2Q}}{3},
 \]
-a unit represented by \(Z\) by Proposition~\ref{prop:Z}.
-We may replace coefficients from the coefficient ring \(\mathcal R\) by their residues,
-as the error then has valuation at least \(1\). Cancelling the common
-unit \(\res b\), the first three coefficients must therefore satisfy
+represented by \(Z\) since \(H=2Q\).
+Reducing coefficients in \(\mathcal R\) introduces errors of
+valuation at least \(1\). After cancelling the common unit
+\(\res b\), we obtain
 \[
-       (W-t)/D^Q + Z(W'-t)/D^{3Q}=0\pmod{t^3}.
+       (W-t)/D^Q + Z(W'-t)/D^{3Q}\equiv0\pmod{t^3}.
 \]
-Indeed a nonzero term of least degree at most two would have valuation
-strictly less than \(3v(T)\). This proves \eqn{eq:compare}.
+A nonzero coefficient of least degree \(j\le2\) would give
+valuation \(jv(T)<3v(T)\). This proves \eqn{eq:compare}.
 
 \subsection*{The contradiction}
 By \eqn{eq:exception}, the expansions in \eqn{eq:f} are
@@ -617,29 +730,40 @@ By \eqn{eq:exception}, the expansions in \eqn{eq:f} are
  u_d=A-t+t^2/A+O(t^3),\qquad
  w_d=B+t+t^2/B+O(t^3).
 \]
-Thus \(f_d=-t^2/D+O(t^3)\). The product \(u_dw_d\) has coefficients
-\(D,A-B,1/D\) through degree two, and \(u_d+w_d+u_dw_d\) has
-constant term \(D-1\). It follows that
+Thus \(f_d=-t^2/D+O(t^3)\). The quadratic coefficient of
+\(u_dw_d\) is \(A/B+B/A-1=((A+B)^2-3AB)/D=1/D\).
+Since \(u_d+w_d+u_dw_d\) has constant term \(D-1\), we obtain
 \[
- g_d=D+(A-B)t+t^2+O(t^3),\qquad
+ g_d=D+(A-B)t+t^2+O(t^3).
+\]
+In \eqn{eq:Z}, the denominator \((f_d/t^2)^Q\) is congruent to
+\(-1/D^Q\) modulo \(t^3\) because \(Q\ge3\) is a power of \(3\).
+Hence
+\[
  Z\equiv D^Q\bigl(D+(A-B)t+t^2\bigr)^{Q/3}\pmod{t^3}.
 \]
-If \(Q\ge9\), \(Z\) is constant modulo \(t^3\). The linear and
-constant coefficients of \eqn{eq:compare} give \(Z=-D^{2Q}\)
-modulo \(t^3\) and \(W=W'\), respectively. Hence \(A^Q=A^{3Q}\),
-so \(A^3=A\) and \(A=B=1\).
+If \(Q\ge9\), then \(Q/3\ge3\), so \(Z\) is constant
+modulo \(t^3\). The linear coefficient in \eqn{eq:compare}
+gives \(Z=-D^{2Q}\) modulo \(t^3\). Substituting into the
+constant term gives \(W=W'\). Thus \(A^Q=(A^3)^Q\).
+Frobenius is injective, so \(A^3=A\) and \(A=B=1\).
+
 If \(Q=3\), the quadratic coefficient on the left of \eqn{eq:compare}
 is
 \[
- D^3\bigl(W'-(A-B)\bigr)=D^3(A^9-1)=D^3(A-1)^9.
+ D^3\bigl(W'-(A-B)\bigr)
+ =D^3\bigl(A^9-A-(2A+1)\bigr)=D^3(A-1)^9.
 \]
-Again \(A=B=1\). But at \(A=B=1\) we have \(W=W'=0\),
-\(D=1\) and \(Z(0)=1\). The linear coefficient in \eqn{eq:compare}
-is then \(-2\ne0\). This proves Theorem~\ref{thm:local} and completes
-the proof of Theorem~\ref{thm:ckw}. \hfill\(\square\)
+Its vanishing again forces \(A=B=1\).
+
+In either case \(W=W'=0\), \(D=1\) and \(Z(0)=1\).
+The linear coefficient in \eqn{eq:compare} is then \(-2\ne0\).
+This proves Theorem~\ref{thm:local} and hence
+Theorem~\ref{thm:ckw}. \hfill\(\square\)
 
 \begin{remark}\label{rem:quadratic}
-The quadratic comparison can be necessary in this argument.
+The following residue data show why \eqn{eq:compare} can
+require the quadratic term.
 For \((m,Qd,e)=(2,84,119)\), take \(A\) a root of
 \(z^3+z^2+z+2\) over \(\F_3\) and \(B=-1-A\).
 The cubic has no root in \(\F_3\). Direct reduction gives
@@ -652,134 +776,644 @@ and linear coefficients are respectively
   D^3\bigl((A-B)W'-D-D^3\bigr).
 \]
 Both vanish. Indeed, the cubic gives \(A^4=B\), \(A^9=1+A^2\),
-\(D^2=1-A^2\), \(D^3=A^2\), and hence
-\(D^2 W=-W'\), \((A-B)W'=-A=D+D^3\).
-The quadratic coefficient is nonzero. These are residue data only.
+\(D^2=1-A^2\) and \(D^3=A^2\), whence
+\(D^2W=-W'\) and \((A-B)W'=-A=D+D^3\).
+The quadratic coefficient is \(D^3(A-1)^9\ne0\), since
+\(D\ne0\) and \(A\notin\F_3\).
 \end{remark}
 
-\clearpage
 \section{A sharp bound for approximate zeros}\label{sec:sharp}
-
-The proof also gives a quantitative obstruction. For a set \(I\) of
-three distinct positive integers, write \(n=3^{a_n}d_n\) with
-\(3\nmid d_n\) for \(n\in I\), and put
+When the degree valuations are not all equal, how close can
+the three sums come to zero at the same pair of units?
+For a set \(I\) of three distinct positive integers, write
+\(n=3^{a_n}d_n\) with \(3\nmid d_n\) for \(n\in I\), and put
 \[
  s(I)=\max\bigl(\{0\}\cup
-       \{\vthree(d_n-d_{n'}) : n,n'\in I,\ n\ne n',\ a_n=a_{n'}\}\bigr).
+ \{\vthree(d_{n'}-d_n):n,n'\in I,\ n<n',\ a_n=a_{n'}\}\bigr).
 \]
-When the \(a_n\) are not all equal, at most one pair enters this maximum.
+When the \(a_n\) are not all equal, at most one pair contributes.
 
 \begin{theorem}\label{thm:sharp}
-Let \(I\) be as above with the \(a_n\) not all equal. For any
-\(3\)-adic units \(x,y\in\overline{\Q}_3\),
+Let \(I\) be a set of three distinct positive integers whose
+\(3\)-adic valuations are not all equal. For any units
+\(x,y\in\overline{\Q}_3\),
 \begin{equation}\label{eq:sharp}
  \min_{n\in I}v(S_n(x,y))\ \le\ \max\{5/3,1+s(I)\}.
 \end{equation}
-For each nonnegative value of \(s(I)\) there is equality for some
-\(I,x,y\), even with \(\gcd(I)=1\) and \(6\mid\prod_{n\in I}n\).
+For every integer \(s\ge0\), one can choose \(I\) and units
+\(x,y\) so that \(s(I)=s\) and equality holds in \eqn{eq:sharp}.
+One may also require \(\gcd(I)=1\) and \(6\mid\prod_{n\in I}n\).
 \end{theorem}
 
-\begin{proof}
-Write \(s=s(I)\) and \(M_0=\max\{5/3,1+s\}\). Assume that all three
-valuations exceed \(M_0\). Normalize the degrees as in
-Section~\ref{sec:two-mult}, which preserves \(s\), and choose \(m\)
-prime to \(3\). We may impose \(S_m=0\) exactly, replacing \(y\) by
-\[
-   y(1-S_m/y^m)^{1/m}.
-\]
-This changes \(y\) and every sum by elements of valuation greater than
-\(M_0\). We explain precisely how much accuracy the preceding proof uses.
+Sharpness here is over all triples with the specified value of
+\(s(I)\). The two terms in the bound come from different calculations.
+In the case \(h=1\) of Section~\ref{sec:two-mult}, we divided by
+\(3\) and then detected a term of valuation \(2/3\). This accounts
+for \(5/3\). When \(h=2\), the first term \(2\gamma N^2\) from
+Lemma~\ref{lem:edge}(ii) can have valuation \(1+s(I)\).
+We will see that both values occur.
+
+\begin{proof}[Proof of the upper bound]
+Write \(s=s(I)\) and \(M_0=\max\{5/3,1+s\}\).
+Suppose \(v(S_n)>M_0\) for all \(n\in I\).
+Normalize as in Section~\ref{sec:two-mult}. This leaves the
+\(d_n\) and the equalities among the \(a_n\) unchanged, so it
+preserves \(s\). Choose a normalized degree \(m\) prime to \(3\).
+We may impose \(S_m=0\) exactly. In fact, the principal root
+\(y_1/y=(1-S_m/y^m)^{1/m}\) gives \(y_1^m=-1-x^m\).
+The binomial series gives \(v(y_1-y)>M_0\), and \(y_1^n-y^n\)
+is a multiple of \(y_1-y\) in \(\OO\) for every \(n\ge1\).
+Thus all three inequalities persist. We again write \(y\) for \(y_1\).
 
 \casehead{The parameter.}
-For \(Qd\in I\) with \(Q=3^k>1\) and \(3\nmid d\),
-the proof of Proposition~\ref{prop:Z} gives \eqn{eq:dist} unchanged
-since \(v(S_{Qd})>1\). Before imposing a zero, \eqn{eq:mod9} gives
+Let \(Qd\) be a normalized degree with \(Q=3^k>1\) and \(3\nmid d\).
+Proposition~\ref{prop:Z} gives \eqn{eq:dist}. Since
+\(v(S_{Qd}/3)>M_0-1\ge2/3\), for any lift \(\widetilde Z_{Q,d}\)
+of \(Z_{Q,d}\) to \(\mathcal R[[T]]\) we obtain from \eqn{eq:error}
 \begin{equation}\label{eq:approx}
- \frac{S_{Qd}}{3}\equiv
- \frac{T^H}{3} L(T)^Q+G_d^{Q/3} \pmod{3\OO},
- \qquad L\bmod3=f_d(t)/t^{h(d)} .
+ v\left(T^H/3-\widetilde Z_{Q,d}(T)\right)>2/3.
 \end{equation}
-Thus \(T^H/3\) differs from any lift of \eqn{eq:Z} by an element of
-valuation greater than \(2/3\). We can still compare all coefficients
-of degrees at most \(2H/3\), including the endpoint, by the distinct
-valuations in \eqn{eq:inject}.
+A first discrepancy in degree \(j\le2H/3\) between two such
+representations would have valuation \(j/H\le2/3\) by
+\eqn{eq:inject}. Thus the comparison includes degree \(2H/3\).
 
 \casehead{One multiple of three.}
-For the other degree \(e\) prime to \(3\), the pairs agree since
-\(v(S_e)>1\) and \(v(T)<1\). The minimum in \eqn{eq:group} is at
-most \(s+2v(T)\le s+2/3<M_0\), so the same tie is necessary.
-After \eqn{eq:exception}, division by \(3^{s-k}T^Q\) leaves
-\(S_e/(3^{s-k}T^Q)\) of valuation greater than
-\(M_0-s+k-1/2>3v(T)\).
-The comparison \eqn{eq:compare} uses only degrees at most two,
-with \(2/H\le1/3\). The contradiction of Section~\ref{sec:one-mult}
+Let \(e\) be the other degree prime to \(3\), so
+\(s=\vthree(e-m)\). Since \(s+2v(T)\le s+2/3<M_0\),
+Lemma~\ref{lem:break} gives \eqn{eq:tie}, and the argument of
+Section~\ref{sec:one-mult} gives \eqn{eq:exception}. Since \(v(T)=1/(2Q)\),
+\[
+ v\bigl(S_e/(3^{s-k}T^Q)\bigr)>M_0-s+k-1/2
+ \ge k+1/2>3v(T).
+\]
+Thus \(S_e\) contributes nothing through degree two after
+normalization. We also know the required coefficients of \(Z_{Q,d}\)
+since \(2/H\le1/3\). The contradiction in Section~\ref{sec:one-mult}
 therefore applies.
 
 \casehead{Two multiples of three.}
-If \(Q<R\), the mismatch in degree \(Q/3\) in
-Section~\ref{sec:two-mult} is within the available precision.
-For \(Q=R\), take \(X=x^Q,\ Y=y^Q\) as there, and adjust \(Y\) by an
-element of valuation greater than \(M_0\) to make \(S_d(X,Y)=0\).
-The parameter in \eqn{eq:neww} still has valuation \(1/h\) and
-\(v(S_e(X,Y))>M_0\). If \(h\ge3\), the minimum in \eqn{eq:group} is at
-most \(s+2/h<M_0\), so the same impossible difference \(\Delta_i=h\)
-is required.
+Write these degrees as \(Qd,Re\) with \(Q\le R\), as in
+Section~\ref{sec:two-mult}. If \(Q<R\), the two series in \eqn{eq:twoZ} disagree in degree \(Q/3\). Since \(H=Qh(d)\), this term has
+valuation \(Q/(3H)\le1/3\), within the range just established.
 
-For \(h=1\), equal residue pairs would give \(v(S_e(X,Y))=s+1\) by
-the first term of \eqn{eq:bin}, exactly as in Lemma~\ref{lem:edge}(i).
-For distinct pairs use the original \(X,Y\) before the adjustment.
-Congruences \eqn{eq:linear} hold up to errors of valuation greater than
-\(2/3\). Inverting the matrix preserves that precision. The resulting
-constancy of \((1+X^m+Y^m)/3\) to this precision is contradicted by
-the term \(-t^{2Q/3}\) of valuation exactly \(2/3\).
+If \(Q=R\), then \(h(d)=h(e)=h\) by \eqn{eq:dist}.
+Put \(X=x^Q,\ Y=y^Q\).
+Here \(s=\vthree(e-d)\). As above, choose \(Y'\) with
+\(S_d(X,Y')=0\) and \(v(Y'-Y)>M_0\).
+Then \(v(S_e(X,Y'))>M_0\), and the parameter in \eqn{eq:neww}
+still has valuation \(1/h\) since it depends only on \(X\).
+If \(h\ge3\), then \(s+2/h<M_0\), so
+Lemma~\ref{lem:break} forces \(\Delta_i=h\), already excluded
+in Section~\ref{sec:two-mult}.
 
-\needspace{8\baselineskip}
-Finally, for \(h=2\) we still have \(s\ge1\). The calculation in
-Lemma~\ref{lem:edge}(ii) gives valuation \(s+1/2\) for \(S_e(X,Y)\)
-unless the residue pair at \(d\) is \((1,1)\). In the latter case
-\(A=B=1\) by injectivity of Frobenius. In the notation of that lemma,
-with \(U=X^d,\ V=Y^d\) after adjustment, we have \(v(N)=1\).
-Indeed, before adjustment
+For \(h=1\), equal residue pairs would give
+\(v(S_e(X,Y'))=s+1\le M_0\) by
+Lemma~\ref{lem:edge}(i). For distinct pairs return to \(X,Y\),
+so that \(S_m(X,Y)=S_{Qm}(x,y)\).
+The additional terms in \eqn{eq:linear} are \(S_j(X,Y)/3\)
+for \(j=d,e\). Both have valuation greater than \(2/3\). The inverse matrix has entries
+in \(\mathcal R\), so the same estimate holds after inversion.
+Thus \(S_m(X,Y)/3\) agrees with an element of \(\mathcal R\)
+up to an error of valuation greater than \(2/3\).
+But \eqn{eq:mod9} gives the term \(-t^{2Q/3}\), whose lift
+has valuation exactly \(2/3\).
+
+Finally let \(h=2\). By Lemma~\ref{lem:h},
+\(d\equiv e\equiv-m\pmod3\), so \(s\ge1\).
+Unless the residue pair at degree \(d\) for \(X,Y'\) is
+\((1,1)\), Lemma~\ref{lem:edge}(ii) gives
+\(v(S_e(X,Y'))=s+1/2\le M_0\).
+In the remaining case \(\pair d=\pair m\) and injectivity of
+Frobenius give \(A=B=1\). Put \(U=X^d,\ V=(Y')^d\) and
+\(N=1-UV\). To compute \(v(N)\), first use the unadjusted
+product \(XY\). We have
 \[
  (xy)^m=(1+T)(-2-T),\qquad v((xy)^m-1)=2v(T)=1/Q .
 \]
-Raising to \(Qd\) makes the valuation of the difference from \(1\)
-exactly \(1\) by the binomial theorem. Since \((xy)^{Qd}\) reduces to
-\(1\) and \(3\nmid m\), we have \(v(1-(xy)^{Qd})=1\).
-The adjustment preserves this value. The leading term \(2\gamma N^2\)
-in the lemma therefore gives
-\(v(S_e(X,Y))=(s-1)+2=s+1\), the final contradiction.
+Write \(z=(xy)^m-1\), so \(v(z)=1/Q\).
+In \((1+z)^Q-1\), the term \(z^Q\) has valuation \(1\)
+and every other term has valuation greater than \(1\).
+Raising a principal unit to a power prime to \(3\) preserves
+the valuation of its difference from \(1\), by the geometric
+sum formula. Applying this first with \(d\) and then with
+\(m\), using \((xy)^{Qd}\equiv1\pmod{\pp}\), gives
+\(v(1-(XY)^d)=1\). Replacing \(Y\) by \(Y'\) leaves this
+valuation unchanged. Thus \(v(N)=1\) and Lemma~\ref{lem:edge}(ii) gives
+\(v(S_e(X,Y'))=s-1+2v(N)=s+1\le M_0\), a contradiction.
+\end{proof}
 
-\casehead{Sharpness for \(s\ge1\).}
-Take \(I=\{1,6,3(2+3^s)\}\). The polynomial
-\(1+z^6+(1+z)^6\) has leading coefficient a unit and reduction
-\(-(z-1)^6\). Take any root \(x\) and put \(y=-1-x\). Both reduce to
-\(1\). Here \(m=1,\ Q=3,\ d=2,\ h=2\). The preceding calculation
-with \(N\), which only uses the exact first two zeros, gives
-\(v(S_{3(2+3^s)})=s+1\).
+\begin{proof}[Proof of sharpness]
+Suppose first that \(s\ge1\). Choose \(d=2\) and \(e=2+3^s\).
+Then \(I=\{1,6,3e\}\) has spacing \(s\), gcd \(1\) and
+product divisible by \(6\). To impose \(S_1=S_6=0\), set
+\(y=-1-x\) and take \(x\) to be any root of \(1+z^6+(1+z)^6\).
+The leading coefficient is a unit, so every root is integral.
+The reduction is \(-(z-1)^6\), so both \(x\) and \(y\) reduce
+to \(1\).
+Here \(m=1,\ Q=3\) and \(h(d)=2\).
+Since \(S_d(x^3,y^3)=S_6(x,y)=0\), no adjustment is needed.
+The product calculation above gives \(v(1-(xy)^6)=1\).
+The parameter at degree \(d\) for \(x^3,y^3\) has valuation
+\(1/2\) by \eqn{eq:neww}, and both residue pairs equal \((1,1)\).
+Lemma~\ref{lem:edge}(ii) therefore gives
+\(v(S_{3e})=s-1+2=s+1\), as required.
 
-\casehead{Sharpness for \(s=0\).}
-Take \(I=\{3,8,33\}\). In \(\F_9\) choose \(\iota^2=-1\) and set
-\(C=1+\iota,\ C^3=1-\iota\). Let \(T\) be a root of
-\(T^3=3(\tm\iota-T)\). It has valuation \(1/3\) by direct comparison
-of the three terms. Set
+For \(s=0\), take \(I=\{3,8,33\}\). Its gcd is \(1\), its product is divisible
+by \(6\), and \(s(I)=\vthree(11-1)=0\).
+We impose \(S_8=0\) and choose the parameter so that the constant
+and linear terms of \(S_{3j}/3\) cancel for \(j=1,11\).
+
+Work over a finite extension with residue field containing \(\F_9\),
+enlarging it as needed. Choose \(\iota\in\F_9\) with \(\iota^2=-1\)
+and put \(C=1+\iota\). Then \(C^3=1-\iota\) and \(C^4=-1\).
+Take a root \(T\) of \(T^3=3(\tm\iota-T)\). It has positive
+valuation, since \(v(T)\le0\) would imply \(3v(T)\ge1+v(T)\).
+Thus \(\tm\iota-T\) is a unit and \(v(T)=1/3\). Set
 \[
  x=\tm C(1+T)^{1/8},\qquad
  y=\tm{C^3}(1-3-T)^{1/8}.
 \]
-Then \(S_8=0\) and \(A=B=1\). For \(j=1,11\) the two residue pairs
-are \((C,C^3)\) and \((C^3,C)\), respectively. Substitution in
-\eqn{eq:f} gives, for both \(j\),
+Since \(C^8=1\), we have \(x^8=1+T\) and \(y^8=1-3-T\).
+Thus \(S_8=0\), and with \(m=8\) we have \(A=B=1\) and
+\(T=x^8-1\), as in \eqn{eq:T}.
+For \(j=1,11\) the pairs are \((C,C^3)\) and \((C^3,C)\),
+respectively. Since \(1/8\equiv-1\) and \(11/8\equiv1\pmod3\),
+the expansions of \(f_j\) and \(u_jw_j\) modulo \(t^3\) are
 \[
-  f_j=\iota t+O(t^2),\qquad g_j=-1-\iota t+O(t^2).
+ \begin{array}{c|cc}
+ j & f_j & u_jw_j\\ \hline
+ 1  & \iota t-t^2 & -1-t^2\\
+ 11 & \iota t     & -1+t^2
+ \end{array}
 \]
-Here \(h(j)=1\) and \(v(T)=1/3\). Thus \eqn{eq:approx} with \(Q=H=3\)
-follows directly from \eqn{eq:mod9}, without assuming a lower bound
-on \(v(S_{3j})\). Modulo \(t^2\) its right side is
-\((\iota-t)\iota^3-1-\iota t=0\).
-Thus both \(S_3,S_{33}\) have valuation at least \(5/3\), and the
-upper bound already proved gives equality for the minimum.
+by \eqn{eq:f}. Substituting in \(g_j=u_jw_j-f_j(f_j-1+u_jw_j)\)
+gives, modulo \(t^3\),
+\[
+ g_1\equiv-1-\iota t+t^2,\qquad g_{11}\equiv-1-\iota t-t^2 .
+\]
+In both cases \(h(j)=1\) and \(Q=H=3\). By
+Remark~\ref{rem:reverse}, the class of \(S_{3j}/3\) under
+\eqn{eq:inject} is represented by
+\[
+ (\iota-t)(f_j/t)^3+g_j
+ \equiv 1+\iota t+g_j
+ \equiv\begin{cases}
+ t^2 & (j=1),\\
+ -t^2 & (j=11)
+ \end{cases}
+ \pmod{t^3},
+\]
+since \(T^3/3=\tm\iota-T\) and \((f_j/t)^3\equiv\iota^3\pmod{t^3}\).
+Thus \(v(S_3)=v(S_{33})=1+2/3=5/3\).
 \end{proof}
+
+\section{The optimum for distinct degree valuations}\label{sec:profile}
+For a nonempty finite set \(I\) of positive integers put
+\[
+ B(I)=\sup_{v(x)=v(y)=0}\min_{n\in I}v(S_n(x,y)),
+ \qquad x,y\in\overline{\Q}_3.
+\]
+The pair \(x=y=1\) gives \(B(I)\ge1\). Multiplying all degrees by
+the same positive integer leaves \(B(I)\) unchanged, since every
+unit has a unit root of that degree. Thus any triple with pairwise
+distinct degree valuations can be normalized and ordered as
+\begin{equation}\label{eq:distinct}
+ I=\{m,Qd,qQe\},\qquad Q=3^k,\quad q=3^r,\quad
+ k,r\ge1,\quad 3\nmid mde.
+\end{equation}
+The order here is by valuation, irrespective of the sizes of the
+degrees.
+
+We describe a finite set \(\mathcal P\) of residue pairs. If \(d=m\)
+or \(e=m\), set \(\mathcal P=\varnothing\). Otherwise start with
+all \((\xi,\eta)\in(\overline{\F}_3^\times)^2\) satisfying
+\[
+ 1+\xi^j+\eta^j=0\qquad(j=m,d,e).
+\]
+There are only finitely many such pairs. Apply \eqn{eq:elim} to
+the smaller and larger of \(m,d\). The coefficient at the smaller
+degree is the larger degree, which is nonzero in characteristic \(3\).
+For each pair use \(\pair j=(\xi^j,\eta^j)\) in Section~\ref{sec:ram}.
+Retain the pair in \(\mathcal P\) precisely when
+\begin{equation}\label{eq:retain}
+ h(d)=q h(e),\qquad Z_{Q,d}(0)=Z_{qQ,e}(0).
+\end{equation}
+Only the leading coefficients of \(f_d,f_e\) enter this test.
+For example, if \(\ell_d\) is the coefficient of \(t^{h(d)}\)
+in \(f_d\), then \(Z_{Q,d}(0)=-(A_dB_d)^{Q/3}/\ell_d^Q\).
+
+\begin{theorem}\label{thm:profile}
+For the triple \eqn{eq:distinct}, the supremum \(B(I)\) is attained, and
+\begin{equation}\label{eq:profile}
+ B(I)=
+ \max\left(\{1\}\cup\left\{1+\frac{1}{3h(d)}:
+            (\xi,\eta)\in\mathcal P\right\}\right)
+ \ \le\ 1+\frac{1}{3q}.
+\end{equation}
+For every \(k,r\ge1\), equality in the upper bound occurs for a
+triple with gcd \(1\) and product divisible by \(6\).
+\end{theorem}
+
+\begin{proof}
+Suppose all three sums have valuation greater than \(b\ge1\).
+As in the proof of Theorem~\ref{thm:sharp}, we can impose \(S_m=0\)
+without changing the residue pair or losing any of the inequalities.
+By Proposition~\ref{prop:Z} both \(d\) and \(e\) differ from \(m\),
+the residue equations hold, and \(H=Qh(d)=qQh(e)\).
+Reducing \eqn{eq:error} modulo \(\pp\) shows that the two constants
+in \eqn{eq:retain} are both the residue of \(T^H/3\). Thus the
+residue pair belongs to \(\mathcal P\).
+
+For any retained pair, \(3\mid h(d)\). The unequal powers
+calculation in Section~\ref{sec:two-mult} gives
+\[
+ \inord\bigl(Z_{Q,d}-Z_{Q,d}(0)\bigr)=Q/3,\qquad
+ \inord\bigl(Z_{qQ,e}-Z_{qQ,e}(0)\bigr)\ge qQ/3 .
+\]
+In particular the two series first differ in degree \(Q/3\).
+Evaluated at \(T\), their lifts differ by an element of valuation
+\(Q/(3H)=1/(3h(d))\). If \(b=1+1/(3h(d))\), then
+\eqn{eq:error} would make the difference have valuation strictly
+greater than \(b-1\), since \(b-1<1\). This proves the required
+upper bound at the given residue pair.
+
+Conversely, fix a pair in \(\mathcal P\), and write \(z_0\ne0\)
+for the common constant in \eqn{eq:retain}. In a finite extension
+containing the lifts and a suitable root choose
+\[
+ T^H=3\tm{z_0}.
+\]
+Use \eqn{eq:series} with \(j=1\) to obtain the pair of units
+with residues \((\xi,\eta)\), parameter \(T\) and \(S_m=0\).
+Now \(v(T)=1/H\), so Remark~\ref{rem:reverse} applies to both
+remaining degrees. In \eqn{eq:error} the factor \(L(T)^Q\) is a
+unit and \(T^H/3=\tm{z_0}\). The two orders just computed give
+\[
+ v(S_{Qd})=1+\frac{Q}{3H},\qquad
+ v(S_{qQe})\ge1+\frac{qQ}{3H}>v(S_{Qd}).
+\]
+This proves the formula, including attainment. If \(\mathcal P\)
+is empty, \(x=y=1\) is optimal. Otherwise \(h(d)=q h(e)\ge q\)
+at every retained pair, proving the inequality in \eqn{eq:profile}.
+
+\casehead{Equality for every pair of gaps.}
+Set
+\[
+ L=3q-1,\qquad m=1,\qquad d=1+qL,\qquad e=L .
+\]
+The degrees are distinct since \(d-qe=1\). Their gcd is \(1\),
+and \(e\) is even. Choose \(a\in\F_{3q}\setminus\F_3\) and take
+\[
+ \xi=A=1+a,\qquad \eta=B=1-a,\qquad D=1-a^2.
+\]
+Both coordinates are nonzero and \(A+B=-1\). Since \(a^{3q}=a\),
+the equality \(a^q=a\) would imply \(a^3=a\). Thus \(A^q\ne A\).
+Since \(A,B\in\F_{3q}^{\times}\), we have \(A^L=B^L=1\).
+Hence \(\pair d=(A,B)\) and \(\pair e=(1,1)\).
+Lemma~\ref{lem:h} gives \(h(d)=q\) and \(h(e)=1\).
+By \eqn{eq:first} and the linear coefficient in \eqn{eq:f},
+the leading coefficients are
+\[
+ \ell_d=\res L\,\frac{a^q-a}{D^q},\qquad
+ \ell_e=\res L\,\frac{B-A}{D}=\res L\,\frac{a}{D}.
+\]
+Since \((a^q-a)^3=a-a^3=aD\), we have
+\(\ell_d^3=D\ell_e^{3q}\). Raising to the power \(Q/3\) gives
+\[
+ Z_{Q,d}(0)=-\frac{D^{Q/3}}{\ell_d^Q}
+           =-\frac{1}{\ell_e^{qQ}}=Z_{qQ,e}(0).
+\]
+This pair therefore belongs to \(\mathcal P\) and attains the
+bound \(1+1/(3q)\).
+\end{proof}
+
+For example, the smallest gaps \(k=r=1\) give
+\(B(\{1,72,75\})=10/9\). The triple \(\{3,8,33\}\) in
+Section~\ref{sec:sharp} has the same spacing \(s=0\) but gives
+\(5/3\). This explains why the distinction between equal and
+distinct valuations matters for a fixed triple.
+
+There is a third possibility at spacing zero. If the normalized
+degree valuations are \(0,0,k\) with \(k>0\) and \(s(I)=0\), then
+\(B(I)=1\). Indeed, if all three valuations of the sums exceeded
+\(1\), we could impose \(S_m=0\) at one of the two degrees prime
+to \(3\). Proposition~\ref{prop:Z} would give \(0<v(T)\le1/3\).
+At the other such degree \(e\), Lemma~\ref{lem:break} would
+then give \(0\le i<\vthree(e-m)=0\), a contradiction.
+
+\begin{question}\label{q:repeated}
+When exactly two degree valuations agree, can one determine
+\(B(I)\) by a finite test on the residue pairs and the first few
+coefficients of the corresponding series? In particular, what is the
+sharp bound for fixed \(s(I)\ge1\) and \(k\ge1\) when the normalized
+degree valuations are \(0,0,k\)? The examples in
+Section~\ref{sec:sharp} have valuations \(0,1,1\).
+\end{question}
+
+\section{Further restrictions on common projective zeros}\label{sec:odd}
+\subsection*{Odd degrees}
+When all three degrees are odd, the permutations of \([1:-1:0]\)
+give three common projective zeros. If \(3\) divides the product
+of the degrees and their gcd is \(1\), Conjecture~12 of
+Mel\'anov\'a, Sturmfels and Winter~\cite{MSW} predicts that these
+are all the zeros. We can narrow the possible exceptions.
+
+\begin{theorem}\label{thm:odd}
+Let \(m<n<p\) be positive odd integers with \(\gcd(m,n,p)=1\)
+and \(3\mid mnp\). If the three power sums have a common projective
+zero with all coordinates nonzero, then
+\begin{equation}\label{eq:odd}
+ (\vthree(m),\vthree(n),\vthree(p))=(0,k,k+r)
+ \qquad\text{for some }k,r\ge1\text{ with }3\mid r.
+\end{equation}
+If \eqn{eq:odd} fails, the common projective
+zeros are exactly the three permutations of \([1:-1:0]\).
+\end{theorem}
+
+\begin{proof}
+A common zero with a zero coordinate can be written as
+\([1:-u:0]\) after a permutation. Then \(u^j=1\) for
+\(j=m,n,p\), so \(u=1\) by the gcd condition.
+
+Suppose all coordinates are nonzero. Embed the field of coordinate
+ratios in \(\overline{\Q}_3\) and normalize as in Section~\ref{sec:intro}.
+The degree valuations are not all equal, so Theorem~\ref{thm:local}
+excludes three unit coordinates. At least two coordinates must
+be units by reduction modulo \(\pp\). Thus the point has the form
+\([x:-u:1]\) with \(v(x)=\tau>0\) and \(v(u)=0\). Oddness gives
+\[
+ u^j=1+x^j\qquad(j=m,n,p).
+\]
+Reduction and the gcd condition give \(\res u=1\).
+
+Put \(w_i=v(u^{3^i}-1)\) for \(0\le i\le\max_{j=m,n,p}\vthree(j)\).
+These values are finite, since otherwise \(u^j=1\) for a degree
+of largest valuation. The geometric sum for the part of \(j\)
+prime to \(3\) gives
+\begin{equation}\label{eq:orbit}
+ j\tau=w_{\vthree(j)}\qquad(j=m,n,p).
+\end{equation}
+By expanding \((1+z)^3-1=3z+3z^2+z^3\), we obtain
+\[
+ w_{i+1}=
+ \begin{cases}
+  3w_i & (w_i<1/2),\\
+  1+w_i & (w_i>1/2),
+ \end{cases}
+ \qquad
+ w_{i+1}\ge3/2\quad(w_i=1/2).
+\]
+In particular the \(w_i\) increase strictly. By \eqn{eq:orbit}
+the three degree valuations must increase in the order \(m,n,p\).
+Their minimum is zero by the gcd hypothesis. Write them as
+\(0,k,k+r\) with \(k,r\ge1\).
+
+We claim that \(w_i\ge1/2\) for some \(i<k\). Otherwise
+\(w_k=3^kw_0\), so \(n=3^km\). Put \(z=x^m\). We would have
+\[
+ (1+z)^{3^k}=1+z^{3^k}.
+\]
+For \(0<j<3^k\) one has
+\(\vthree\binom{3^k}{j}=k-\vthree(j)\). Indeed,
+\(\binom{3^k-1}{j-1}=\prod_{\ell=1}^{j-1}(3^k/\ell-1)\)
+is a unit. Thus the term at \(j=3^{k-1}\) has valuation
+\(1+3^{k-1}m\tau=1+w_{k-1}<3/2\). The only other interior
+coefficient of valuation one occurs at \(j=2\cdot3^{k-1}\),
+whose term has strictly larger valuation. All remaining interior
+coefficients have valuation at least two. The unique least term
+cannot cancel, proving the claim.
+
+Take the first \(i<k\) with \(w_i\ge1/2\). We have
+\(w_i=3^i m\tau\) and \(w_k>1/2\), so
+\[
+ (p-n)\tau=w_{k+r}-w_k=r.
+\]
+Thus \(\tau=r/(p-n)\in\Q\). Since \(\vthree(p-n)=k\),
+we have \(\vthree(r)=k+\vthree(\tau)\).
+If \(w_i=1/2\), then \(\tau=1/(2\cdot3^i m)\), giving
+\(\vthree(r)=k-i\). If \(w_i>1/2\), then
+\((n-3^i m)\tau=k-i\). Now \(\vthree(n-3^i m)=i\), so
+\(\vthree(r)=k-i+\vthree(k-i)\). In both cases
+\(\vthree(r)\ge1\), so \(3\mid r\).
+\end{proof}
+
+\begin{question}\label{q:odd}
+Under the hypotheses on the degrees in Theorem~\ref{thm:odd}
+and the additional condition \eqn{eq:odd}, can one exclude simultaneous solutions of
+\(u^j=1+x^j\) for \(j=m,n,p\) with \(v(x)>0\), \(x\ne0\)
+and \(\res u=1\)? Already when \(k=1\) and \(r=3\), the last
+step of the proof leaves just the two relations \(p=n+6m\)
+and \(p=4n-3m\).
+\end{question}
+
+\subsection*{Degrees prime to three}
+If \(3\nmid abc\), Theorem~\ref{thm:local} places no restriction
+on a common zero. Nevertheless, Section~\ref{sec:two} separates
+the cyclotomic solutions from any other ones by reduction alone.
+
+\begin{proposition}\label{prop:distinct}
+Let \(a<b<c\) be positive integers with \(\gcd(a,b,c)=1\)
+and \(3\nmid abc\). Suppose \(S_a=S_b=S_c=0\) at units \(x,y\).
+If two of the pairs \(\pair a,\pair b,\pair c\) agree, then
+\(x,y\) are the two primitive cube roots of unity.
+\end{proposition}
+
+\begin{proof}
+Write \(\lambda=v(x-\tm{\res x})\). For every degree \(j\) in
+the triple we have \(v(x^j-\tm{A_j})=\lambda\) by the geometric
+sum formula. The analogous assertion holds for \(y\).
+At least one of these two valuations is at most \(1\) by
+\eqn{eq:T} and \(v(P)=1\). Interchange \(x,y\) so that
+\(\lambda\) is the smaller one. If \(\lambda=1\), applying
+Lemma~\ref{lem:edge}(i) to the coincident pair is a contradiction.
+Since \(x-\tm{\res x}\in\pp\), we now have \(0<\lambda<1\).
+Lemma~\ref{lem:break} therefore forces all three residue pairs to agree.
+
+It suffices to prove that \(x,y\) are roots of unity. Indeed,
+after embedding into \(\C\) as in Section~\ref{sec:two-mult},
+\(x^j,y^j\) must be primitive cube roots at each of the three
+degrees. The gcd condition then gives \(x^3=y^3=1\), and any
+of the three equations shows that they are distinct and nontrivial.
+Since \(3\nmid abc\), the three degrees occupy at most two residue
+classes modulo \(3\). When \(\lambda=1/2\), applying
+Lemma~\ref{lem:edge}(ii) to two congruent degrees gives the required torsion.
+
+Suppose \(\lambda\ne1/2\). Take \(m=a\) and order the other
+two degrees as \(e,d\) so that
+\(s=\vthree(e-m)\le\vthree(d-m)\). Put
+\[
+ z=x^{e-m}-1,\qquad w=y^{e-m}-1,\qquad
+ U=x^m,\quad V=y^m .
+\]
+Both \(z,w\) reduce to zero, and \(Uz+Vw=S_e-S_m=0\).
+If \(z=0\), both coordinates are roots of unity, so suppose \(z\ne0\).
+
+We claim that \(\gamma=v(z)=v(w)>1\).
+If \(\lambda<1/2\), Lemma~\ref{lem:break} gives
+\(1/\lambda=\Delta_i\) with \(1\le i<s\), since \(\Delta_0\le2\).
+Consequently \(3^s\lambda\ge3^{i+1}/\Delta_i>1\).
+If \(\lambda>1/2\), each term of index \(j\ge2\) in \eqn{eq:bin}
+has valuation at least \(j\lambda>1\), since \(v(T_y)\ge\lambda\)
+and \(\binom{1+u}{j}\in\Z_3\). If \(s=0\), the term \(-uP\)
+would then be the unique term of valuation \(1\), contrary to \(S_e=0\).
+Thus \(s\ge1\) and again \(3^s\lambda>1\).
+In both cases \(\tm{\res x}^{e-m}=1\),
+so we can expand \(z\) by raising
+\((x/\tm{\res x})^{(e-m)/3^s}\) to the power \(3^s\).
+The inner unit differs from \(1\) by an element of valuation
+\(\lambda\), and all interior binomial coefficients for \(3^s\)
+are divisible by \(3\). Hence \(\gamma\ge\min(1+\lambda,3^s\lambda)>1\).
+
+Finally put \(\rho=(d-m)/(e-m)\in\Z_3\setminus\{0,1\}\).
+Since \(\tm{\res x}^{e-m}=\tm{\res x}^{d-m}=1\) and likewise
+for \(y\), the exponent laws on \(x/\tm{\res x},y/\tm{\res y}\)
+give \(x^{d-m}=(1+z)^\rho\) and
+\(y^{d-m}=(1+w)^\rho\). The constant and linear terms cancel, so
+\[
+ 0=S_d-S_m=\sum_{j\ge2}\binom{\rho}{j}(Uz^j+Vw^j).
+\]
+As \(U+V=-1\), we have \(Uz^2+Vw^2=-(U/V)z^2\).
+The quadratic term has valuation \(v(\rho(\rho-1))+2\gamma\).
+By \eqn{eq:binbound}, the term at \(j\ge3\) has valuation at least
+\[
+ v(\rho(\rho-1))+j\gamma-\vthree(j(j-1))
+ > v(\rho(\rho-1))+2\gamma ,
+\]
+since \(\vthree(j(j-1))\le j-2\) and \(\gamma>1\).
+This contradiction completes the proof.
+\end{proof}
+
+Under the degree hypotheses of Proposition~\ref{prop:distinct},
+a common projective zero with all coordinates nonzero can always
+be normalized to a pair of units. For an even
+degree this follows from Section~\ref{sec:intro}. If all degrees
+are odd, a nonunit would give \(a\tau=b\tau=c\tau=w_0\)
+by \eqn{eq:orbit}, which is impossible. Thus the following
+question isolates the remaining case of the projective
+classification for degrees prime to \(3\).
+
+\begin{question}\label{q:units}
+For degrees as in Proposition~\ref{prop:distinct}, can there be
+a common zero at units for which \(\pair a,\pair b,\pair c\)
+are pairwise distinct? Equivalently, can a common residue zero
+with nonzero coordinates at which every two of the three curves meet transversely lift
+to a common zero over the valuation ring of a finite extension
+of \(\Q_3\)?
+\end{question}
+
+Indeed, at a residue zero with nonzero coordinates the two
+Jacobian rows at degrees \(j,j'\) are independent precisely when
+\(\pair j\ne\pair{j'}\). Multiplying the columns by \(\res x,\res y\)
+and dividing the rows by \(j,j'\) gives the two residue pairs,
+whose coordinate sums are both \(-1\).
+
+\appendix
+\section{Algebraic and local preliminaries}\label{app:facts}
+
+\subsection*{The regularity criterion}
+For the three forms in Theorem~\ref{thm:ckw}, regularity is
+equivalent to the absence of a common projective zero.
+For a regular sequence the
+quotient has Hilbert series \((1-t^a)(1-t^b)(1-t^c)/(1-t)^3\),
+a polynomial, so its homogeneous components vanish in high degrees.
+At a common projective zero some coordinate is nonzero, and all
+its powers would survive in the quotient.
+
+Assume now that the three forms have no common projective zero.
+By \eqn{eq:elim} and symmetry, the first two forms have finitely
+many common projective zeros. Choose a linear form \(L\) whose zero set avoids the common zeros
+of \(p_a,p_b\). Their restrictions to \(L=0\) are coprime binary
+forms, since any nonconstant homogeneous common factor would have
+a zero on the projective line. A common factor of \(p_a,p_b\)
+would restrict either to zero or to such a common factor.
+Thus \(p_a,p_b\) are coprime and form a regular sequence.
+Multiplication by \(L\) is injective on \(M=\C[X,Y,Z]/(p_a,p_b)\).
+Indeed, if \(Lf=gp_a+hp_b\), coprimality modulo \(L\) gives
+\((g,h)\equiv r(p_b,-p_a)\pmod L\) for some polynomial \(r\).
+Subtracting \(r(p_b,-p_a)\) from \((g,h)\) makes both coefficients
+divisible by \(L\). Cancelling \(L\) gives \(f\in(p_a,p_b)\).
+
+Thus \(M\) embeds in \(M[L^{-1}]\). Complete \(L\) to linear coordinates
+\(U,V,L\), write \(F_j(U,V,L)\) for \(p_j\) in these coordinates and set
+\[
+ R=\C[U,V]/(F_a(U,V,1),F_b(U,V,1)).
+\]
+The highest homogeneous parts of the two dehomogenized forms
+are the coprime restrictions to \(L=0\).
+The quotient by these parts has Hilbert series
+\((1-t^a)(1-t^b)/(1-t)^2\), a polynomial. Every monomial of
+sufficiently high degree therefore reduces in \(R\) to terms
+of lower degree, so \(R\) is finite dimensional.
+
+Since every maximal ideal of \(R\) has residue field \(\C\)
+and the three equations have no common zero, the image of \(F_c(U,V,1)\)
+in \(R\) is a unit. Under the isomorphism \(M[L^{-1}]\cong R[L,L^{-1}]\)
+induced by dehomogenization,
+the form \(p_c\) is \(L^c\) times this unit. It follows that
+multiplication by \(p_c\) is injective on \(M\). The ideal is proper
+by homogeneity.
+
+\subsection*{The coefficient ring and principal units}
+Let \(K\) be a finite extension of \(\Q_3\), with notation as in
+Section~\ref{sec:ram}.
+We recall briefly why \(K\) is complete and \(\kk\) is finite.
+In a basis over \(\Q_3\), let \(\|z\|\) be the maximum of the
+coordinate absolute values and put
+\[
+ |z|=\bigl|\operatorname{N}_{K/\Q_3}(z)\bigr|_3^{1/[K:\Q_3]} .
+\]
+This multiplicative function extends \(|\cdot|_3\) and is compatible
+in towers. It is bounded above and away from zero on \(\|z\|=1\)
+by compactness, since the norm is a polynomial nonzero there.
+The compactness of \(\Z_3\) follows by fixing successive digits
+along a subsequence. Scaling gives \(c\|z\|\le |z|\le C\|z\|\)
+for positive constants \(c,C\). Thus
+\(\left|\sum z_i\right|\le (C/c)\max |z_i|\) for any finite sum.
+Applied to the binomial expansion of \((u+w)^n\), this gives
+\(|u+w|^n\le (C/c)\max\{|u|,|w|\}^n\). Taking \(n\)-th roots
+and letting \(n\) tend to infinity gives the ultrametric inequality.
+It follows that \(v=-\log_3|\cdot|\) is a valuation. The comparison
+of norms gives completeness of \(K\) and compactness of its unit
+ball \(\OO\), so the discrete quotient \(\kk=\OO/\pp\) is finite.
+
+We need a complete subring \(\mathcal R\subseteq\OO\) with
+residue field \(\kk\) and maximal ideal \(3\mathcal R\).
+This ensures that coefficients in \(\mathcal R\) that reduce to
+zero have valuation at least \(1\).
+Lift the minimal polynomial of a generator of \(\kk/\F_3\) to a
+monic polynomial over \(\Z_3\). The simple root lifts to a root
+\(\eta\in\OO\) by Newton iteration, since the derivative is a
+unit and each step at least doubles the valuation of the error.
+Take \(\mathcal R=\Z_3[\eta]\) and put \(f=[\kk:\F_3]\).
+For a nonzero sum \(\sum_{i=0}^{f-1}c_i\eta^i\), let
+\(r=\min_i\vthree(c_i)\). After division by \(3^r\), the sum
+has nonzero reduction by linear independence of
+\(1,\res\eta,\ldots,\res\eta^{f-1}\) over \(\F_3\). Its original valuation is therefore \(r\).
+Completeness follows by taking limits of the coefficients.
+A geometric series lifts each residue inverse to an inverse in
+\(\mathcal R\).
+
+For \(A\in\kk^\times\), let \(\tm A\) denote its Teichm\"uller
+lift, the unique lift in \(\mathcal R\) satisfying
+\(\tm A^{|\kk|-1}=1\). The same simple-root argument gives
+existence and uniqueness. These lifts are multiplicative.
+
+For \(z\in\pp\) and \(r\in\Z_3\), put
+\[
+ (1+z)^r=\sum_{j\ge0}\binom rj z^j.
+\]
+The series converges. Each binomial coefficient lies in \(\Z_3\) by density of the
+nonnegative integers, and the \(j\)-th term for \(j\ge1\) has
+valuation at least \(jv(z)\), uniformly in \(r\).
+The exponent laws follow by continuity. If \(3\nmid m\), the
+series with \(r=1/m\) gives the unique \(m\)-th root reducing
+to \(1\). The ratio \(w\) of two such roots satisfies \(w^m=1\),
+and \(1+w+\cdots+w^{m-1}\) reduces to \(m\ne0\).
+
+\section*{Use of artificial intelligence}
+OpenAI Codex contributed substantially to the mathematical arguments
+and to the preparation of the manuscript. Separate Codex sessions
+checked the proofs. Google Gemini provided editorial suggestions.
 
 \begin{thebibliography}{CKW}
 \bibitem[Ab]{Ab}
@@ -797,7 +1431,7 @@ Rend. Sem. Mat. Univ. Padova \textbf{121} (2009), 179--199.
 A.~Conca, A.~K.~Singh and K.~Soundararajan,
 \emph{Ideals generated by power sums},
 Rev. Roumaine Math. Pures Appl. \textbf{70} (2025), 49--71.
-\href{https://imar.ro/journals/Revue_Mathematique/pdfs/2025/1-2/5.pdf}{Journal version}.
+\href{https://doi.org/10.59277/RRMPA.2025.49.71}{doi:10.59277/RRMPA.2025.49.71}.
 
 \bibitem[MSW]{MSW}
 H.~Mel\'anov\'a, B.~Sturmfels and R.~Winter,
