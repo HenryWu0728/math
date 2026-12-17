@@ -1,0 +1,42 @@
+name: CKW Lean
+
+on:
+  push:
+    paths:
+      - 'ckw-power-sums/lean/**'
+      - '.github/workflows/ckw-lean.yml'
+  pull_request:
+    paths:
+      - 'ckw-power-sums/lean/**'
+      - '.github/workflows/ckw-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify CKW with Lean and Nanoda
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: ckw-power-sums/lean
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends elan zstd
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Fetch the mathlib dependencies of CKW
+        run: lake exe cache get CKW
+      - name: Build, check both statements and axioms, and replay the proofs
+        run: sh verify.sh --external

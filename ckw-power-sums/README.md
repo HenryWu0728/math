@@ -1,5 +1,7 @@
 # Regular sequences of three power sums
 
+[![CKW Lean](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml)
+
 Working paper · 17 December 2026 · Research project initiated by Zhuoheng Wu
 
 [Paper (PDF)](three-power-sums.pdf) · [LaTeX source](three-power-sums.tex) · [Lean proof](lean/CKW.lean) · [Verification record](lean/VERIFICATION.md) · [Exact checks](computations/README.md) · [All manuscripts](../README.md#manuscript-directory)
@@ -25,15 +27,15 @@ The key observation is local. If $x,y$ are units in $\overline{\mathbb Q}_3$ and
 
 [Check.lean](lean/Check.lean) expands the power sums and checks the exact axiom dependencies of both theorems. They use only `propext`, `Classical.choice` and `Quot.sound`. The independent Nanoda checker verified all 61,238 declarations in the exported dependency graph. The quantitative estimate and sharpness examples in Theorem 6.1 remain outside the formalization.
 
-To reproduce the checks with Lean 4.37.0, run these commands from the repository root.
+[GitHub Actions](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml) runs the full verification on pushes and pull requests that change the Lean project or its workflow. You can also start a run manually. To reproduce it with Lean 4.37.0, run these commands from the repository root.
 
 ```sh
 cd ckw-power-sums/lean
-lake exe cache get
-sh verify.sh
+lake exe cache get CKW
+sh verify.sh --external
 ```
 
-See the [proof map and external checker instructions](lean/README.md) and the [verification log](lean/verification.log).
+For the Lean-only checks, use `sh verify.sh`. See the [proof map and external checker instructions](lean/README.md) and the [verification log](lean/verification.log).
 
 ## Reading the proof
 

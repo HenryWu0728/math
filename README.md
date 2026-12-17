@@ -24,12 +24,13 @@ OpenAI Codex contributed substantially to the mathematical arguments, writing, s
 ## Reproduction and verification
 
 [![Manuscripts, files, TypeBound Lean and certificates](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
+[![CKW Lean](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml)
 [![Trace Index Lean](https://github.com/HenryWu0728/math/actions/workflows/trace-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/trace-lean.yml)
 [![Integral Pythagoras checks](https://github.com/HenryWu0728/math/actions/workflows/pythagoras.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/pythagoras.yml)
 
-The [CKW verification guide](ckw-power-sums/lean/README.md) explains how to rebuild the proof locally and check the exported proof terms with Nanoda.
+The [CKW workflow](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml) builds the Lean proof, checks both theorem statements and their axiom dependencies, and verifies the exported proofs with Nanoda. See the [local reproduction guide](ckw-power-sums/lean/README.md).
 
-The first workflow builds the PDFs, checks links and hashes, runs TypeBound Lean and verifies the original certificates. The other two run when their project files or workflows change. Each can also be started manually. Lean checks the linked formal statements. Numerical checks cover only the stated calculations.
+The first workflow builds the PDFs, checks links and hashes, runs TypeBound Lean and verifies the original certificates. The project workflows run when their project files or workflows change. Each can also be started manually. Lean checks the linked formal statements. Numerical checks cover only the stated calculations.
 
 <a id="check-the-mathematical-evidence"></a>
 
