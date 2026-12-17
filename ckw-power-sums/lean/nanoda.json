@@ -1,0 +1,13 @@
+{
+  "export_file_path": ".lake/ckw.ndjson",
+  "num_threads": 3,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["CKW.ckw", "CKW.ckw_zeros"],
+  "pp_output_path": ".lake/ckw.types",
+  "pp_options": {"proofs": false, "width": 100},
+  "print_success_message": true
+}

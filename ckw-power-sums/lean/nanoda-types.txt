@@ -1,0 +1,31 @@
+theorem CKW.ckw :
+  forall {a b c : Nat},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt b c → Eq (Nat.gcd (Nat.gcd a b) c)
+      (OfNat.ofNat 1) →
+  Iff
+    (RingTheory.Sequence.IsRegular (MvPolynomial (Fin (OfNat.ofNat 3)) Complex)
+      (List.cons (CKW.powerSum Complex a)
+        (List.cons (CKW.powerSum Complex b) (List.cons (CKW.powerSum Complex c) List.nil))))
+    (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul (HMul.hMul a b) c)) :=
+  _
+
+theorem CKW.ckw_zeros :
+  forall {a b c : Nat},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt b c → Eq (Nat.gcd (Nat.gcd a b) c)
+      (OfNat.ofNat 1) →
+  Iff
+    (forall (x y z : Complex),
+    Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x a) (HPow.hPow y a)) (HPow.hPow z a)) (OfNat.ofNat 0) →
+    Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x b) (HPow.hPow y b)) (HPow.hPow z b)) (OfNat.ofNat 0) →
+    Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x c) (HPow.hPow y c)) (HPow.hPow z c)) (OfNat.ofNat 0) →
+    And (Eq x (OfNat.ofNat 0)) (And (Eq y (OfNat.ofNat 0)) (Eq z (OfNat.ofNat 0))))
+    (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul (HMul.hMul a b) c)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

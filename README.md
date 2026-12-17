@@ -6,7 +6,7 @@ Six AI-assisted research projects initiated by Zhuoheng Wu. Each project guide l
 
 | Project and guide | Area | Verification scope |
 | --- | --- | --- |
-| [Three power sums · CKW 2.10](ckw-power-sums/README.md) | Commutative algebra and number theory | [Written proof](ckw-power-sums/three-power-sums.pdf) and [exact checks](ckw-power-sums/computations/README.md) |
+| [Three power sums · CKW 2.10](ckw-power-sums/README.md) | Commutative algebra and number theory | [Lean 4 proof of Theorem 1.1](ckw-power-sums/lean/CKW.lean) · [Paper](ckw-power-sums/three-power-sums.pdf) · [Exact checks](ckw-power-sums/computations/README.md) |
 | <a id="integral-pythagoras-numbers-and-root-discriminants"></a>[Integral Pythagoras numbers](integral-pythagoras/README.md) | Algebraic number theory | Written proofs and [finite checks](integral-pythagoras/README.md#reproduction) |
 | <a id="a-polylogarithmic-bound-for-convex-wigner-integrals-in-four-dimensions"></a>[Flandrin-type inequalities](flandrin-wigner/README.md) | Harmonic analysis | Written proof |
 | <a id="picard-groups-of-surfaces-through-a-multiple-curve"></a>[Picard groups of surfaces](multiple-curve/README.md) | Algebraic geometry | Written proof |
@@ -26,6 +26,8 @@ OpenAI Codex contributed substantially to the mathematical arguments, writing, s
 [![Manuscripts, files, TypeBound Lean and certificates](https://github.com/HenryWu0728/math/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/verify.yml)
 [![Trace Index Lean](https://github.com/HenryWu0728/math/actions/workflows/trace-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/trace-lean.yml)
 [![Integral Pythagoras checks](https://github.com/HenryWu0728/math/actions/workflows/pythagoras.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/pythagoras.yml)
+
+The [CKW verification guide](ckw-power-sums/lean/README.md) explains how to rebuild the proof locally and check the exported proof terms with Nanoda.
 
 The first workflow builds the PDFs, checks links and hashes, runs TypeBound Lean and verifies the original certificates. The other two run when their project files or workflows change. Each can also be started manually. Lean checks the linked formal statements. Numerical checks cover only the stated calculations.
 
@@ -65,7 +67,7 @@ The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamp
 <details>
 <summary>Manuscript revisions and earlier editions</summary>
 
-- [17 December 2026 · Regular sequences of three power sums](ckw-power-sums/README.md) gives a 3-adic proof of the Conca–Krattenthaler–Watanabe conjecture and a sharp bound for approximate zeros.
+- [17 December 2026 · Regular sequences of three power sums](ckw-power-sums/README.md) gives a 3-adic proof of the Conca–Krattenthaler–Watanabe conjecture and a sharp bound for approximate zeros. The [Lean formalization](ckw-power-sums/lean/README.md) proves the original conjecture in both its regular sequence and common-zero formulations.
 - [16 December 2026 · Integral Pythagoras number three](integral-pythagoras/README.md) adds three papers on completions above two, a technical note on determinant ideals, a conditional note on differentials, all five TeX sources, calculations and a [guide to the results](integral-pythagoras/RESULTS.md). The [earlier edition](https://github.com/HenryWu0728/math/tree/4bd8941752cd516f8a72265b300cf2ec682f3baf/integral-pythagoras) remains available.
 - [16 December 2026 · Embedding dimension and type](type-bound/README.md) expands the reflection and residue arguments, adds a planar example, explains the four-generator count and maps the results to Lean declarations. The [previous PDF](https://github.com/HenryWu0728/math/blob/1990e5a71a95fd5e2e6bc3ce363d294bb829128f/type-bound/type-bound.pdf) remains available.
 - [15 December 2026 · Integral Pythagoras numbers and root discriminants](https://github.com/HenryWu0728/math/tree/55571ea05d26bb383c7a8b1ac0ac666e4a747150/integral-pythagoras) includes the working paper, supplement, both LaTeX sources and the exact checks.
