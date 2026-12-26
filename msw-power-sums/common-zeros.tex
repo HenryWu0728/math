@@ -1,0 +1,1945 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[a4paper,textwidth=153mm,textheight=236mm,centering,headsep=7mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfauthor={Zhuoheng Wu},
+ pdftitle={Common zeros of three power sums},
+ pdfsubject={The Melanova--Sturmfels--Winter conjecture},
+ pdfkeywords={power sums, common zeros, 2-adic valuations, generic degree}]{hyperref}
+\usepackage{bookmark}
+\setlist[enumerate]{leftmargin=*,label=\textup{(\roman*)},itemsep=2pt,topsep=3pt}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\kk}{\kappa}
+\newcommand{\res}[1]{\overline{#1}}
+\newcommand{\tm}[1]{[#1]}
+\newcommand{\vo}{\nu_2}
+\newcommand{\OOv}{O_v}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\A}{\mathsf A}
+\newcommand{\B}{\mathsf B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\casehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+
+\title{Common zeros of three power sums}
+\author{Zhuoheng Wu}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan, China}
+\email{2024302011099@whu.edu.cn}
+\date{December 26, 2026}
+\subjclass[2020]{Primary 13F20, 11S05. Secondary 14N05, 11B37}
+\keywords{Power sums, projective zeros, $2$-adic valuations, generic degree}
+
+\begin{document}
+\begin{abstract}
+Let $X,Y,Z$ be nonzero complex numbers. If $X^n+Y^n+Z^n=0$
+at three distinct integers, then all coordinate ratios are roots
+of unity. The bound of two zeros otherwise is sharp. We deduce
+the conjecture of Mel\'anov\'a, Sturmfels and Winter on common
+projective zeros of three power sums. The main step is a count at
+the prime two.
+After deleting the expected zeros, we show that at most six ordered
+points remain. Since each such point has six distinct permutations,
+its unordered projective triple would be rational. A short list of
+cubic recurrences then rules out this possibility. We also compute
+the generic degree of the map defined by the three power sums
+and determine the stabilization index of the ideal quotient
+at infinity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $p_j=X^j+Y^j+Z^j$ and let $\omega$ be a primitive cube root of
+unity. The following result answers \cite[Conjecture~12]{MSW}.
+
+\begin{theorem}\label{main}
+Let $0<a<b<c$ be integers with $\gcd(a,b,c)=1$.
+The common zero set of $p_a,p_b,p_c$ in $\PP^2(\C)$ is the union
+of the following two sets, each included exactly under the condition indicated.
+\[
+\begin{array}{ll}
+ \{[1:-1:0],[1:0:-1],[0:1:-1]\} & \text{if }2\nmid abc,\\[2pt]
+ \{[1:\omega:\omega^2],[1:\omega^2:\omega]\} & \text{if }3\nmid abc.
+\end{array}
+\]
+\end{theorem}
+
+For degrees of greatest common divisor $g$, the zero set is the inverse
+image of the set in Theorem~\ref{main} for the divided degrees under
+$[X:Y:Z]\mapsto[X^g:Y^g:Z^g]$. On the open set $XYZ\ne0$ we obtain a stronger result,
+allowing both signs of the exponents.
+
+\begin{theorem}\label{signed}
+Let $X,Y,Z\in\C^\times$. If at least one of their ratios is not
+a root of unity, then
+\[
+ \#\{n\in\Z:X^n+Y^n+Z^n=0\}\le2 .
+\]
+The bound is sharp.
+\end{theorem}
+
+For example, the roots of $z^3+z-1$ have zero power sums at
+$1$ and $11$ by the recurrence $p_{n+3}=p_n-p_{n+1}$.
+Their ratios cannot all be roots of unity, since three numbers
+of equal modulus with zero sum have vanishing second elementary
+symmetric function.
+
+When all ratios are roots of unity, let $M$ be the order of
+$(X/Z,Y/Z)$ in $(\C^\times)^2$. If $p_n=0$, then the $n$th
+power of this pair consists of the two primitive cube roots, so
+$M/\gcd(M,n)=3$. In particular $M=3d$, and the zero indices
+are exactly $d\Z\setminus 3d\Z$. Indeed every such index gives
+the same pair or its reverse. Thus the zero set on $\Z$ is
+either empty, a singleton, a pair, or a set of this periodic form.
+
+Theorem~\ref{signed} is a zero-multiplicity bound for ternary
+recurrences with three equal coefficients in their exponential
+representation. For comparison, Beukers \cite[Theorem~1]{Beu}
+proved a bound of six for nondegenerate ternary recurrences over
+$\Q$ with general coefficients. Here the bases can be arbitrary
+nonzero complex numbers, and even one nontorsion ratio suffices.
+
+Conca, Krattenthaler and Watanabe \cite[Conjecture~2.10]{CKW}
+asked when the zero set is empty. Mel\'anov\'a, Sturmfels and
+Winter \cite[Theorem~13]{MSW} checked the stronger classification
+for $a+b+c\le300$. Conca, Singh and Soundararajan
+\cite[Theorem~4.1]{CSS} proved it for $a=1$. The $3$-adic argument of
+\cite{Wu} proves emptiness when $6\mid abc$. It also restricts
+the remaining zeros by comparing the valuations of the degrees and the
+residue classes of the powers of each coordinate. The two
+remaining configurations in \cite[Section~8]{Wu}
+are a possible nonunit for odd degrees and common residue zeros
+with three distinct tangent lines for degrees prime to three.
+
+We give a proof covering all the degrees at once.
+Call a point \emph{exceptional} if all coordinates are nonzero and
+some coordinate ratio is not a root of unity. We can work with
+three distinct nonzero integers of gcd one. Indeed $p_0=3$, and
+we can absorb a common divisor into all three coordinates without
+losing exceptionality. Inverting the coordinates simultaneously
+if necessary, we may assume at least two indices are positive.
+We use the convention
+\begin{equation}\label{degrees}
+ a<b<c,\qquad a\ne0,\quad b>0,\qquad \gcd(a,b,c)=1.
+\end{equation}
+The word \emph{degree} will also be used for a signed index on
+the open set $XYZ\ne0$. In particular every power sum is defined
+there and its vanishing is independent of the projective
+representative.
+
+\begin{theorem}\label{count}
+For indices as in \eqref{degrees} there are at most six
+exceptional common zeros in $\PP^2(\C)$.
+\end{theorem}
+
+An ordered point here means a projective point before taking the
+quotient by permutations. The number six is important. An exceptional
+common zero has trivial stabilizer under permutations. Thus
+Theorem~\ref{count} would leave a single unordered triple, invariant
+under the absolute Galois group. In Section~\ref{global} we show
+that such a triple is impossible.
+
+We count the points in $\overline{\Q}_2$. The key advantage of
+this prime is that at every common point with $XYZ\ne0$ all
+coordinate ratios are units at two, even when all degrees are odd.
+We adapt the local parameter and the comparison
+of leading terms from \cite[Sections~2, 3 and 7]{Wu}. The new issue
+is that $1+A+B=0$ admits the two primitive cube roots as distinct
+residues, and their Teichm\"uller lifts already sum to $-1$.
+
+For three odd degrees, two linear conditions in the first binary
+digit and a factorization in the next digits confine the
+nontrivial residues to $\F_8$. There are six possibilities, each
+with at most one lift. For mixed parity the only surviving residue
+points are the two ordered pairs of primitive cube roots. A Newton
+polygon gives at most three lifts of each. Sections~\ref{odd}--\ref{cyclo}
+establish these assertions. The appendices isolate two local
+calculations. All finite checks can be reproduced with the accompanying
+script \texttt{verify.py}.
+
+Section~\ref{degree} gives an application to the recovery problem
+of \cite{MSW}. In the generic degree formula we distinguish the
+multiplicity at a cube-root point from the stabilization index of
+a global ideal quotient. We compute both explicitly.
+
+\section{Reduction at two}\label{local}
+
+\subsection{Algebraicity and units}
+For positive indices the points listed in Theorem~\ref{main}
+are checked by substitution. If one coordinate is zero, the ratio of the other two has square
+whose $a$th, $b$th and $c$th powers are all one. The gcd condition
+gives the first set. If all ratios are roots of unity, normalize to
+$[x:y:1]$. Three complex numbers of modulus one and sum zero form
+an equilateral triangle. Thus $x^j,y^j$ are the two primitive cube
+roots at each index $j$, and the gcd condition gives $x^3=y^3=1$.
+This gives the second set. It remains to exclude exceptional points,
+now for the more general indices \eqref{degrees}.
+
+Put $S_j=1+x^j+y^j$. At a common zero,
+\[
+ (1+x^b)^c=(-1)^{b+c}(1+x^c)^b .
+\]
+The coefficient of $x^b$ on the left is $c$ and on the right it
+is zero. Hence all the points are algebraic and there are finitely
+many. Fix one embedding of the field of all their coordinate
+ratios into $\overline{\Q}_2$.
+
+\begin{lemma}\label{units}
+All coordinate ratios of an exceptional common zero are units
+at every place above $2$. If some degree is even or $a<0$, they
+are units at every finite place.
+\end{lemma}
+\begin{proof}
+If $a<0$, the vanishing of a positive and a negative power sum
+requires both the largest and the smallest absolute value to occur
+at least twice at every finite place. All three must agree.
+We may therefore assume $a>0$.
+
+At a finite place divide by a coordinate of largest absolute value.
+If the others are not both units we may write $v(x)=\tau>0$ and
+$v(y)=0$, since the maximum absolute value is attained at least
+twice in a vanishing sum. In the residue field $\res y^j=-1$
+for all three degrees. Thus $\res y^2=1$, and at an odd prime
+this is impossible if one degree is even.
+
+At $2$ use $v(2)=1$. Here $\res y=1$ and for every odd degree $m$
+the geometric sum gives $v(1+y)=m\tau$. Consequently there is only
+one odd degree. Write $y=-1+w$ with $v(w)=m\tau$.
+For an even degree $n=Qd$ with $Q$ a power of two and $d$ odd,
+\[
+ n\tau=v(1+y^n)=v(1+y^Q)\ \ge\ \min(1,Qm\tau),
+\]
+with equality when the two numbers differ. This follows by expanding
+$(1-w)^Q$ since all interior binomial coefficients are even.
+We cannot have $n=Qm$, as $1+z^Q+(1+z)^Q$ at $z=x^m$ has constant
+term $2$ and all other terms have valuation greater than one.
+Thus $n\tau\ge1$ for both even degrees. For the larger degree $N$
+the inequality is strict, so $2^{\vo(N)}m\tau=1$. Equality $n\tau=1$
+for the smaller degree would give the same forbidden power multiple.
+Hence both products exceed one. Their powers of two must then agree,
+giving $n\tau=N\tau$ by the displayed equality, a contradiction.
+\end{proof}
+
+\subsection{Local conventions}
+Use $v(2)=1$ and $v(0)=\infty$. We work in finite extensions of
+$\Q_2$, enlarging them as needed. Write $\OO$ for the valuation ring,
+$\kk$ for its residue field and $\RR$ for the unramified coefficient
+ring with residue field $\kk$. We use $[A]$ for the Teichm\"uller lift
+of $A\in\kk$, characterized by reduction to $A$ and $[A]^{|\kk|}=[A]$.
+These lifts are multiplicative. We write $\OOv(d)$ for a quantity of
+valuation at least $d$.
+
+We recall the elementary local facts used below. One obtains $\RR$
+by lifting a generator of the finite residue field at a simple root
+of a monic lift of its minimal polynomial. The powers below the degree
+of this polynomial are linearly independent modulo two. Thus the
+valuation of a linear combination over $\Z_2$ is the minimum of the
+coefficient valuations. This gives a complete ring with maximal ideal
+$2\RR$. A residue solution of a square system over $\RR$ with invertible
+Jacobian lifts uniquely over $\RR$ by Newton iteration. We use
+this for polynomials, Laurent polynomials on units, and integral
+power series whose coefficients tend to zero. Indeed each
+correction at least doubles the precision, and subtracting the
+equations at two lifts gives an invertible matrix times their
+difference. This uniqueness holds also over ramified extensions.
+We will use the Frobenius automorphism of $\RR$, obtained by sending
+the lifted generator to the root above its residue square.
+
+For $v(z)>0$ and $\rho\in\Z_2$, use
+$(1+z)^\rho=\sum_{j\ge0}\binom{\rho}{j}z^j$.
+Integrality of the coefficients and the exponent laws follow by
+approximating $\rho$ by nonnegative integers. Odd powers act
+bijectively on principal units and preserve the valuation of their
+difference from one. Two elementary counting observations will be useful.
+
+
+\begin{lemma}\label{lifting}
+\begin{enumerate}
+\item In a convergent series $\sum c_jT^j$ on $v(T)\ge\lambda>0$
+with $v(c_j)+j\lambda\to\infty$, suppose the first and last indices
+minimizing $v(c_j)+j\lambda$ are $l$ and $h$. There are at most $h-l$
+distinct zeros of valuation exactly $\lambda$.
+\item For $Q$ a power of two, $(x,y)\mapsto(x^Q,y^Q)$ is injective on
+unit solutions of any one equation $S_m=0$ with $m$ odd.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (i) we may take $\lambda$ in the value group after a finite extension,
+since otherwise there is nothing to count. Rescale the variable to
+valuation zero and divide by a coefficient of minimal valuation.
+The reduced series is a polynomial of degree $h$ with a zero of
+order $l$ at zero. Division by a linear factor for a unit root
+preserves integrality and convergence on the closed unit disc. Indeed
+the coefficient of degree $i$ in the quotient at a root $r$ is
+$\sum_{j>i} c'_j r^{j-i-1}$ for the rescaled coefficients $c'_j$.
+Each such division removes one nonzero linear factor upon reduction.
+
+For (ii) two lifts give, after subtraction,
+$x^m(\zeta-1)+y^m(\eta-1)=0$ for $Q$th roots of unity
+$\zeta,\eta$. If neither is one, the differences have the same
+valuation. For a primitive $2^j$th root $\xi$ this valuation is
+$1/2^{j-1}$, by evaluating $X^{2^{j-1}}+1$ at $1$ and noting that
+all odd powers of $\xi$ give differences of the same valuation.
+Hence $\eta$ is an odd power of $\zeta$ and the ratio of the
+differences reduces to one. This would give
+$\res x^m+\res y^m=0$, which contradicts $S_m=0$. If one is one
+then both are, and odd powering is injective on these roots.
+\end{proof}
+
+\subsection{Depth and direction}
+Write $x=[\alpha]u$, $y=[\beta]w$ with $u,w$ principal units.
+Use the notation
+\[
+ P_j=(A_j,B_j)=(\alpha^j,\beta^j),\qquad
+ \lambda_i=\min\{v(u^{2^i}-1),v(w^{2^i}-1)\},\qquad
+ \lambda=\lambda_0 .
+\]
+At a zero $P_j=(A,B)$ satisfies $A+B=1$, so $A,B$ are distinct
+and neither is zero or one. We use
+\[
+ D=AB,\qquad C=1+D,\qquad
+ \A=[A],\quad \B=[B],\quad p_A=(1+\A+\B)/2 .
+\]
+We call the pair \emph{cyclotomic} if $C=0$, equivalently if $A,B$
+are the two primitive cube roots in the residue field. In this case
+$p_A=0$. In general
+\begin{equation}\label{carry}
+ \res{p_A}=\sqrt C .
+\end{equation}
+Indeed, for the unramified Frobenius $\sigma$,
+$\sigma p_A=2p_A^2-2p_A+1-[D]$.
+
+The depth of an index $j$ is $\lambda_{\vo(j)}$.
+For an exceptional point these depths are finite. Squaring the
+principal units gives
+\[
+ \lambda_{i+1}\ge\min(2\lambda_i,1+\lambda_i)
+\]
+with equality unless $\lambda_i=1$. The \emph{direction} at level $i$
+is the residue of the vector
+$(u^{2^i}-1,w^{2^i}-1)$ divided by an element of valuation
+$\lambda_i$, taken up to common scalar. When $\lambda_i<1$ the next
+direction is its coordinatewise square, and when $\lambda_i>1$
+the direction stays fixed. Odd powering preserves it.
+
+For a zero at depth less than one, the linear term forces $P_j$ to
+annihilate this direction. The same holds at depth greater than one,
+since then \eqref{carry} first forces the pair to be cyclotomic.
+A direction determines at most one such pair by $A+B=1$.
+In particular the direction then has two nonzero, distinct components.
+
+\begin{lemma}\label{curvature}
+Suppose $U,V$ are units with $U+V=-1$, and
+$Uz+Vz'=0$ with $v(z)>1$. If $\rho\in\Z_2\setminus\{0,1\}$ and
+\[
+ 1+U(1+z)^\rho+V(1+z')^\rho=0 ,
+\]
+then $z=z'=0$. In particular there is at most one index of depth
+greater than one giving a zero at an exceptional point.
+\end{lemma}
+\begin{proof}
+If $z\ne0$, the quadratic term has valuation
+$v(\rho(\rho-1))-1+2v(z)$ since
+$Uz^2+V(z')^2=-(U/V)z^2$. Every later term has strictly greater
+valuation by
+\[
+ \binom{\rho}{j}=\frac{\rho(\rho-1)}{j(j-1)}
+                     \binom{\rho-2}{j-2},\qquad
+ \vo(j(j-1))\le j-1 .
+\]
+The constant and linear terms vanish, a contradiction.
+
+Two indices of depth greater than one would have the same cyclotomic
+pair since the direction stays fixed. Order them as $j,j'$ with
+$\rho=j'/j\in\Z_2$. Apply the assertion with $U=[A_j],V=[B_j]$
+and $z=u^j-1,z'=w^j-1$. Both ratios would be roots of unity.
+\end{proof}
+
+\subsection{Depth one}
+Write $\HH(L)=L+L^2$. Suppose $\lambda_i=1$ and write
+$u^{2^i}=1+2L$, $w^{2^i}=1+2M$.
+In residue computations we use $L,M$ also for their reductions.
+For a zero $j=2^i d$ of depth one, $d$ odd, divide the equation
+by two after writing the constant term as $2p_{A_j}$.
+Reduction gives
+\begin{equation}\label{line}
+ A_j L+B_j M=\sqrt{1+A_jB_j}.
+\end{equation}
+This holds first in $\OO/2\OO$, with the coefficients from $\kk$
+viewed in the copy $\RR/2\RR$. It then holds in $\kk$ itself,
+where there are at most two possibilities for $A_j$. In fact, on putting $A_j=z^2$ one obtains
+\begin{equation}\label{conic}
+ (1+L+M)z^2+z+1+M=0 .
+\end{equation}
+
+\begin{lemma}\label{repeat}
+If two distinct zeros of depth one have the same pair $(A,B)$,
+then $(\sqrt A,\sqrt B)$ also satisfies \eqref{line} in the residue
+field. Writing $A=a_0^4$, $B=b_0^4$, $c_0=1+a_0 b_0$, we have
+\begin{equation}\label{repform}
+ L=c_0/a_0,\qquad M=c_0/b_0 .
+\end{equation}
+The pair is noncyclotomic. Moreover a zero at depth greater than one
+cannot coexist with these two zeros.
+\end{lemma}
+\begin{proof}
+Replace the principal units by their odd powers so that the first
+index has principal exponent $1$ and the second $1+2r$, where
+$0\ne r\in\Z_2$. This preserves the reductions of $L,M$.
+Write $U=1+2L$, $V=1+2M$. Since $U^2=1+4\HH(L)$, subtracting
+the two equations and dividing by $4r$ gives
+\begin{align}
+ 0&=K+2(r-1)J\pmod{8\OO},\label{diff}\\
+ K&=\A U\HH(L)+\B V\HH(M),\qquad
+ J=\A U\HH(L)^2+\B V\HH(M)^2 .\notag
+\end{align}
+Indeed the coefficients from $j\ge3$ have valuation at least
+$2j-2-\vo(j)\ge3$. Reducing gives $A\HH(L)+B\HH(M)=0$.
+By \eqref{line}, $A L^2+B M^2=\sqrt C$. Taking square roots
+gives the assertion about the other pair. The two linear equations
+have the unique solution \eqref{repform}. If $C=0$ both entries
+would vanish, contrary to depth one.
+
+For any index of depth greater than one giving a zero, its cyclotomic pair $(R,S)$
+satisfies $R\HH(L)+S\HH(M)=0$ by the same expansion of the even
+principal powers, now divided by twice the principal exponent.
+The vector $(\HH(L),\HH(M))$ is nonzero. Otherwise $L,M\in\F_2$,
+and testing the four pairs in \eqref{line} leaves only $(0,0)$,
+which is excluded. This would force $(R,S)=(A,B)$.
+\end{proof}
+
+
+\section{Odd degrees}\label{odd}
+
+Fix an odd degree $m$ with $S_m=0$ and use $(A,B)=P_m$.
+After interchanging $x,y$ if necessary we have
+\begin{equation}\label{T}
+ x^m=\A+T,\qquad y^m=\B+T_y,\qquad
+ T_y=-2p_A-T,\qquad v(T)=\lambda .
+\end{equation}
+For fixed $\alpha,\beta$ this single parameter determines both
+coordinates, since taking the $m$th root of a principal unit is unique.
+In particular
+\begin{equation}\label{param}
+ x^j=[A_j](1+T/\A)^{j/m},\qquad
+ y^j=[B_j](1+T_y/\B)^{j/m}.
+\end{equation}
+
+\subsection{Two odd degrees below depth one}
+For $i\ge1$ put
+\[
+ \epsilon_i=\ind{A^{2^i}=A},\qquad
+ b_i=2^i+\epsilon_i,\qquad
+ \Delta_i=b_{i+1}-b_i .
+\]
+In particular $\epsilon_1=0$, and $\epsilon_2=1$ precisely for a
+cyclotomic pair. The $\Delta_i$ are increasing, with the only
+possible equality $\Delta_1=\Delta_2=3$ in the cyclotomic case.
+Indeed the difference of consecutive $\Delta_i$ is at least $2^i-2$.
+
+\begin{lemma}\label{oddpair}
+Let $e\ne m$ be odd, $S_e=0$ and $0<\lambda<1$.
+Then $P_e=P_m$ and
+\begin{equation}\label{slope}
+ H:=1/\lambda=\Delta_i\qquad
+ \text{for some }1\le i<s:=\vo(e-m).
+\end{equation}
+If $H$ is even, then $H=2^i$ and $\epsilon_i=\epsilon_{i+1}=0$.
+In this case, with $W=A^H+A$ and $W'=A^{2H}+A$,
+\begin{equation}\label{Zodd}
+ \frac{T^H}{2}=\frac{[D]^H([W]+T)}{[W']+T}+\OOv(2/H).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equality of the pairs follows from the direction at level zero.
+Put $e/m=1+\eta$, $\eta=2^s b$ with $b$ a $2$-adic unit.
+By \eqref{param} the first two terms of $S_e$ combine to give
+\begin{equation}\label{oddbin}
+ 0=-2\eta p_A+
+ \sum_{j\ge2}\binom{1+\eta}{j}
+       \bigl(\A^{1-j}T^j+\B^{1-j}T_y^j\bigr).
+\end{equation}
+Group the indices $j\ge2$ by $i=\min(s,\vo(j(j-1)))$.
+The binomial coefficient has valuation at least $s-i$ by the
+identity in Lemma~\ref{curvature}. In group $i$, the first two
+indices are $q=2^i$ and $q+1$, and the others are at least $2q$.
+For these first two indices the coefficient divided by $2^{s-i}$
+is odd. Indeed
+\[
+ \binom{\eta}{q}=\frac{\eta}{q}
+      \prod_{l=1}^{q-1}\left(\frac{\eta}{l}-1\right)
+\]
+has valuation $s-i$, whereas $\binom{\eta}{q-1}$ has valuation
+at least $s$. Use Pascal's identity for $q$ and multiply
+$\binom{\eta}{q}$ by $(1+\eta)/(q+1)$ for $q+1$.
+
+If $1/2<\lambda<1$, the term at $j=2$ has valuation
+$s-1+2\lambda$. The terms of every group $i\ge2$ have valuation at
+least $s-i+2^i\lambda>s-1+2\lambda$, and the constant has valuation
+at least $s+1$. This is impossible. For $\lambda\le1/2$ let
+$\mathcal B_i$ be the sum of group $i$. The preceding calculation gives
+\begin{equation}\label{group}
+ \frac{\mathcal B_i}{2^{s-i} T^q}
+   =\left[\frac{A^q+A}{D^q}\right]+[D^{-q}]T+\OOv(2\lambda).
+\end{equation}
+Indeed $T_y/T=-1-2p_A/T$. In its even power $q$ the replacement
+by $-1$ costs at least $\min(2-2\lambda,2-\lambda)$ in valuation.
+For $q+1$ the extra factor $T$ makes the cost at least one.
+The remaining terms have relative valuation at least $q\lambda$.
+The two coefficients displayed in \eqref{group} follow by reducing
+$\A^{1-q}+\B^{1-q}$ and $\A^{-q}-\B^{-q}$ modulo two.
+
+It follows that $v(\mathcal B_i)=s-i+b_i\lambda$. The constant
+term has valuation greater than that of group one. Consecutive
+group valuations differ by $-1+\Delta_i\lambda$, so a minimum
+can occur twice only as in \eqref{slope}. An even $\Delta_i$
+requires $\epsilon_i=\epsilon_{i+1}$, and both cannot be one
+since then $A^2=A$. Now $H=2^i$ and groups $i,i+1$ have the
+same valuation $s-i+1$. Each earlier group has at least $2\lambda$
+more, since its index is at most $i-1$ and its $b$-value at least
+two. Each group $i+j$ with $j\ge2$ has at least $2^j-j-1\ge1$ more.
+The constant has at least one more as well. Divide \eqref{oddbin}
+by $2^{s-i}T^H$ and apply \eqref{group} to the two remaining groups.
+Their relative factor is $T^H/2$, giving \eqref{Zodd}.
+\end{proof}
+
+\begin{corollary}\label{threeequal}
+Three distinct odd indices giving zeros at an exceptional point
+cannot have identical residue pairs. In total there are at most
+three odd indices giving zeros, even if negative indices are allowed.
+\end{corollary}
+\begin{proof}
+Suppose $m,e,d$ have the same pair. Order $e,d$ so that
+$s=\vo(e-m)\le\vo(d-m)$. Then $2^s\lambda>1$. This is immediate
+for $\lambda\ge1$, and otherwise follows from
+$\Delta_i\le2^i+1<2^s$ in Lemma~\ref{oddpair}.
+The two numbers $z=x^{e-m}-1,z'=y^{e-m}-1$ have valuation greater
+than one by the binomial expansion of a $2^s$th power. Since the
+residue powers agree, $x^{d-m}=(1+z)^\rho$ and
+$y^{d-m}=(1+z')^\rho$ for $\rho=(d-m)/(e-m)\in\Z_2$.
+Lemma~\ref{curvature} with $U=x^m,V=y^m$ gives torsion.
+
+The only way to have four odd indices is now at depth one with
+two pairs, each repeated. By Lemma~\ref{repeat} and \eqref{conic},
+each pair must be the square root of the other. This forces
+$A^4=A$, contrary to the exclusion of cyclotomic repeated pairs.
+All expansions used here allow negative odd indices by \eqref{param}.
+\end{proof}
+
+\subsection{Three odd degrees}
+We compute the obstruction to lifting the two possible residue pairs
+at depth one. The same calculation will be used for two even indices.
+
+\begin{lemma}\label{reference}
+Let $a_0+b_0=1$ in $\kk$, with both entries nonzero, and put
+$A=[a_0]$, $B=[b_0]$, $D_0=a_0 b_0$, $C_0=1+D_0\ne0$.
+Let $U_0,V_0$ solve
+\[
+ 1+A U_0+B V_0=1+A^2 U_0+B^2 V_0=0 .
+\]
+For $K_0=(1+A^2 U_0^3+B^2 V_0^3)/4$ we have
+\[
+ K_0\in4\RR,\qquad
+ \res{K_0/4}=\sqrt{D_0}\,C_0^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Here $U_0=(B-1)/(A(A-B))$ and $V_0=(1-A)/(B(A-B))$.
+Direct substitution gives
+\[
+ 4K_0=\frac{(A-1)(B-1)}{AB(A-B)^2}\bigl((A+B-1)^2-4AB\bigr).
+\]
+The prefactor reduces to one. The parenthesis is the product of
+the four factors $\sqrt A\pm\sqrt B\pm1$ with Teichm\"uller square
+roots. By \eqref{carry}, after division by two these factors have
+residues $c,c+1,c+\sqrt{b_0},c+\sqrt{a_0}$ in some order, where
+$c=C_0^{1/4}$. Their fourth powers are $C_0,D_0,a_0,b_0$ in
+the corresponding order. This gives the result.
+\end{proof}
+
+\begin{proposition}\label{allodd}
+If all three degrees are odd, Theorem~\ref{count} holds.
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{threeequal}, \eqref{conic} and Lemma~\ref{repeat},
+we have $\lambda=1$ and there are precisely two pairs. Denote
+the singleton pair by $(a_0,b_0)$ and the repeated pair by
+$(a_0^2,b_0^2)$. Use the notation of Lemma~\ref{reference}.
+Two distinct residue pairs at odd degrees give an invertible
+Jacobian, since multiplying its columns by $\alpha,\beta$
+gives the two pairs as rows. Thus the lift over fixed residues
+is unique and unramified.
+
+Take the principal powers at the singleton degree as
+$U=1+2L,V=1+2M$. After division by this degree, the two other
+principal exponents are odd $2$-adic units $j,j+2r$, $r\ne0$.
+We have
+\[
+ 1+AU+BV=0,\qquad F(j)=F(j+2r)=0,\qquad
+ F(z)=1+A^2 U^z+B^2 V^z .
+\]
+Write
+\[
+ K=A^2U^j\HH(L)+B^2V^j\HH(M),\qquad
+ J=A^2U^j\HH(L)^2+B^2V^j\HH(M)^2 .
+\]
+As in \eqref{diff}, $K+2(r-1)J\equiv0\pmod8$. By \eqref{repform},
+$L=\sqrt{C_0/a_0},\,M=\sqrt{C_0/b_0}$ in the residue field.
+Hence $J$ reduces to $C_0$, by squaring
+$a_0\HH(L)+b_0\HH(M)=\sqrt{C_0}$.
+
+For every $h\in\Z_2$ the calculation of \eqref{diff} also gives
+$F(j+2h)-F(j)\in8h\RR$, since $K$ is even. Taking $j+2h=1$
+and using the two linear equations in Lemma~\ref{reference}
+gives $U-U_0,V-V_0\in8\RR$. Thus $K\equiv K_0\pmod4$,
+using $U^j\equiv U_0\pmod4$ and the analogous congruence for $V$.
+This forces $r$ odd. Interchange the two repeated degrees if needed
+so $j\equiv1\pmod4$, whence $h=(1-j)/2$ is even. Now the differences
+of the units are in $16\RR$, giving $K\equiv K_0\pmod8$.
+After division by four the congruence for $K,J$ becomes
+\[
+ \sqrt{D_0}\,C_0^{1/4}+\res{(r-1)/2}\,C_0=0 .
+\]
+Consequently $D_0^2=C_0^3$. On expansion this says
+$1+a_0+a_0^2+\cdots+a_0^6=0$, so $a_0,b_0\in\F_8$.
+
+The gcd hypothesis gives $\alpha^7=\beta^7=1$.
+Both have order seven, so the repeated degrees are exactly the
+two congruent modulo seven. Thus the singleton degree is fixed,
+and its pair, with six choices, determines the original residues.
+Uniqueness of the lift proves the bound.
+\end{proof}
+
+
+\section{Even degrees with noncyclotomic residue pair}\label{even}
+
+For the rest of the local proof there is at least one even degree
+and at least one odd degree. Keep the odd degree $m$ and the notation
+of \eqref{T}. This section rules out every configuration in which
+some even degree has a noncyclotomic pair.
+
+\subsection{The first terms of an even equation}
+For an odd $d$ with $A_d+B_d=1$ define series over $\kk$ by
+\begin{align*}
+ U_d&=A_d(1+t/A)^{d/m},\qquad V_d=B_d(1+t/B)^{d/m},\\
+ f_d&=1+U_d+V_d,\qquad E_d=U_d+V_d+U_dV_d .
+\end{align*}
+Binomial coefficients in these series are reduced from $\Z_2$.
+For $d\ne m$ the order $h(d)=\ord_t f_d$ is
+\begin{equation}\label{h}
+ h(d)=
+ \begin{cases}
+ 1&\text{if }P_d\ne P_m,\\
+ 2^s+\epsilon_s&\text{if }P_d=P_m,\quad s=\vo(d-m).
+ \end{cases}
+\end{equation}
+Indeed the linear coefficient is $(A_d+A)/D$. In the second case,
+put $q=2^s$. In characteristic two,
+$(1+t/A)^{d/m}=(1+t/A)(1+(t/A)^q+O(t^{2q}))$.
+The coefficients of degrees $q,q+1$ in $f_d$ are
+$(A^q+A)/D^q$ and $1/D^q$. For $d=m$ the series is zero.
+
+When $v(T)=1/H$ with $H$ a positive integer we use the injection
+\begin{equation}\label{inject}
+ \kk[t]/(t^H)\longrightarrow\OO/2\OO,\qquad t\longmapsto T .
+\end{equation}
+Lift coefficients through $\RR$. The nonzero terms of a polynomial
+of degree less than $H$ have distinct valuations below one, so the
+least term cannot disappear. In particular, congruences up to
+valuation $j/H$ for $j\le H$ can be compared modulo $t^j$.
+
+\begin{lemma}\label{evenZ}
+Let $n=Qd$ with $Q=2^k>1$ and $d$ odd. Suppose $S_n=0$ and $P_n$
+is noncyclotomic. Then $d\ne m$, $A_d+B_d=1$, and
+\begin{equation}\label{contact}
+ v(S_d)=1/Q,\qquad H=1/\lambda=Q h(d).
+\end{equation}
+Under \eqref{inject}, $T^H/2$ modulo $2\OO$ is represented by
+\begin{equation}\label{evenformula}
+ Z(t)=\frac{E_d(t)^{Q/2}}{(f_d(t)/t^{h(d)})^Q}.
+\end{equation}
+If $h(d)>1$, the first nonconstant term has degree $Q/2$.
+\end{lemma}
+\begin{proof}
+Taking $Q$th roots in the residue field gives $A_d+B_d=1$ and
+$1+A_dB_d\ne0$. Put $E=x^d+y^d+x^dy^d$. The identity for a square
+and Frobenius modulo two give
+\[
+ S_n\equiv S_d^Q-2E^{Q/2}\pmod{4\OO}.
+\]
+Indeed $S_{n/2}\equiv S_d^{Q/2}\pmod{2\OO}$, and squaring improves
+this congruence modulo four. Since $E$ is a unit, $v(S_d)=1/Q$.
+In particular $d\ne m$. Reducing \eqref{param} modulo $2\OO$,
+$S_d$ and $E$ are represented by $f_d$ and $E_d$ at $T$.
+Thus $h(d)v(T)=1/Q$. Replace $S_d$ by $T^{h(d)}$ times a lift
+of $f_d/t^{h(d)}$ before raising to $Q$. This proves
+\eqref{evenformula}. When $h(d)>1$, one has $P_d=P_m$ and
+$E_d=C+t+O(t^2)$, whereas the denominator involves only
+degrees divisible by $Q$.
+\end{proof}
+
+\subsection{A second odd degree}
+Suppose $S_e=0$ for a second odd degree. Abbreviate $h=h(d)$.
+By Lemmas~\ref{oddpair} and \ref{evenZ}, $H=Qh=2^i$,
+$\epsilon_i=\epsilon_{i+1}=0$, and
+\begin{equation}\label{compare}
+ Z(t)(W'+t)=D^H(W+t)\pmod{t^2}.
+\end{equation}
+In particular $P_m$ is noncyclotomic since for a cyclotomic pair
+the $\epsilon_i$ alternate. If $Q\ge4$, the series $Z$ has no
+linear term. Then \eqref{compare} gives $W=W'$, impossible
+since $A^H\ne A^{2H}$.
+
+Let $Q=2$. If $h>1$, it is a power of two, and \eqref{h} gives
+$f_d/t^h$ constant term $(A^h+A)/D^h$. Thus
+\[
+ Z(t)=D^H(C+t)/(A^H+A^2)\pmod{t^2}.
+\]
+The linear term in \eqref{compare} now forces
+$C+W'+A^H+A^2=C^H=0$, a contradiction.
+
+It remains that $Q=H=2$. In this case
+$W=D$, $W'=DC$, and \eqref{compare} gives
+\[
+ Z(t)=D^2/C+(D^2/C^2)t\pmod{t^2}.
+\]
+For later use, whenever $H$ is a power of two greater than one, put
+\begin{equation}\label{LMH}
+ L=\frac{u^{mH}-1}{2},\qquad M=\frac{w^{mH}-1}{2}.
+\end{equation}
+If $T^H/2$ is represented by $Z(t)$, the corresponding expressions
+for $L,M$ are
+\begin{equation}\label{LMeq}
+ \frac{Z(t)}{A^H}+\frac{t^{H/2}}{A^{H/2}},\qquad
+ \frac{Z(t)}{B^H}+\frac{t^{H/2}}{B^{H/2}}.
+\end{equation}
+Indeed the only interior coefficient of $(1+z)^H$ of valuation
+one is at $H/2$, since $\vo\binom Hj=\vo(H)-\vo(j)$ for $0<j<H$.
+
+Write $U=A_d$, $C_U=1+U+U^2$. The equation at $2d$ gives
+$U^2L+(1+U)^2M=C_U$ modulo $2\OO$ by \eqref{line}.
+Equating the two coefficients in \eqref{LMeq} yields
+\begin{equation}\label{small}
+ (U+A)^2=C C_U,\qquad C(U^2+A)=D C_U .
+\end{equation}
+Set $V=U+A$. Then $D V^2+C V+C^2=0$ and
+$(C^2+D)V^2=C^2 D$. Thus $V=C^2/(C^2+D)$ and
+$C^2=D(C^2+D)$, so $V=D$ and $C^3=D^2$.
+As in Proposition~\ref{allodd}, $A,B$ belong to $\F_8$. The data are
+\begin{equation}\label{eight}
+ P_e=P_m=(A,B),\quad P_{2d}=(A^4,B^4),\quad
+ \vo(e-m)\ge2,\quad v(T)=1/2 .
+\end{equation}
+Appendix~\ref{app:eight} excludes exactly this configuration.
+
+\subsection{Two even degrees with noncyclotomic pairs}
+Let the degrees be $Qd,Q'e$ with $d,e$ odd and $Q\le Q'$.
+Then $Qh(d)=Q'h(e)=H$. If $Q<Q'$, then $h(d)>1$.
+The term of degree $Q/2$ in \eqref{evenformula} cannot occur in
+the expression for $Q'e$, contrary to \eqref{inject}.
+
+Now $Q=Q'$ and $h(d)=h(e)=h$. Suppose first $h>1$.
+Use $x^Q,y^Q$ as coordinates and $d,e$ as odd degrees.
+The new parameter
+\[
+ T'=x^{Qd}-[A^Q]=T^Q(1+\OOv(1/h))
+\]
+has valuation $1/h$. Indeed $x^d-\A=(d/m)T+O(T^2)$, and
+the interior terms on taking the $Q$th power have valuation
+at least $1+\lambda$. The same valuation $1/h$ holds for
+the other coordinate deviation. Lemma~\ref{oddpair} and
+\eqref{h} give, with $s=\vo(d-m)$,
+\[
+ h=2^s+\epsilon_s=2^i+\epsilon_{i+1}-\epsilon_i .
+\]
+The $\epsilon$'s are unchanged by Frobenius. This equality
+requires $s=i$ and $\epsilon_i=\epsilon_{i+1}=0$.
+Indeed if $s<i$ the only possible gap of at most two between
+the powers is $2^2-2^1$, and $\epsilon_1=0$. If $s>i$ the
+gap exceeds one. For $s=i$ the assertion follows at once.
+By \eqref{Zodd}, $(T')^h/2$ agrees with an unramified constant
+up to valuation $1/h$. So does $T^H/2$, contradicting the term
+of valuation $1/(2h)$ in \eqref{evenformula}.
+
+Suppose $h=1$. Both even degrees are now of depth one.
+If $P_{Qd}\ne P_{Qe}$, the equations for $x^Q,y^Q$ at $d,e$
+have invertible Jacobian. Their solution lies in the unramified
+field. The same holds for $x,y$ by Lemma~\ref{lifting}(ii),
+by applying automorphisms fixing the unramified field.
+This contradicts $v(T)=1/Q$. The repeated pair requires a
+second calculation, which we give next.
+
+
+\begin{lemma}\label{double}
+In the preceding case $h=1$, the two even degrees cannot have
+the same noncyclotomic residue pair.
+\end{lemma}
+\begin{proof}
+Write this pair as $(R,S)$ and let
+\[
+ x^{Qd}=[R]U,\quad y^{Qd}=[S]V,\quad
+ U=1+2L,\quad V=1+2M,\quad M=-(p_R+[R]L)/[S].
+\]
+By the direction below depth one the vector $(\res L,\res M)$
+is annihilated by $(A^Q,B^Q)$. By \eqref{repform} it is also
+annihilated by $(R^{1/4},S^{1/4})$. Hence $R=A^{4Q}$.
+
+Let $e/d=1+2r$. Regard $L$ as a variable, with $M$ as displayed.
+The two even equations give
+\[
+ F(L)=[R]U\frac{(1+4\HH(L))^r-1}{4r}
+       +[S]V\frac{(1+4\HH(M))^r-1}{4r}=0 .
+\]
+This is an integral series over $\RR$ whose coefficients tend to zero.
+Modulo two it is $R\HH(L)+S\HH(M)$, a quadratic with leading
+coefficient $R/S$ and no linear term. Thus there are at most two
+possible values of $L$ in $\OO$, by the division argument in
+Lemma~\ref{lifting}(i). Each determines $x^Q,y^Q$ for fixed residues
+by odd root extraction, hence $x,y$ by Lemma~\ref{lifting}(ii).
+Over the unramified coefficient field the point therefore has at
+most two conjugates. Since $v(T)=1/Q$, the distinct valuations
+modulo $\Z$ of $1,T,\ldots,T^{Q-1}$ make these powers linearly
+independent over that field. There must be at least $Q$ conjugates. Consequently $Q=2$, and $L$
+is not unramified, since otherwise the point would be unramified too.
+
+Put $c_0=1+D^2$. Now $R=A^8$, $S=B^8$, and by \eqref{repform}
+$\res L=c_0/A^2$, $\res M=c_0/B^2$. Define a second series by
+\[
+ X=[A^2]U^{m/d},\quad Y=[B^2]V^{m/d},\qquad
+ G(L)=\left(\frac{1-X-Y}{2}\right)^2-XY .
+\]
+At our point $X=x^{2m},Y=y^{2m}$, so $G(L)=0$ by $S_m=0$.
+Again the series is integral and converges on $\OO$, since
+$1-X-Y$ has coefficients divisible by two. Its reduction is a
+quadratic with no linear term and leading coefficient
+$(A^2+B^2 R/S)^2\ne0$. Indeed $A^2=A^8$ would make $(A,B)$
+cyclotomic.
+
+Take an unramified lift $L_0$ of $\res L$. We give the reduced leading coefficients of the two quadratics
+and the reductions of the values and derivatives divided by two.
+\[
+\begin{array}{c|ccc}
+ &\text{leading coefficient}&\text{value at }L_0\,/\,2&
+                 \text{derivative at }L_0\,/\,2\\ \hline
+ F&R/S&\res{(r-1)}\,c_0^2&R c_0/D^4\\[2pt]
+ G&(A^2+B^2R/S)^2&c_0&D(A+B R/S)
+\end{array}
+\]
+To check the value for $F$, use \eqref{diff} modulo four.
+The term $K$ there is divisible by four at the reference lift
+in Lemma~\ref{reference} with $a_0=A^4,b_0=B^4$.
+To see that this lift gives the required residues for $L,M$,
+substitute $U_0=1+2L_0$, $V_0=1+2M_0$ into the two equations,
+divide by two and reduce. The result is \eqref{line} for $(R,S)$
+and its square root. Changing $L_0$ by a multiple of two
+does not change $F$ modulo four since its derivative is even.
+The remaining term uses $J\equiv1+A^4B^4=c_0^2$.
+For the derivative, direct differentiation gives
+\[
+ F'(L)=\frac{(1+2r)[R]}{2r}(U^{2r}-V^{2r}) .
+\]
+Thus $F'(L_0)/2$ reduces to $R(\HH(L)+\HH(M))=R c_0/D^4$.
+For $G$, the quantity being squared reduces to $D$ since $G$
+vanishes at our point. At $L_0$ its square is therefore $[D^2]$
+modulo four. This gives $G(L_0)/2$ residue $D^2(L+M)=c_0$.
+Finally $X'/2,Y'/2$ reduce to $A^2,B^2R/S$, respectively,
+giving the stated derivative.
+
+After division of each row by its leading coefficient the rows
+must agree. In fact, choose an unramified unit $k$ lifting the
+ratio of the leading coefficients. Then $F-kG$ vanishes identically
+modulo two, as both reductions have the same root and no linear term.
+The integral series $(F-kG)/2$ vanishes at $L$. It must have a
+multiple residue root, since a simple root would lift uniquely to
+an unramified element. This proves both equalities in the table.
+
+In particular $r$ is even. Clearing denominators gives
+\[
+ c_0(A^2+A^8)^2=D^8,\qquad
+ c_0(A^2+A^8)^2=D^5(A+A^8).
+\]
+It follows that $D^3=A+A^8=D+D^2+D^4$, since $D=A+A^2$.
+Equivalently $D(1+D)^3=0$, contrary to $D\ne0$ and
+the noncyclotomic hypothesis.
+\end{proof}
+
+\subsection{One noncyclotomic even pair and one cyclotomic even pair}
+Let $Qd$ be the noncyclotomic index. A cyclotomic zero at depth at
+most one annihilates the direction, by \eqref{line} at equality.
+Below or at the first level of depth one the direction is obtained
+by squaring, so such a zero requires the base pair $P_m$ to be
+cyclotomic. In that case $Qd$ must have depth exactly one, since
+a noncyclotomic pair cannot occur below it or above it.
+A cyclotomic index at the same depth would have to have pair
+$(A^Q,B^Q)$, making the two pairs distinct. The invertible
+Jacobian and powering argument for $h=1$ above again excludes this.
+
+There remains a possibility of a cyclotomic index of depth less
+than one when $Qd$ has depth one. We will see in
+Lemma~\ref{polygon} that a cyclotomic base and a cyclotomic even
+index of depth less than one force $H$ not to be a power of two.
+Here $H=Q$, so this cannot occur.
+
+Finally suppose the cyclotomic index has depth greater than one.
+If no level has depth exactly one, the direction, after a number
+of squarings, stays fixed. It would follow that $P_m$ is cyclotomic
+and $Qd$ is of depth one, a contradiction. Otherwise $H$ is a
+power of two. For a pair $(R,S)$ at depth greater than one,
+the variables \eqref{LMH} satisfy
+\begin{equation}\label{high}
+ R\HH(L)+S\HH(M)=0\quad\text{in }\OO/2\OO .
+\end{equation}
+This follows by dividing the equation for the high index by twice
+its principal exponent relative to $mH$, using $1+[R]+[S]=0$.
+
+If $h>1$, the first nonconstant coefficient of $Z(t)$ is at
+$Q/2<H/2$. In \eqref{LMeq} this gives a vector proportional to
+$(A^{-H},B^{-H})$ at that degree. Squaring doubles the degree
+of a first nonconstant term. Hence \eqref{high} forces $R=A^H$,
+contrary to $P_d=P_m$ noncyclotomic. If $h=1$, then
+$A^H L+B^H M=t^{H/2}$ under \eqref{inject}. The first nonconstant
+coefficient vector of $(L,M)$ is therefore nonzero.
+It is annihilated both by $P_{Qd}$ by \eqref{line}, and by
+$(R,S)$ by \eqref{high}. The pairs cannot be equal, completing
+the exclusion.
+
+
+\section{Cyclotomic residue pairs}\label{cyclo}
+
+\subsection{Reduction to a cyclotomic base}
+Assume that all even indices have cyclotomic pairs.
+If $\lambda>1$, Lemma~\ref{curvature} applies. If $\lambda=1$,
+all even indices have depth greater than one, so there are two
+odd degrees. Their pairs must be distinct by Lemma~\ref{repeat}.
+Appendix~\ref{app:high} excludes precisely this configuration.
+
+Let $\lambda<1$. An even zero of depth at most one with cyclotomic
+pair forces $P_m$ cyclotomic by the direction argument.
+If all even zeros are of depth greater than one, there is just one
+such zero and there are two odd degrees. Again the base must be
+cyclotomic unless a level has depth exactly one. In this last case
+$H=1/\lambda$ is a power of two. By Lemma~\ref{oddpair} the base
+is noncyclotomic and the expansion \eqref{Zodd} holds. It gives
+a nonzero linear coefficient for $T^H/2$ since $W\ne W'$.
+For $H>2$ use \eqref{LMeq} through the linear term, which is
+legitimate by the precision in \eqref{Zodd}. Equation~\eqref{high}
+forces the high pair to have first entry $A^H$, a contradiction.
+For $H=2$, the residues of $L,M$ in \eqref{LMH} are
+$B^2/C,A^2/C$. Thus $\HH(L),\HH(M)$ reduce to
+$AB^2/C^2,A^2B/C^2$, and \eqref{high} forces $R=A$, also impossible.
+
+We may therefore suppose $P_m$ cyclotomic and $\lambda<1$.
+Any other odd degree has the same pair. Thus all three pairs
+are cyclotomic and $\alpha,\beta$ themselves must be the two
+primitive cube roots by the gcd condition. In particular there
+are only two possible ordered residue points. We will bound
+the number of lifts of each by three.
+
+\subsection{The polygon of an even equation}
+The next calculation uses only the base equation and the stated
+even equation. In particular it also justifies the use of
+Lemma~\ref{polygon} in the preceding section.
+
+\begin{lemma}\label{polygon}
+Let $P_m$ and $P_n$ be cyclotomic, where $m$ is odd and
+$n=Qd$ with $d$ odd, $Q=2^k>1$. Suppose $S_m=S_n=0$
+at an exceptional point. Write $P_n=(A^\delta,B^\delta)$,
+$\delta\in\{1,2\}$. Then $H=1/\lambda$ has one of the following forms.
+\begin{enumerate}
+\item $H=3\cdot 2^{j-1}$ for some $0\le j\le k-2$ with
+$2^j\not\equiv\delta\pmod3$. The minimizing indices in the
+expansion in $T$ are $2^j,2^{j+2}$, and the depth of $n$ exceeds one.
+\item $\delta\equiv Q\pmod3$, $d\ne m$ and
+$H=(Q/2)(2h(d)-1)$, with $P_d=P_m$ and $h(d)\ge2$ as in \eqref{h}.
+The minimizing indices are $Q/2,Qh(d)$, and the depth of $n$
+is less than one.
+\end{enumerate}
+In particular $H$ is never a power of two.
+\end{lemma}
+\begin{proof}
+Since $T_y=-T$, the coefficient of $T^l$ for $l\ge1$ is
+\begin{equation}\label{cyclobin}
+ \binom{n/m}{l}
+ \bigl(\A^{\delta-l}+(-1)^l\B^{\delta-l}\bigr).
+\end{equation}
+The factor in parentheses is a unit unless $l\equiv\delta\pmod3$.
+In that case it is zero for $l$ odd and two for $l$ even.
+For $1\le l\le Q$ the binomial coefficient has valuation
+$k-\vo(l)$, by the product formula used in Lemma~\ref{oddpair}.
+Thus among these indices it suffices to retain
+\[
+ (2^j,k-j)\qquad(0\le j\le k,\quad 2^j\not\equiv\delta\pmod3)
+\]
+in the plane of index and coefficient valuation. Indeed a skipped
+power of two is dominated by its predecessor, or is absent at $l=1$.
+For a nonpower with $\vo(l)=j$ we have $l\ge3\cdot2^j$.
+If $2^j$ is retained, it dominates $l$. Otherwise $2^{j+1}$
+is retained and has both smaller index and lower height than $l$.
+
+When $Q$ is retained, it dominates all later terms.
+Otherwise $Q/2$ is retained with height one, so only the first
+later coefficient of valuation zero can matter. Here $P_d=P_m$,
+and modulo two the whole series is $f_d^Q$. If $d=m$ it vanishes
+identically modulo two. Otherwise the extra vertex is
+$(Qh(d),0)$. The retained powers are spaced by a factor of four
+and the drops between them are two. The reciprocals of the
+absolute slopes are $3\cdot 2^{j-1}$, strictly increasing, with
+the last one $(Q/2)(2h(d)-1)$ larger still if present.
+A zero requires a tie, which gives exactly the stated alternatives.
+Their depth assertions follow by successive squaring.
+\end{proof}
+
+\subsection{Two even degrees}
+At most one of the even indices can have depth greater than one.
+If both have depth less than one, case (ii) of Lemma~\ref{polygon}
+forces their powers $Q$ to be equal by taking $\vo(H)$.
+The coordinates $x^Q,y^Q$ then have depth
+$Q/H=2/(2h(d)-1)<1$. Their two odd equations contradict
+Lemma~\ref{oddpair}, which requires an integer reciprocal depth.
+
+If one is below and one above depth one, equating (i) and (ii)
+gives $h(d)=2$, $H=3Q/2$, where $Qd$ is the lower index in
+depth. Pass to $x^Q,y^Q$ and take the odd degree $d$ as base.
+The other even degree is divisible by $Q$ and stays even after
+division, since its depth is greater. The new reciprocal depth
+is $3/2$. By Lemma~\ref{polygon}(i) the minimizing indices are
+$1,4$. Lemma~\ref{lifting} now gives at most three lifts for
+each original residue point. It also follows that $Q=2$.
+Indeed over the unramified coefficient field, the original point
+has at least $3Q/2$ conjugates by $v(T)=2/(3Q)$, and all have
+the same residues and valuation. Thus this configuration requires $\lambda=1/3$.
+
+\subsection{Two odd degrees}
+Let $e$ be the other odd degree. Here $\epsilon_i=1$ for even $i$
+and zero for odd $i$, so
+\[
+ \Delta_i=2^i+(-1)^{i+1},\qquad
+ \Delta_1=\Delta_2=3 .
+\]
+If the even degree is of depth greater than one,
+Lemma~\ref{oddpair} and Lemma~\ref{polygon}(i) give $H=3$ and
+$j=1$ in the latter. Let $z_0$ be the residue of $T^3/2$.
+At the two minimizing indices $2,8$ the unit parts of
+\eqref{cyclobin} both reduce to one. Hence $1+z_0^2=0$.
+If $s=\vo(e-m)\ge3$, the first three groups of \eqref{oddbin}
+all attain the minimum, at indices $2,5,8$, respectively.
+Their leading units again reduce to one. We would obtain
+$1+z_0+z_0^2=0$, impossible. Thus $s=2$, giving just the first
+two indices $2,5$ and at most three lifts by Lemma~\ref{lifting}.
+
+If the even degree has depth less than one, $H$ is odd by
+Lemma~\ref{oddpair}, so $Q=2$ by Lemma~\ref{polygon}(ii).
+Put $i=1+\vo(d-m)\ge2$ and $q=2^i$. We have
+\[
+ H=2h(d)-1=q+(-1)^{i+1}.
+\]
+When $i=2$, the two minimizing indices of the even equation are
+$1,4$ and again there are at most three lifts. The following
+comparison excludes every larger $i$.
+
+\begin{lemma}\label{mismatch}
+In the last case $i\ge3$ is impossible.
+\end{lemma}
+\begin{proof}
+Put $g=(-1)^{i+1}$, $\epsilon=(1-g)/2$ and $H=q+g$.
+By \eqref{slope}, $s=\vo(e-m)>i$, since $\Delta_i$ occurs
+only once for $i\ge3$. Write $Z=T^H/2$. We compare the odd and
+even equations in $\OO$ up to and including relative degree
+\[
+ l=\begin{cases}q/2-1 & i\ \text{odd},\\ q/2-2 & i\ \text{even}.\end{cases}
+\]
+Here degree $d$ means valuation $d/H$ after division by the
+indicated common factor. All congruences below have error
+$\OOv((l+1)/H)$, so unit coefficients from $\RR$ may be reduced
+modulo two.
+
+Divide the odd equation \eqref{oddbin} by $2^{s-i}T^{q+\epsilon}$.
+The two minimizing groups $i,i+1$ contribute
+\[
+ \begin{cases}
+ 1+T+Z & i\ \text{odd},\\
+ 1+Z(1+T) & i\ \text{even}.
+ \end{cases}
+\]
+Indeed the terms needed in either group of index $j$ are only
+$2^j,2^j+1$. At the first index the parenthesis in
+\eqref{cyclobin} with $\delta=1$ is two when $j$ is even,
+so its relative degree is $H-1$ in that case. All terms beyond
+these two in the group have an extra degree at least $2^j-1$.
+The preceding group $i-1$ begins at relative degree
+$H-\Delta_{i-1}=q/2+2g$. For even $i$ it contributes $T^l/Z$,
+since the ratio of the powers of two in the normalizing factors
+is $2=T^H/Z$. It contributes nothing for odd $i$. The earlier groups start strictly later,
+as do later groups, since $\Delta_{i+1}-H=q-2g>l$.
+
+Divide the even equation by $2T$. In \eqref{cyclobin} its exponent
+is $2+q b$, $b\in\Z_2^\times$, with $\delta=2$.
+Through the required precision use
+\[
+ (1+z)^{2+qb}\equiv(1+z)^2(1+bz^q+2z^{q/2})
+                    \pmod{(4,z^{3q/2})}.
+\]
+This follows by expanding $((1+z)^q)^b$,
+using $\vo\binom qj=i-\vo(j)$. The terms from degrees
+$1,2,q,q+2$ contribute respectively, in total,
+\[
+ \begin{cases}
+ 1+T+Z & i\ \text{odd},\\
+ 1+T+Z(1+T^2) & i\ \text{even}.
+ \end{cases}
+\]
+In the first line the coefficient at $q$ is even and does not
+contribute. The terms of coefficient valuation one from
+$q/2,q/2+2$ give the first correction. For $i$ odd it is $T^l$
+from $q/2$, whereas for $i$ even the factor in parentheses
+at $q/2$ is two and $q/2+2$ is too late. Terms of degree
+$\ge q+4$ within the required range have even coefficient, as
+the next possible odd binomial coefficient is at least at $2q$.
+
+For odd $i$ the two normalized equations therefore differ by $T^l$.
+For even $i$ the difference is $T^l/Z$ after dividing the even
+equation by $1+T$. Both differences have valuation exactly $l/H$,
+a contradiction.
+\end{proof}
+
+This completes the proof of Theorem~\ref{count}, subject to
+the two exclusions in the appendices. We record the extra
+information for mixed parity. Then the exceptional residues must
+be the two primitive cube roots and $\lambda=1/3$. If there is
+only one odd degree, one even degree is twice an odd number.
+
+
+\section{The rational unordered triple}\label{global}
+
+At an exceptional point all coordinates are distinct. Two equal
+coordinates would give a ratio whose powers at distinct positive
+degrees both equal $-2$, impossible by absolute values. A projective
+stabilizer containing a transposition would force equal coordinates,
+and one containing a three-cycle would force root-of-unity ratios.
+Thus an exceptional point has six distinct permutations.
+All conjugates are exceptional. By Theorem~\ref{count}, the
+unordered projective triple would be invariant under Galois.
+In particular every symmetric homogeneous rational function of
+degree zero with rational coefficients, when defined on the triple,
+has rational value.
+
+\subsection{The finite places}
+\begin{lemma}\label{bad}
+If there is a finite place where the coordinate ratios are not all
+units, then $a=1$, the prime is $3$, and $3\mid\gcd(b,c)$. Normalized as $[x:y:1]$
+with $v(x)>0$, we have $v(x)=1/2$ for $v(3)=1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{units} the prime $\ell$ is odd and all degrees are
+positive and odd.
+Use $v(\ell)=1$, $v(x)=\tau>0$ and $v(y)=0$. Every automorphism
+over $\Q_\ell$ preserves the unordered projective triple and
+must preserve the unique coordinate of smaller absolute value.
+It therefore fixes $x^2/y$. Hence $2\tau$ is a positive integer.
+The gcd condition gives $\res y=-1$.
+
+Put $u=-y$ and $w_i=v(u^{\ell^i}-1)$ for
+$0\le i\le\max_{j\in\{a,b,c\}}\nu_\ell(j)$. For each degree $j$ we have
+$u^j=1+x^j$, whence
+\[
+ j\tau=w_{\nu_\ell(j)}.
+\]
+The last $w_i$ is finite by this identity, so all the $w_i$ in
+this range are finite. By the binomial theorem they increase
+strictly and $w_{i+1}=w_i+1$ if $w_i>1/(\ell-1)$. Thus the three orders
+are $0,k,k+r$ with $k,r\ge1$. If $w_0=a\tau\le1/(\ell-1)$
+we obtain exactly the stated possibility.
+
+Otherwise $(b-a)\tau=k$ and $(c-a)\tau=k+r$. Since
+$2\ell^k\mid(c-b)$ we have $r\ge\ell^k$, and therefore
+\[
+ h:=2a-b\ \ge\ \ell^{k+r}-2(k+r)-2k>4 .
+\]
+Here $k+r\ge4$ and $\ell^{k+r}\ge3^{k+r}$ suffice.
+Set $d=b-a$. The equations at $a,b$ give the proportionality
+\[
+ (Y^d-Z^d,Z^d-X^d,X^d-Y^d)=L(X^a,Y^a,Z^a)
+\]
+for some $L\ne0$, since $X^d,Y^d,Z^d$ are not all equal.
+The number
+\[
+ L^6(XYZ)^{2h}
+ =\frac{((Y^d-Z^d)(Z^d-X^d)(X^d-Y^d))^2}{(XYZ)^{2d}}
+\]
+is symmetric of degree zero and therefore rational. At each place scale the largest coordinate
+absolute value to one. Using that coordinate in the proportionality
+gives $|L|\le1$ at every finite place and $|L|\le2$ at infinity.
+Our rational number is thus a nonzero integer of absolute value at
+most $64$. At the given prime it has valuation at least
+$2h\tau\ge h$, impossible since $\ell^h>64$.
+\end{proof}
+
+\subsection{Vanishing at one or minus one}
+For positive indices the case $p_1=0$ also follows from
+\cite[Theorem~4.1]{CSS}. We give an elementary argument which
+works with both signs.
+
+\begin{lemma}\label{first}
+An exceptional common zero cannot satisfy $p_1=0$ or $p_{-1}=0$.
+\end{lemma}
+\begin{proof}
+Scale to $XYZ=1$. Suppose first $p_1=0$ and put $t=XY+YZ+ZX$.
+Then $K=t^3$ is rational, since before scaling it is
+$(XY+YZ+ZX)^3/(XYZ)^2$. We may choose $t$ real by a common
+cube-root-of-unity factor. The triple consists of the roots of
+$z^3+tz-1$. If $t=0$ the point is not exceptional. If $t<0$ then
+$p_2=-2t$, $p_3=3$ and $p_n=-t p_{n-2}+p_{n-3}$ show
+$p_n>0$ for all $n\ge2$, contradicting $p_c=0$. Thus $K>0$.
+
+At a place as in Lemma~\ref{bad}, $xy+x+y$ is a unit and
+$\nu_3(K)=-1$. Everywhere else $K$ is integral.
+If a positive degree $n$ is divisible by three, $p_n$ is an integer
+polynomial in $K$ with constant term $3$, by the recurrence.
+Its rational root has numerator dividing three. In this case
+$K\in\{1/3,1,3\}$.
+
+Otherwise $K$ is a positive integer by Lemma~\ref{bad}.
+Take a positive degree $n>1$,
+and put $l=1$ if $n\equiv2\pmod3$, $l=2$ if $n\equiv1\pmod3$.
+From the coefficient of $z^n$ in
+$-\log(1+tz^2-z^3)=\sum_{j\ge1}p_j z^j/j$ we obtain
+\begin{equation}\label{trace}
+ p_n=(-t)^l\sum_{i\ge0,\;2(l+3i)\le n} C_i(-K)^i,\qquad
+ C_i=\frac{n}{l+3i}\binom{(n+l)/3+i-1}{l+3i-1}.
+\end{equation}
+When $l=1$ the denominator of $C_i/C_0$ divides $3i+1$.
+When $l=2$, putting $h=(n-1)/3$, we have
+\[
+ \frac{C_i}{C_0}
+ =\frac{2\binom{h+i}i\binom{h-1}{2i}}
+ {(3i+2)(3i+1)\binom{3i}i}.
+\]
+For either $l$ a common denominator bound is
+$B_i=(3i+2)!/(i!(2i)!)$. For a prime $p$,
+$\nu_p(B_i)\le\lfloor\log_p(3i+2)\rfloor$.
+In fact each power $q$ of $p$ contributes at most one in the
+factorial formula, since the residues of $i$ and $2i$ modulo $q$
+cannot both be $q-1$.
+
+For $i\ge2$, $3i+2<3^i$. Also $B_1=60$ and $3i+2<2^{3i}$
+for all $i\ge1$. Thus if a prime $p\ge7$ divides $K$, or if
+$3^2,5^2$ or $2^3$ divides $K$, every nonconstant term of
+\eqref{trace} after division by $(-t)^l C_0$ has positive
+valuation at the corresponding prime. This contradicts vanishing.
+Hence the remaining integers $K$ divide $60$.
+
+Next suppose $p_{-1}=0$ and $p_1\ne0$. Here the second elementary
+symmetric function vanishes. All ratios are units at every finite
+place by Lemma~\ref{bad}, so the product-one coordinates are
+algebraic units. Put $t=X+Y+Z$, again chosen real. Now $K=t^3$
+is a nonzero rational integer. The cubic is $z^3-tz^2-1$.
+The recurrence $p_n=t p_{n-1}+p_{n-3}$ with $p_1=t,p_2=t^2$
+rules out $t>0$. If $K\le-7$ the discriminant $-4K-27$ is positive
+and the three roots are real. Two positive power sums cannot
+vanish at three nonzero real numbers. Indeed the indices would
+both be odd, and we could scale and permute to $(u,v,-1)$
+with $u,v>0$. Then $u^b+v^b=1$ implies $u,v<1$ and
+$u^c+v^c<1$. Thus $-6\le K\le-1$.
+
+In the first case multiply the coordinates by $t$, and in the
+second case multiply their reciprocals by $t$. In both cases
+we obtain the three roots $z_i$ of
+$f(z)=z^3+Kz-K$. Write $u_n=\sum z_i^n$ for every $n\in\Z$.
+Three distinct indices still give zeros, with the signs reversed
+in the second case. For each row of the table, $z^d$ is a nonzero
+scalar modulo $(p,f)$, and $B$ lists representatives of exactly
+the classes modulo $d$ with $u_j\equiv0\pmod p$.
+The indicated $u_j$ vanish in $\Q$.
+The last column gives $u_{j+d}/p$ modulo $p$ in that order.
+\[
+\begin{array}{rrrrl@{\quad}rrrrl}
+\toprule
+ K&p&d&B &u_{j+d}/p & K&p&d&B &u_{j+d}/p\\
+\midrule
+ 1/3&71&70&1,9&11,37 & 10&19&18&1&1\\
+ 1&47&46&1,11&22,26 & 12&31&15&1&15\\
+ 2&71&70&1,13&63,5 &15&109&108&1&92\\
+ 3&11&10&1&8 &20&41&20&1&25\\
+ 4&79&78&1,8&70,46 &30&61&60&1&43\\
+ 5&61&60&1&33 &60&73&72&1&27\\
+ 6&13&12&1&5 &&&&&\\
+ \midrule
+ -1&59&58&1&18 &-4&47&23&1,-4&37,32\\
+ -2&13&21&1,-8&11,2 &-5&53&52&1,-5&15,31\\
+ -3&47&46&1,-3&25,46 &-6&31&30&1,-8&11,25\\
+\bottomrule
+\end{array}
+\]
+For reproducibility, start with $(1,0,0)$ and iterate
+$(a,b,c)\mapsto(Kc,a-Kc,b)$ modulo $p$ for $d$ steps
+to check the scalar. Compute the trace entries modulo $p^2$
+from $u_0=3,u_1=0,u_2=-2K$ and $u_{j+3}=K(u_j-u_{j+1})$.
+The same recurrence, run backwards when needed, gives the
+indicated exact zeros.
+
+To see why the table suffices, take a unit $w$ lifting the scalar,
+so $z_i^d=w+p v_i$ with $v_i$ integral at $p$.
+For $j\in B$ and any nonzero integer $h$, expand
+$u_{j+hd}=\sum z_i^j(w+p v_i)^h$. The constant term vanishes
+and the linear term is $h w^{h-1}u_{j+d}$, of valuation
+$1+\nu_p(h)$. All later terms have greater valuation because
+$k-\nu_p(k)>1$ for $k\ge2$ and $p$ odd. This also proves convergence
+of the binomial series when $h<0$. Thus there are at most
+two integer indices giving zeros, a contradiction.
+\end{proof}
+
+\subsection{The unit invariant}
+We can now assume $p_1\ne0$, so all ratios are units everywhere
+finite by Lemma~\ref{bad}. Scale again to $XYZ=1$ and write
+\[
+ e_1=X+Y+Z,\quad e_2=XY+YZ+ZX,\qquad
+ I=e_1^3,\quad J=e_1e_2,\quad K=e_2^3 .
+\]
+The three coordinates are algebraic units, and $I,J,K$ are rational
+integers by symmetric homogeneity, using the corresponding powers
+of $XYZ$ in the denominators before scaling. At any odd zero $m$ the sum $X+Y$ divides
+$X^m+Y^m=-Z^m$ in the ring of algebraic integers, also when
+$m<0$ since $X,Y$ are units. The other pairwise
+sums are units as well. Hence
+\begin{equation}\label{J}
+ J-1=(X+Y)(Y+Z)(Z+X)\in\{1,-1\}.
+\end{equation}
+
+If $J=2$, then $IK=8$. Dividing each coordinate by $e_1$ gives
+the roots of $I z^3-I z^2+2z-1$. Their trace sequence $v_n$
+starts at $3,1,1-4/I$ and satisfies
+\[
+ v_{n+3}=v_{n+2}-(2/I)v_{n+1}+(1/I)v_n .
+\]
+The following table gives a period modulo $p$ and the zero classes
+in that period. The recurrence is reversible modulo the stated
+prime, so the table applies to all integer indices. It can be checked by iterating until the first
+three entries return.
+\[
+ \begin{array}{c|rrrrrr}
+ I &1,8& -1,-8 &2&4&-2&-4\\ \hline
+ p &7&7&11&11&11&11\\
+ \text{period}&24&6&10&10&35&70\\
+ \text{zero classes}&\varnothing&\varnothing&8&2&\varnothing&\varnothing
+ \end{array}
+\]
+This rules out every odd zero.
+
+Finally $J=0$ would give $p_1=0$ or $p_{-1}=0$, already
+excluded by Lemma~\ref{first}. This proves
+Theorems~\ref{main} and~\ref{signed}.
+
+The classification also settles the two lifting questions of
+\cite[Section~8]{Wu}. Normalize the $3$-adic valuation by $v_3(3)=1$.
+
+\begin{corollary}\label{threeadic}
+Let $0<a<b<c$ have gcd one. Work in $\overline{\Q}_3$.
+\begin{enumerate}
+\item If the three degrees are odd, the equations $u^j=1+x^j$
+for $j=a,b,c$ have no simultaneous solution with $x\ne0$ and
+$v_3(x)>0$.
+\item If $3\nmid abc$, every simultaneous solution of
+$1+x^j+y^j=0$ for $j=a,b,c$ at units has $x,y$ equal to the two
+primitive cube roots of unity. In particular no common residue point
+with three distinct tangent lines lifts to a common unit solution.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Elimination as in Section~\ref{local} gives algebraic coordinate
+ratios also for a solution in $\overline{\Q}_3$, so we may
+embed their field in $\C$. In (i) the point $[x:-u:1]$ would
+be a common zero with nonzero coordinates and a nonunit ratio,
+contrary to Theorem~\ref{main}. In (ii) the same theorem leaves only
+the two orderings of the primitive cube roots. These reduce to one
+in characteristic three, so all three gradients are proportional
+after reduction.
+\end{proof}
+
+\clearpage
+
+\section{The generic recovery degree}\label{degree}
+
+Consider the map
+$\Phi\colon\C^3\to\C^3$ given by $(p_a,p_b,p_c)$.
+Its degree counts ordered inverse images of a general point.
+
+\begin{theorem}\label{generic}
+Under the hypotheses of Theorem~\ref{main}, put
+\[
+ \mu=
+ \begin{cases}
+ 0 & 3\mid abc,\\
+ 2a & a,b,c\text{ are all congruent and nonzero modulo }3,\\
+ \min(d,2s) & \text{otherwise},
+ \end{cases}
+\]
+where in the last case $s$ is the only degree in its residue class
+modulo three and $d$ is the smaller of the other two degrees.
+Then
+\[
+ \deg\Phi=abc-3ab\,\ind{2\nmid abc}-2\mu .
+\]
+\end{theorem}
+\begin{proof}
+The Jacobian determinant is a nonzero alternant since the degrees
+are distinct. Thus a general fiber is finite and reduced.
+Homogenize its equations as
+\[
+ p_j=c_j t^j,\qquad j=a,b,c
+\]
+in $\PP^3$ for general $c_j$. Theorem~\ref{main} identifies all
+points at $t=0$. By B\'ezout it suffices to calculate their local
+lengths.
+
+We use the following elementary rule for two series in two variables.
+If their initial forms for positive integer weights are relatively
+prime, the length is the product of their weighted degrees divided
+by the product of the weights. Indeed the initial ideal is generated
+by the two initial forms. A cancellation in a combination at lowest
+weight is a multiple of the relation between those two coprime forms.
+Subtracting the corresponding relation between the series increases
+the lowest weight until the given order is reached. The associated
+graded quotient therefore has the complete-intersection Hilbert
+series, whose value at one gives the rule.
+
+At $[1:-1:0:0]$ all degrees are odd. Put $Y=-1+u,Z=z$ in the chart
+$X=1$. The equation at $c$ solves for $u$ to order at least $c$
+in $z,t$. The remaining initial forms $z^a-c_a t^a$ and
+$z^b-c_b t^b$ are relatively prime for general coefficients.
+This gives length $ab$ at each of the three permutations.
+
+At a cube-root point put $X=\omega(1+u)$, $Y=\omega^2(1+v)$,
+$Z=1$. After division by $j$, the expansion is
+\[
+ L_j+\frac{j-1}{2}Q_j+O((u,v)^3)=\frac{c_j}j t^j,
+ \qquad
+ L_j=\omega^j u+\omega^{2j}v,\quad Q_j=\omega^j u^2+\omega^{2j}v^2 .
+\]
+These forms depend only on $j\bmod3$, and $Q_j$ is nonzero on
+the line $L_j=0$ away from the origin.
+
+If all residues coincide, solve the last equation for the common
+linear form, using $u$ as the other variable. It is of order
+$O(u^2,t^c)$. Give $u,t$ weights $a,2$, respectively.
+Subtract the last equation from each of the first two.
+The initial forms are $\alpha u^2-(c_a/a)t^a$ and $\beta u^2$
+with $\alpha\beta\ne0$, since $a-c$ and $b-c$ are nonzero.
+Thus the length is $2a$.
+
+Otherwise let $e>d$ be the second degree in the repeated class.
+The equations for $s,e$ have independent linear forms in $u,v$
+and determine both as series in $t$ of order at least $\min(s,e)$.
+Subtracting the equation for $e$ from that for $d$ leaves order
+$d$ if $d<2s$. If $2s\le d$, the coefficient vector of $t^s$
+in $(u,v)$ is nonzero and lies on $L_e=0$. Thus the quadratic
+difference $(d-e)Q_e/2$ contributes a nonzero coefficient at
+order $2s$. When $d=2s$ the independent coefficient $c_d$
+prevents cancellation for general data. This proves that the
+length is $\min(d,2s)$. The other cube-root point has the same
+length by permutation, proving the formula.
+\end{proof}
+
+Setting $t=0$ also gives the local rings of the projective scheme
+cut out by $p_a,p_b,p_c$ in $\PP^2$. At a point with a zero coordinate
+the local ring is $\C[z]/(z^a)$. At a cube-root point it is $\C$
+for two residue classes and $\C[u]/(u^2)$ for a single class,
+by the independent linear forms and the nonzero quadratic
+difference, respectively.
+
+\subsection{Local multiplicity and global saturation}\label{index}
+When the degrees occupy both nonzero residue classes modulo three
+and none is divisible by three, \cite[Conjecture~14]{MSW} uses
+an index $i_{\mathcal A}$ to compute the correction at each
+cube-root point. The proof of \cite[Theorem~15]{MSW} considers
+the local multiplicity there. The definition by ideal quotients,
+however, measures all points at infinity at once. We compute
+both quantities for all primitive triples.
+
+Let $I=(p_j-c_jt^j:j=a,b,c)$ in $\C[X,Y,Z,t]$ for general $c_j$,
+and set $I^\circ=I:(XYZ)^\infty$. For a homogeneous ideal $J$
+let $\iota(J)$ be the least $k\ge0$ with
+$(J:t^k)=(J:t^{k+1})$.
+
+\begin{theorem}\label{indexthm}
+With the notation of Theorem~\ref{generic} and $g=\gcd(a,b)$,
+\[
+ \iota(I^\circ)=
+ \begin{cases}
+ 0&3\mid abc,\\
+ a&a,b,c\text{ all congruent and nonzero modulo }3,\\
+ \mu&\text{otherwise},
+ \end{cases}
+ \qquad
+ \iota(I)=
+ \begin{cases}
+ \iota(I^\circ)&2\mid abc,\\
+ a+b-g&2\nmid abc .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+The homogeneous complete intersection $I$ has height three
+and no embedded component. Taking ideal quotients on each primary
+component shows that $\iota(I)$ is the maximum of the local
+nilpotency indices of $t$ at infinity, with empty maximum zero.
+Indeed a component off $t=0$ is unchanged, while a component
+on $t=0$ disappears at the first power of $t$ belonging to it.
+This exponent can be checked in the local ring, since multiplication
+by an element outside the corresponding prime is injective on the
+primary quotient. We may thus compute on affine charts and in
+completed local rings. Saturating by $XYZ$ removes the three
+coordinate points at infinity when they occur.
+
+At a cube-root point in the two-residue case the local algebra
+is $\C[[t]]/(t^\mu)$ by the proof of Theorem~\ref{generic}.
+In the one-residue case its quotient by $t^a$ has length $2a$.
+Indeed all right sides $c_jt^j$ then vanish. Solving for the common
+linear form leaves the ideal $(u^2)$ in the other variable by the
+same quadratic calculation as above. Since $2a$ is already the
+full length, $t^a=0$ and $t^{a-1}\ne0$. This proves the formula
+for $\iota(I^\circ)$.
+
+Suppose that all three degrees are odd. At the coordinate point
+$[1:-1:0:0]$ solve the equation at $c$ for $Y$ in the chart
+$X=1$, $Z=z$. In $R=\C[[z,t]]$ the other two equations become
+\[
+ F_j=z^j-c_j t^j+1-(1+z^c-c_ct^c)^{j/c},\qquad j=a,b .
+\]
+Write $a=gu$, $b=gv$, $L=(z^g,t^g)$ and $\mathfrak m=(z,t)$.
+In the variables $W=z^g$, $T=t^g$, the initial forms are
+\[
+ f=W^u-c_aT^u,\qquad h=W^v-c_bT^v .
+\]
+They are relatively prime for general data, so they generate
+all binary forms of degree $u+v-1$ by the complete-intersection
+Hilbert series. As $c>b$, both error terms lie in $\mathfrak m L^v$.
+Consequently
+\[
+ L^{u+v-1}=F_a L^{v-1}+F_b L^{u-1}+\mathfrak m L^{u+v-1}.
+\]
+Nakayama's lemma gives $L^{u+v-1}\subset(F_a,F_b)$. In particular
+$t^{a+b-g}=0$ in the quotient.
+
+For the lower bound, the initial ideal in $\C[z,t]$ is $(f,h)$
+by the coprime initial form argument. Since $\C[z,t]$ is free
+over $\C[W,T]$ with basis $z^it^j$, $0\le i,j<g$, it suffices
+for the survival of $t^{a+b-g-1}=t^{g-1}T^{u+v-2}$ to prove
+\[
+ T^{u+v-2}\notin(f,h)\quad\text{in }\C[W,T].
+\]
+Otherwise setting $T=1$ in a homogeneous representation would give
+an inverse of $W^v-c_b$ modulo $W^u-c_a$ of degree at most $u-2$.
+But its inverse is represented by
+\[
+ \frac{\sum_{i=0}^{u-1}c_b^{u-1-i}W^{vi}}{c_a^v-c_b^u} .
+\]
+After reduction it has degree exactly $u-1$, since the exponents
+$vi$ are distinct modulo $u$ and $c_a c_b\ne0$. This argument
+includes $u=1$, when the putative coefficient of $h$ is zero.
+Thus the index at each coordinate point is $a+b-g$.
+It is at least $b$, while $\iota(I^\circ)\le b$, proving the result.
+\end{proof}
+
+Thus in the two-residue case the formula in
+\cite[Conjecture~14]{MSW} holds with $i_{\mathcal A}=\iota(I^\circ)$.
+With the stated global index $\iota(I)$ it fails for
+\emph{every} all-odd triple in that case. Indeed if $g<a$ then
+$a+b-g>b\ge\mu$. If $g=a$ then $b$ is an odd multiple of $a$
+greater than $a$, so $a+b-g=b\ge3a>2a\ge\mu$.
+For example every $(a,b,c)=(1,6k-1,6k+1)$ with $k\ge1$
+has $\mu=1$ and $\iota(I)=b$.
+
+For $(1,5,7)$ the generic degree is $35-15-2=18$, whereas
+inserting the global index gives $10$. There is a direct affine
+check independent of Theorem~\ref{main}. Normalize $p_1=1$ and set
+$q=XY+YZ+ZX$, $r=XYZ$, $h=(p_5-1)/5$, $k=(p_7-1)/7$.
+Newton's identities give
+\[
+ h=(1-q)(r-q),\qquad
+ k(1-q)^2=h(1-q)(1-q+q^2)+h^2 .
+\]
+For general $h,k$ this gives three distinct values of $q$, each with
+a unique $r$ and six orderings of the roots of $z^3-z^2+qz-r$.
+For example, at $h=k=1$ the equation for $q$ reduces to
+$q^3-q^2-1=0$. This cubic is irreducible over $\Q$ and separable.
+Here $r=q-q^2$, and the discriminant of the cubic in $z$ reduces
+to $q^2-31q+5\ne0$. These nonvanishing conditions persist on a
+nonempty Zariski open set.
+
+\appendix
+
+\section{The ramified calculation over \texorpdfstring{$\F_8$}{F8}}\label{app:eight}
+
+We exclude \eqref{eight} by reducing two power sums modulo the
+same monic quadratic. The even index determines the quadratic.
+The obstruction comes from the linear coefficient of the odd
+remainder.
+
+Scale $x^m,y^m,1$ by the cube root of $(xy)^{-m}$ chosen so that
+the three residues belong to $\F_8$. Denote the scaled numbers by
+$X_1,X_2,X_3$. They have sum zero and product one. Their residues
+are the three roots of $X^3+X+1$. Indeed the nonzero pairs
+$(A,1+A)$ with $A\ne1$ give six ordered points in $\F_8$.
+The permutations of the three roots of $X^3+X+1$ give these six
+points after projective normalization, since a stabilizing
+three-cycle would give a cube root of unity in $\F_8^\times$
+different from one. Cubing is bijective on this group, so the
+product-one normalization is unique there.
+
+The $X_i$ are therefore roots of
+\[
+ X^3+(1+z)X-1,\qquad v(z)=1/2 .
+\]
+To check the valuation, the coordinates before scaling differ
+from their Teichm\"uller lifts by elements of valuation at least
+$1/2$ and so does the scaling factor, by odd root extraction.
+Thus $v(z)\ge1/2$. If it were greater, evaluating the cubic at
+each Teichm\"uller lift and using its simple reduction would give
+$v(X_i-[\res{X_i}])>1/2$ for all $i$. Taking ratios contradicts
+$v(T)=1/2$ in \eqref{eight}.
+
+Let $P_j(z)$ be the sum of the $j$th powers of the three roots.
+These polynomials satisfy
+\[
+ P_0=3,\quad P_1=0,\quad P_2=-2(1+z),\qquad
+ P_{j+3}=P_j-(1+z)P_{j+1}.
+\]
+Put $W_i=X_i^{28}-1$. We have $v(W_i)\ge2$ by squaring
+$X_i^7$ twice. For $R,D\in\Z_2$ define the expressions
+\[
+ P_{1+28R}=\sum_i X_i(1+W_i)^R,\qquad
+ P_{18+28D}=\sum_i X_i^{18}(1+W_i)^D
+\]
+at our value of $z$. In this notation the equations at $e,2d$ give
+\begin{equation}\label{twoval}
+ P_{1+28R}=P_{18+28D}=0,\qquad
+ R=\frac{e/m-1}{28}\ne0,\quad D=\frac{2d/m-18}{28}.
+\end{equation}
+Both parameters are in $\Z_2$. To verify the interpretation, divide
+each sum by its third term. The principal exponents are $e/m$
+and $2d/m$ relative to $x^m,y^m$. The residue exponents are
+$1,4$ modulo seven, precisely those of \eqref{eight}.
+
+We use a quadratic depending on the even index,
+\[
+ q=z^2+(2-16D)z+6+12D .
+\]
+Write $\Delta P_j=P_{j+28}-P_j$. The entries in the table are
+polynomial identities in $D$ over the indicated residue rings.
+\[
+\begin{array}{r|r|l}
+ &\text{modulus}&\text{remainder on division by }q\\ \hline
+ P_{18} &32 &16D^2-4D+8Dz\\
+ \Delta P_{18}&32 &8D+12-8z\\
+ \Delta^2 P_{18}&32&16\\[1pt]
+ 2P_{29}&128&32D^2-48D+32-32(D^2+1)z\\
+ \Delta^2 P_1&128&64D(D+1)-48+64(D^2+1)z
+\end{array}
+\]
+One can check every entry by running the recurrence for $P_j$
+through $j=74$, always keeping only a pair of coefficients.
+In the recurrence multiplication by $1+z$ sends $a+bz$ to
+\[
+ (a-(6+12D)b)+(a+(16D-1)b)z .
+\]
+
+Since $v(W_i)\ge2$, the even equation in \eqref{twoval} gives
+\[
+ P_{18}+D\Delta P_{18}+\binom D2\Delta^2 P_{18}
+       =\OOv(6).
+\]
+The first three remainders combine to give the constant $32D^2$
+modulo $32$, since $\binom D2\in\Z_2$. Thus the polynomial on
+the left is divisible by $q$ modulo $32$. The quotient is a unit at our $z$.
+In fact $P_{18},P_{46},P_{74}$ each start with $z^2$ modulo two,
+as is seen from the recurrence or by squaring the odd-index
+polynomials at $9,23,37$. Hence
+\begin{equation}\label{qapprox}
+ v(q(z))\ge5 .
+\end{equation}
+
+Subtract $P_1=0$ from the odd equation and multiply by $2/R$.
+The coefficient of $W_i^k$ for $k\ge3$ has valuation at least
+$1-\vo(k)$, so these terms have valuation at least seven.
+We obtain
+\[
+ G=2P_{29}+(R-1)\Delta^2 P_1=\OOv(7).
+\]
+Here $P_1=0$ identically. To use the last two rows of the table
+we must check that the quotient of $G$ on division by $q$ has
+valuation at least two. Give $2$ weight two and $z$ weight one,
+so $c z^i$ has weight $2\vo(c)+i$.
+All terms of $2P_{29}$ and $\Delta^2 P_1$ have weight at least
+six. This follows already from their coefficients of degrees zero
+through five, which modulo eight are
+$(0,0,4,0,2,6)$ and $(0,0,0,0,4,4)$, respectively.
+Reducing $z^2$ by $q$ never decreases weight. Thus every term
+of the quotient has weight at least four, as required.
+
+By \eqref{qapprox}, the remainder of $G$ must therefore have
+valuation at least seven at $z$. But its linear coefficient
+modulo $128$ is
+\[
+ 32(2R-3)(D^2+1).
+\]
+It has valuation five for even $D$ and six for odd $D$.
+The linear term has half-integral valuation less than seven and
+cannot cancel the constant term, whose valuation is integral
+if finite. This contradiction excludes \eqref{eight}.
+
+\clearpage
+\section{Two transverse odd equations and a higher zero}\label{app:high}
+
+Suppose $\lambda=1$, two odd degrees $m,e$ have distinct residue
+pairs and an even degree $n$ has a cyclotomic pair. We will use
+two binary digits to obtain a dichotomy in the residue field.
+In one case the two coordinates have incompatible orders. In the
+other, Frobenius interchanges the two odd pairs. We show that
+the interchange cannot lift.
+
+\subsection{A parameter for the first digit}
+Write
+\[
+ P_m=(a^2,(1+a)^2),\quad P_e=(p^2,(1+p)^2),\quad
+ P_n=(R,S),\qquad S=R^2=1+R .
+\]
+Here $a,p$ are elements of the residue field and $a\ne p$.
+The odd equations lift uniquely to the unramified ring by the
+Jacobian argument of Proposition~\ref{allodd}. Set
+\[
+ U=u^m=1+2L,\quad V=w^m=1+2M,\qquad j=e/m,\quad N=n/m .
+\]
+Write $r=\res{(j-1)/2}$ and $h=\ind{4\mid n}$, both in $\F_2$.
+As before, we omit reduction bars on $L,M$ in residue calculations.
+
+By \eqref{high}, $R\HH(L)+S\HH(M)=0$ in the residue field.
+The key is to use the linear form $\theta=SL+RM$. The equation
+reads $RL+SM=\theta^2$. Solving these two linear equations gives
+\begin{equation}\label{theta}
+ L=S\theta+R\theta^2,\qquad M=R\theta+S\theta^2,\qquad
+ \HH(L)=S W,\quad \HH(M)=R W,\qquad W=\theta+\theta^4 .
+\end{equation}
+Again $W\ne0$, since otherwise $L,M\in\F_2$ as in
+Lemma~\ref{repeat}. Thus $\theta\notin\F_4$. The two roots
+$a,p$ of \eqref{conic} give
+\begin{equation}\label{sumprod}
+ s=a+p=\frac1{1+\theta+\theta^2},\qquad t=ap=(1+M)s .
+\end{equation}
+
+\subsection{The second digit}
+For $X\in\RR$ write
+$\partial X=\res{(\sigma X-X^2)/2}$, with $\sigma$ the unramified
+Frobenius. Its addition and product rules are
+\[
+ \partial(X+Y)=\partial X+\partial Y+\res X\res Y,\qquad
+ \partial(XY)=\res X^2\partial Y+\res Y^2\partial X .
+\]
+It kills Teichm\"uller lifts, and $\partial(2X)=\res X^2$.
+We will use $\partial p_A=0$ for $A+B=1$. Indeed
+$\sigma p_A=2p_A^2-2p_A+1-[AB]$, and
+\[
+ p_A^2\equiv[1+AB]\equiv1+[AB]+2[\sqrt{AB}]\pmod4 ,
+\]
+the last congruence following by squaring $1+[\sqrt{AB}]$.
+This gives the claim by \eqref{carry}.
+
+Consider the polynomial over the residue field
+\[
+ T(X)=X^2(\partial L+\partial M+1+LM)+X(1+LM)+\partial M+1 .
+\]
+For $A=a^2$ the equation $[A]L+[1+A]M=-p_A$ gives
+$T(a^2)=0$ upon applying $\partial$, since $\partial(-p_A)=1+A(1+A)$.
+For $A=p^2$ replace $L,M$ by $(U^j-1)/2,(V^j-1)/2$.
+The former is $L+2r\HH(L)$ modulo four and similarly for the latter.
+It follows that
+\[
+ T(p^2)=r\bigl(p^2\HH(L)+(1+p^2)\HH(M)\bigr)^2
+         =rW^2(p^2+R)^2 .
+\]
+The linear coefficient of $T$ is known, so these two values
+determine it. Writing $J=(R+a^2)(R+p^2)=R^2+Rs^2+t^2$, we have
+$J/s^2=\theta^4$ by \eqref{theta}--\eqref{sumprod}. Interpolation gives
+\begin{equation}\label{interp}
+ T(R)=(1+LM)J/s^2+r W^2J^2/s^4
+     =(1+LM)\theta^4+r W^2\theta^8 .
+\end{equation}
+
+For an even nonzero $N\in\Z_2$ define
+\begin{equation}\label{function}
+ G_N(L)=\frac{(1+2L)^N-1}{2N}
+ =\sum_{k\ge1}\frac{2^{k-1}}{k!}
+      \prod_{i=1}^{k-1}(N-2i)\,\HH(L)^k .
+\end{equation}
+This follows by expanding $(1+4\HH(L))^{N/2}$.
+The coefficient of each power of $\HH(L)$ belongs to $\Z_2[N]$
+since $\vo(k!)\le k-1$. These coefficients tend to zero
+uniformly for even $N$. We have $G_N(L)\equiv\HH(L)+2h\HH(L)^2$
+modulo four for $N=n/m$. The high equation reads
+$[R]G_N(L)+[S]G_N(M)=0$. Apply $\partial$, using
+$\partial\HH(L)=\partial L+L^3$ and $RS=1$. The result is
+\begin{equation}\label{digit}
+ T(R)=S L^3+R M^3+W^2+hW^4+LM .
+\end{equation}
+Here $\HH(L)\HH(M)=W^2$ and
+$R\HH(L)^2+S\HH(M)^2=W^2$.
+
+Now $LM=\theta^2+\theta^3+\theta^4$ and
+$S L^3+R M^3=\theta^3+\theta^4+\theta^6$.
+Adding \eqref{interp} and \eqref{digit} gives
+$\theta^3 W+r W^2\theta^8+hW^4=0$.
+Divide by $\theta^3 W$ and put $v_0=\theta^3$. We obtain
+\[
+ 1+r v_0^2(1+v_0)+h(1+v_0)^3=0.
+\]
+Since $v_0\ne0,1$, only two cases remain.
+\begin{equation}\label{dichotomy}
+ \begin{array}{c|c}
+ (r,h)&\text{necessary equation}\\ \hline
+ (1,0)& v_0^3+v_0^2+1=0\\
+ (0,1)& v_0^2+v_0+1=0
+ \end{array}
+\end{equation}
+
+\subsection{Incompatible orders}
+In the first case $v_0\in\F_8^\times$. Write $v_0=\xi^3$
+with $\xi\in\F_8^\times$. Since $\xi^7=1$, its equation reduces
+to $(\xi^3+\xi+1)^2=0$. By a cyclic permutation we may take
+$\theta=S\xi$. Indeed the change $(x,y)\mapsto(y/x,1/x)$
+preserves $(R,S)$ and replaces $(L,M)$ by $(L+M,L)$ in the
+residue field. It therefore replaces $\theta$ by $R\theta$.
+
+Substitution into \eqref{conic} shows that $\theta$ itself is
+one of $a,p$. Explicitly the value at $\theta$ is
+$\theta^4+\theta^3+R\theta^2+S\theta+1=0$
+by $\xi^3+\xi+1=0$. But $\theta$ has order $21$ whereas
+the order of $1+\theta$ is divisible by nine. Indeed both
+belong to $\F_{64}^\times$ and
+\[
+ (1+\theta)^7=(1+R\xi)/(1+S\xi)\notin\F_4 ,
+\]
+since $1,\xi$ are independent over $\F_4$. Thus
+$(1+\theta)^{21}\ne1$. This is impossible. The orders of
+$\alpha^n,\beta^n$ both equal three, so the orders of $\alpha,\beta$
+have the same $3$-part. The same must then hold after raising both
+to any common power, including $m,e$.
+
+\subsection{A Frobenius interchange}
+In the second case $\theta$ has order nine and belongs to $\F_{64}$.
+The polynomial \eqref{conic} is irreducible over $\F_{64}$.
+In fact after multiplying the variable by $1+\theta+\theta^2$
+it becomes $X^2+X+C_0$ with
+\[
+ C_0=(1+\theta+\theta^2)(1+M)=
+ \begin{cases}
+  1+\theta^3+\theta^4 & \theta^3=R,\\
+  1+\theta^3+\theta & \theta^3=S .
+ \end{cases}
+\]
+This element has absolute trace one. The trace of $\theta$ is
+zero by its minimal polynomial $X^6+X^3+1$ (the order of two
+modulo nine is six). The trace of $\theta^4$ is the same, that of
+$1$ is zero and that of $\theta^3$ is one since it is a primitive
+cube root in $\F_4$. Every element $x^2+x$ has trace zero.
+Thus $\phi=\sigma^6$ interchanges $a,p$ in the residue field
+and fixes $R,S,L,M$ there.
+
+Write $A=a^2,B=1+A,E=p^2,D=1+E$ and consider the three equations
+\[
+ \begin{aligned}
+ 1+[A]U+[B]V&=0,\\
+ 1+[E]U^j+[D]V^j&=0,\\
+ [R]G_N(L)+[S]G_N(M)&=0 .
+ \end{aligned}
+\]
+Define $U'=\phi(U)^j=1+2L'$, $V'=\phi(V)^j=1+2M'$.
+The residues of $L',M'$ agree with those of $L,M$.
+By applying $\phi$ to the original equations, the primed variables
+satisfy the same three equations with $(j,N)$ replaced by
+$(1/j,N/j)$. For the third equation use
+$G_{N/j}(L')=j\phi(G_N(L))$ and the analogous identity for $M'$.
+
+Put $b=\vo(j-1)$. Here $j\ne1$, $b\ge2$ and $\vo(N)\ge2$.
+Thus $v(N-N/j)\ge b+2$. By \eqref{function} a change of $N$
+by a multiple of $2^{b+2}$ changes $G_N$ by such a multiple
+at every integral argument. Use the first equation divided by two
+as a function of $L,M$, together with the third equation.
+Their Jacobian modulo two has rows $(A,B)$ and $(R,S)$, since
+$G_N'(L)=(1+2L)^{N-1}$. These are distinct rows of sum one,
+as $A\notin\F_{64}$. Subtracting at the two pairs of arguments
+gives an invertible difference matrix. Indeed, since $L'\equiv L$
+modulo two, the divided difference of $G_N$ reduces to
+$1+L+L'=1$, and similarly for $M$. It follows that
+\[
+ L'\equiv L,\quad M'\equiv M\pmod{2^{b+2}},
+ \qquad U'\equiv U,\quad V'\equiv V\pmod{2^{b+3}}.
+\]
+The primed second equation now implies
+$1+[E]U^{1/j}+[D]V^{1/j}\equiv0\pmod{2^{b+3}}$.
+However, $\delta=j-1/j$ has valuation $b+1$ because
+$j\equiv1\pmod4$. The difference between the two second equations
+at $U,V$, divided by $2\delta$, reduces by \eqref{function} to
+\[
+ E\HH(L)+D\HH(M)=(E+R)W\ne0 .
+\]
+Its valuation before division is exactly $b+2$, a contradiction.
+This proves the final exclusion in Theorem~\ref{count}.
+
+\section*{Computations and authorship}
+The accompanying file \texttt{verify.py} checks the recurrence
+tables of Section~\ref{global}, the polynomial remainders of
+Appendix~\ref{app:eight} and the identities in $\F_4[\theta]$
+used in Appendix~\ref{app:high}. All use integer arithmetic.
+OpenAI Codex developed the arguments, performed the computations
+and prepared the manuscript. A separate Codex session
+reviewed the proofs and independently checked the computations.
+
+\begin{thebibliography}{MSW}
+\bibitem[Beu]{Beu}
+F.~Beukers, \emph{The zero-multiplicity of ternary recurrences},
+Compos. Math. \textbf{77} (1991), 165--177.
+\href{https://www.numdam.org/item/CM_1991__77_2_165_0/}{Numdam}.
+\bibitem[CKW]{CKW}
+A.~Conca, C.~Krattenthaler and J.~Watanabe,
+\emph{Regular sequences of symmetric polynomials},
+Rend. Sem. Mat. Univ. Padova \textbf{121} (2009), 179--199.
+\href{https://arxiv.org/abs/0801.2662}{arXiv:0801.2662}.
+
+\bibitem[CSS]{CSS}
+A.~Conca, A.~K.~Singh and K.~Soundararajan,
+\emph{Ideals generated by power sums},
+Rev. Roumaine Math. Pures Appl. \textbf{70} (2025), 49--71.
+\href{https://doi.org/10.59277/RRMPA.2025.49.71}{doi:10.59277/RRMPA.2025.49.71}.
+
+\bibitem[MSW]{MSW}
+H.~Mel\'anov\'a, B.~Sturmfels and R.~Winter,
+\emph{Recovery from power sums},
+Exp. Math. \textbf{33} (2024), 225--234.
+\href{https://doi.org/10.1080/10586458.2022.2061650}{doi:10.1080/10586458.2022.2061650}.
+
+\bibitem[Wu]{Wu}
+Z.~Wu, \emph{Regular sequences of three power sums},
+preprint (2026).
+\href{https://hexagonmath.org/2612.03369v1}{Hexagon:2612.03369v1}.
+\end{thebibliography}
+\end{document}

@@ -23,7 +23,7 @@ The key observation is local. If $x,y$ are units in $\overline{\mathbb Q}_3$ and
 - **Theorem 8.1.** For positive odd degrees $m<n<p$ of gcd one with $3\mid mnp$, a common projective zero with no zero coordinate requires degree valuations $(0,k,k+r)$ in that order, with $k,r\ge1$ and $3\mid r$.
 - **Proposition 8.3.** If all three degrees are prime to $3$ and have gcd one, a common zero at units with two coincident residue pairs must be the pair of primitive cube roots of unity.
 
-Section 8 leaves two cases of [Melánová, Sturmfels and Winter, Conjecture 12](https://arxiv.org/pdf/2106.13981#page=6) as Questions 8.2 and 8.4. The results in Sections 7–8 are outside the current Lean verification.
+Section 8 leaves two cases of [Melánová, Sturmfels and Winter, Conjecture 12](https://arxiv.org/pdf/2106.13981#page=6) as Questions 8.2 and 8.4. The subsequent paper [Common zeros of three power sums](../msw-power-sums/README.md) proves the classification and answers both questions in Corollary 6.3. The results in Sections 7–8 are outside the current Lean verification.
 
 ## Lean formalization
 

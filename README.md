@@ -1,11 +1,12 @@
 # Mathematics
 
-Six AI-assisted research projects initiated by Zhuoheng Wu. Each project guide links to the manuscripts, LaTeX sources and supporting evidence.
+Seven AI-assisted research projects initiated by Zhuoheng Wu. Each project guide links to the manuscripts, LaTeX sources and supporting evidence.
 
 ## Manuscript directory
 
 | Project and guide | Area | Verification scope |
 | --- | --- | --- |
+| [Common zeros of three power sums · MSW 12](msw-power-sums/README.md) | Number theory and algebraic geometry | [Preprint](msw-power-sums/common-zeros.pdf) · [TeX](msw-power-sums/common-zeros.tex) · [ZIP](msw-power-sums/msw-hexagon-source.zip) · [Exact checks](msw-power-sums/README.md#reproduction) |
 | [Three power sums · CKW 2.10](ckw-power-sums/README.md) | Commutative algebra and number theory | [Lean 4 proofs of Theorems 1.1 and 6.1](ckw-power-sums/lean/CKW.lean) · [Preprint](ckw-power-sums/three-power-sums.pdf) · [TeX](ckw-power-sums/three-power-sums.tex) · [ZIP](ckw-power-sums/ckw-hexagon-source.zip) · [Exact checks](ckw-power-sums/computations/README.md) |
 | <a id="integral-pythagoras-numbers-and-root-discriminants"></a>[Integral Pythagoras numbers](integral-pythagoras/README.md) | Algebraic number theory | Written proofs and [finite checks](integral-pythagoras/README.md#reproduction) |
 | <a id="a-polylogarithmic-bound-for-convex-wigner-integrals-in-four-dimensions"></a>[Flandrin-type inequalities](flandrin-wigner/README.md) | Harmonic analysis | Written proof |
@@ -19,7 +20,7 @@ OpenAI Codex contributed substantially to the mathematical arguments, writing, s
 
 ## Research summaries
 
-[Browse all papers and source files](GUIDE.md#manuscript-directory) · [Read the six summaries](GUIDE.md#research-summaries)
+[Browse all papers and source files](GUIDE.md#manuscript-directory) · [Read the seven summaries](GUIDE.md#research-summaries)
 
 ## Reproduction and verification
 
@@ -68,6 +69,7 @@ The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamp
 <details>
 <summary>Manuscript revisions and earlier editions</summary>
 
+- [26 December 2026 · Common zeros of three power sums](msw-power-sums/README.md) classifies all common projective zeros for primitive triples of degrees, proving Melánová–Sturmfels–Winter Conjecture 12. It also gives a sharp bound for integer indices and corrects the global index in the generic degree formula of Conjecture 14.
 - [17 December 2026 · Regular sequences of three power sums](ckw-power-sums/README.md) is now a 16-page preprint. Sections 7 and 8 add an exact bound for each triple with distinct degree valuations and restrictions on common projective zeros. The [earlier edition](https://github.com/HenryWu0728/math/blob/573a6b3334cfbee8eedb51e7ca2e6b75f90e60fc/ckw-power-sums/three-power-sums.pdf) remains available. The [Lean formalization](ckw-power-sums/lean/README.md) proves both formulations of the conjecture and [Theorem 6.1](ckw-power-sums/lean/CKW.lean#L35-L47), including equality for every spacing.
 - [16 December 2026 · Integral Pythagoras number three](integral-pythagoras/README.md) adds three papers on completions above two, a technical note on determinant ideals, a conditional note on differentials, all five TeX sources, calculations and a [guide to the results](integral-pythagoras/RESULTS.md). The [earlier edition](https://github.com/HenryWu0728/math/tree/4bd8941752cd516f8a72265b300cf2ec682f3baf/integral-pythagoras) remains available.
 - [16 December 2026 · Embedding dimension and type](type-bound/README.md) expands the reflection and residue arguments, adds a planar example, explains the four-generator count and maps the results to Lean declarations. The [previous PDF](https://github.com/HenryWu0728/math/blob/1990e5a71a95fd5e2e6bc3ce363d294bb829128f/type-bound/type-bound.pdf) remains available.
