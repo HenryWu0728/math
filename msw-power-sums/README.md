@@ -3,7 +3,9 @@
 Zhuoheng Wu · School of Mathematics and Statistics, Wuhan University  
 Preprint · 26 December 2026 · 23 pages
 
-[Preprint (PDF)](common-zeros.pdf) · [LaTeX source](common-zeros.tex) · [Source ZIP](msw-hexagon-source.zip) · [Exact checks](verify.py) · [All manuscripts](../README.md#manuscript-directory)
+[![MSW Lean](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml)
+
+[Lean 4 proof](lean/MSW.lean) · [Preprint (PDF)](common-zeros.pdf) · [LaTeX source](common-zeros.tex) · [Source ZIP](msw-hexagon-source.zip) · [Exact checks](verify.py) · [All manuscripts](../README.md#manuscript-directory)
 
 ## Common projective zeros
 
@@ -31,6 +33,12 @@ The three roots of $T^3+T-1$ attain this bound at $n=1,11$. When all coordinate 
 - **Sections 2–5 and Appendices A–B.** At the prime two, the local equations leave at most six ordered projective points with nonzero coordinates and a nontorsion ratio. For odd degrees there are at most six residue pairs, each with at most one lift. For mixed parity there are two possible residue pairs, each with at most three lifts.
 - **Section 6.** Any such point already has six distinct permutations. Its unordered projective triple would therefore be invariant under Galois. Symmetric invariants and explicit cubic recurrences rule out this possibility.
 - **Section 7.** Theorems 7.1 and 7.2 compute the generic degree of $(p_a,p_b,p_c)$ and two saturation indices. When the residue classes modulo three are exactly $1,2$, the correction term in [MSW, Conjecture 14](https://arxiv.org/pdf/2106.13981#page=7) requires the local multiplicity at a cube-root point. For all-odd triples in this case, the global index in the original definition is strictly larger. For $(1,5,7)$ the generic number of ordered solutions is 18, whereas the global index gives 10.
+
+## Lean verification
+
+[MSW.conjecture12](lean/MSW.lean) proves both directions of Theorem 1.1 for arbitrary positive degrees under the stated hypotheses. It lists all five possible classes explicitly. [Check.lean](lean/Check.lean) tests this statement and the equivalent formulation with an existentially quantified cube root. Theorem 1.2 and Section 7 remain outside the formalization.
+
+The [verification guide](lean/README.md) maps the proof to the source files and gives the commands used by [GitHub Actions](../.github/workflows/msw-lean.yml) to build the project, audit its axioms and replay the proof with Lean and Nanoda.
 
 ## Reproduction
 
@@ -61,4 +69,4 @@ The finite experiments illustrate the argument. The proof in the paper applies t
 
 ## Review status
 
-OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. The [CKW Lean project](../ckw-power-sums/lean/README.md) covers results from the earlier paper. The present proof has no Lean formalization.
+OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proof of Theorem 1.1, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).

@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
+
+# Check every source module, including any files outside the main import chain.
+if grep -nE '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe)([^[:alnum:]_]|$)' MSW.lean MSW/*.lean Check.lean; then
+  echo "Unexpected proof placeholder, axiom or unchecked implementation" >&2
+  exit 1
+fi
+lean --version
+lake build MSW
+lake env lean -DwarningAsError=true Check.lean
+lake env leanchecker -v MSW
+
+if [ "${1:-}" = "--external" ]; then
+  set -- MSW.conjecture12 MSW.classification
+  lake env leanexport MSW -- "$@" > .lake/msw.ndjson
+  lake env leanchecker-paranoid --from-export .lake/msw.ndjson
+  : > .lake/msw.types
+  lake env nanoda_bin nanoda.json
+  for name do
+    grep -F "theorem $name " .lake/msw.types
+  done
+fi

@@ -1,0 +1,10 @@
+name = "msw"
+version = "0.1.0"
+defaultTargets = ["MSW"]
+
+[[require]]
+name = "ckw"
+path = "../../ckw-power-sums/lean"
+
+[[lean_lib]]
+name = "MSW"
