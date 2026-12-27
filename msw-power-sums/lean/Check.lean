@@ -30,3 +30,28 @@ example (a b c : ℕ) (ha : 0 < a) (hab : a < b) (hbc : b < c)
 /-- info: 'MSW.classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MSW.classification
+
+/-! The signed specification uses mathlib's finite-order predicate. The
+extended cardinal of an infinite set is greater than every natural number. -/
+
+example (X Y Z : ℂ) (hX : X ≠ 0) (hY : Y ≠ 0) (hZ : Z ≠ 0)
+    (nt : ¬ IsOfFinOrder (X/Y) ∨ ¬ IsOfFinOrder (Y/Z) ∨ ¬ IsOfFinOrder (X/Z)) :
+    {j : ℤ | X^j + Y^j + Z^j = 0}.encard ≤ 2 := by
+  simp only [isOfFinOrder_iff_pow_eq_one] at nt
+  exact MSW.theorem_1_2 hX hY hZ nt
+
+example : ∃ X Y Z : ℂ, X ≠ 0 ∧ Y ≠ 0 ∧ Z ≠ 0 ∧ X ≠ Y ∧ X ≠ Z ∧ Y ≠ Z ∧
+    X^3 + X - 1 = 0 ∧ Y^3 + Y - 1 = 0 ∧ Z^3 + Z - 1 = 0 ∧
+    (¬ IsOfFinOrder (X/Y) ∨ ¬ IsOfFinOrder (Y/Z) ∨ ¬ IsOfFinOrder (X/Z)) ∧
+    {j : ℤ | X^j + Y^j + Z^j = 0} = {1,11} ∧
+    {j : ℤ | X^j + Y^j + Z^j = 0}.encard = 2 := by
+  simp only [isOfFinOrder_iff_pow_eq_one]
+  exact MSW.sharpness
+
+/-- info: 'MSW.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MSW.theorem_1_2
+
+/-- info: 'MSW.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MSW.sharpness

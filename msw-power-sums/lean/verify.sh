@@ -14,7 +14,7 @@ lake env lean -DwarningAsError=true Check.lean
 lake env leanchecker -v MSW
 
 if [ "${1:-}" = "--external" ]; then
-  set -- MSW.conjecture12 MSW.classification
+  set -- MSW.conjecture12 MSW.classification MSW.theorem_1_2 MSW.sharpness
   lake env leanexport MSW -- "$@" > .lake/msw.ndjson
   lake env leanchecker-paranoid --from-export .lake/msw.ndjson
   : > .lake/msw.types

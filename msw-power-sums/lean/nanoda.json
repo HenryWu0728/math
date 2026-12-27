@@ -12,7 +12,9 @@
   "string_extension": true,
   "pp_declars": [
     "MSW.conjecture12",
-    "MSW.classification"
+    "MSW.classification",
+    "MSW.theorem_1_2",
+    "MSW.sharpness"
   ],
   "pp_output_path": ".lake/msw.types",
   "pp_options": {

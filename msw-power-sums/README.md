@@ -5,7 +5,7 @@ Preprint · 26 December 2026 · 23 pages
 
 [![MSW Lean](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml)
 
-[Lean 4 proof](lean/MSW.lean) · [Preprint (PDF)](common-zeros.pdf) · [LaTeX source](common-zeros.tex) · [Source ZIP](msw-hexagon-source.zip) · [Exact checks](verify.py) · [All manuscripts](../README.md#manuscript-directory)
+[Lean 4 proofs](lean/MSW.lean) · [Preprint (PDF)](common-zeros.pdf) · [LaTeX source](common-zeros.tex) · [Source ZIP](msw-hexagon-source.zip) · [Exact checks](verify.py) · [All manuscripts](../README.md#manuscript-directory)
 
 ## Common projective zeros
 
@@ -36,7 +36,9 @@ The three roots of $T^3+T-1$ attain this bound at $n=1,11$. When all coordinate 
 
 ## Lean verification
 
-[MSW.conjecture12](lean/MSW.lean) proves both directions of Theorem 1.1 for arbitrary positive degrees under the stated hypotheses. It lists all five possible classes explicitly. [Check.lean](lean/Check.lean) tests this statement and the equivalent formulation with an existentially quantified cube root. Theorem 1.2 and Section 7 remain outside the formalization.
+[MSW.conjecture12](lean/MSW.lean) proves both directions of Theorem 1.1 for arbitrary positive degrees under the stated hypotheses. It lists all five possible classes explicitly. [Check.lean](lean/Check.lean) tests this statement and the equivalent formulation with an existentially quantified cube root.
+
+[MSW.theorem_1_2](lean/MSW.lean) bounds the number of zeros over all integer indices. [MSW.sharpness](lean/MSW.lean) constructs three distinct nonzero roots of $T^3+T-1$, verifies the condition on their ratios and proves that the only integer zeros occur at $1$ and $11$. Section 7 remains outside the formalization.
 
 The [verification guide](lean/README.md) maps the proof to the source files and gives the commands used by [GitHub Actions](../.github/workflows/msw-lean.yml) to build the project, audit its axioms and replay the proof with Lean and Nanoda.
 
@@ -69,4 +71,4 @@ The finite experiments illustrate the argument. The proof in the paper applies t
 
 ## Review status
 
-OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proof of Theorem 1.1, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).
+OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proofs of Theorems 1.1 and 1.2, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).
