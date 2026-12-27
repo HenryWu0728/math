@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   verify:
-    name: Verify MSW Theorems 1.1, 1.2, 7.1 and 7.2 with Lean and Nanoda
+    name: Verify MSW Theorems 1.1, 1.2, 7.1, 7.2 and Corollary 6.3 with Lean and Nanoda
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
@@ -40,5 +40,5 @@ jobs:
           lean --version
       - name: Fetch the mathlib dependencies of MSW
         run: lake exe cache get MSW
-      - name: Check classification, sharpness, generic degree and both indices, audit axioms and replay proofs
+      - name: Check classification, sharpness, lifting at three, generic degree and both indices
         run: sh verify.sh --external

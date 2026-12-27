@@ -15,6 +15,10 @@
     "MSW.classification",
     "MSW.theorem_1_2",
     "MSW.sharpness",
+    "MSW.corollary_6_3",
+    "MSW.corollary_6_3_i",
+    "MSW.corollary_6_3_ii",
+    "MSW.no_distinct_tangent_lift",
     "MSW.recovery",
     "MSW.theorem_7_1",
     "MSW.theorem_7_2"

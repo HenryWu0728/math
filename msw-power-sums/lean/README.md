@@ -2,7 +2,7 @@
 
 [![MSW Lean](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml)
 
-[Theorems 1.1, 1.2, 7.1 and 7.2](MSW.lean) · [Statement and axiom tests](Check.lean) · [Manuscript](../common-zeros.pdf) · [Project guide](../README.md)
+[Theorems 1.1, 1.2, 7.1 and 7.2](MSW.lean) · [Corollary 6.3](MSW/Corollary63.lean) · [Statement and axiom tests](Check.lean) · [Manuscript](../common-zeros.pdf) · [Project guide](../README.md)
 
 ## Theorem 1.1 · Melánová–Sturmfels–Winter Conjecture 12
 
@@ -21,12 +21,39 @@ For nonzero complex $x,y,z$, let $E$ be the set of all $n$ in $\mathbb Z$ such t
 
 `MSW.sharpness` exhibits the three distinct roots of $T^3+T-1$. It checks all the hypotheses and proves that $E$ consists of exactly $1$ and $11$. The [construction](MSW/SignedSharp.lean) uses the identity $u^{11}=-2+5u-3u^2$ at a root $u$. The upper bound then excludes all other integers, including negative ones.
 
+## Corollary 6.3 · Lifting at three
+
+[MSW.corollary_6_3](MSW/Corollary63.lean#L134) answers Questions 8.2 and 8.4 of the CKW paper. Assume $0<a<b<c$ and $\gcd(a,b,c)=1$.
+
+* [Part (i)](MSW/Corollary63.lean#L83) treats odd $a,b,c$. No $x,u$ in $\overline{\mathbb Q}_3$ with $x\ne 0$ and $v_3(x)>0$ solve $u^j=1+x^j$ for $j=a,b,c$. The proof also rules out $u=0$ before applying the classification.
+* [Part (ii)](MSW/Corollary63.lean#L110) assumes $3\nmid abc$. At a common unit zero of $1+x^j+y^j$, both coordinates are primitive cube roots and $y=x^2$. The residue point is $(1,1)$. The [partial derivatives](MSW/ResidueTangent.lean) give the same tangent line $X+Y=2$ for all three curves. [MSW.no_distinct_tangent_lift](MSW/Corollary63.lean#L148) states the resulting obstruction directly for a prescribed residue point.
+
+The [elimination argument](MSW/Corollary63.lean#L27) proves that both coordinates are algebraic over $\mathbb Q$. A single embedding into $\mathbb C$ preserves the three equations. The [positive-degree classification](MSW/Positive.lean#L35) then yields the two primitive cube roots. This import path uses the unit criterion and residue field from CKW. It is independent of the signed and generic results and the downstream CKW Section 8 module.
+
+To check just the corollary, run the following from this directory. [CheckCorollary63.lean](CheckCorollary63.lean) expands the normalized valuation, the equations and the linear equations of the tangents.
+
+```sh
+lake exe cache get MSW.Corollary63
+lake build MSW.Corollary63
+lake env lean -DwarningAsError=true CheckCorollary63.lean
+```
+
+To replay the four declarations in isolation, continue with
+
+```sh
+lake env leanexport MSW.Corollary63 -- MSW.corollary_6_3 MSW.corollary_6_3_i \
+  MSW.corollary_6_3_ii MSW.no_distinct_tangent_lift > .lake/corollary63.ndjson
+lake env leanchecker-paranoid --from-export .lake/corollary63.ndjson
+: > .lake/corollary63.types
+lake env nanoda_bin nanoda-corollary63.json
+```
+
 ## Theorems 7.1 and 7.2 · Generic degree and stabilization
 
-Keep the hypotheses on $a,b,c$ from Theorem 1.1. The [joint theorem](MSW.lean#L142) produces a nonzero polynomial $D$ in the three target coordinates. Every target $(A,B,C)$ with $D(A,B,C)\ne0$ satisfies both conclusions. [Generically.exists_point](MSW/General.lean) checks that this open set is nonempty.
+Keep the hypotheses on $a,b,c$ from Theorem 1.1. The [joint theorem](MSW.lean#L114) produces a nonzero polynomial $D$ in the three target coordinates. Every target $(A,B,C)$ with $D(A,B,C)\ne0$ satisfies both conclusions. [Generically.exists_point](MSW/General.lean) checks that this open set is nonempty.
 
-- [MSW.theorem_7_1](MSW.lean#L153) counts **ordered** complex triples satisfying $p_a=A$, $p_b=B$, $p_c=C$. Their number is $abc-3ab\,\mathbf{1}_{2\nmid abc}-2\mu$. The joint theorem first proves finiteness and an additive equality in the natural numbers.
-- [MSW.theorem_7_2](MSW.lean#L163) gives the least $k$ with $(J:t^k)=(J:t^{k+1})$. It treats both the homogeneous ideal $I=(p_a-At^a,p_b-Bt^b,p_c-Ct^c)$ and $I^\circ=I:(XYZ)^\infty$. The [saturation](MSW/Stabilize.lean) uses membership of $f(XYZ)^n$ in $I$ for some $n$.
+- [MSW.theorem_7_1](MSW.lean#L125) counts **ordered** complex triples satisfying $p_a=A$, $p_b=B$, $p_c=C$. Their number is $abc-3ab\,\mathbf{1}_{2\nmid abc}-2\mu$. The joint theorem first proves finiteness and an additive equality in the natural numbers.
+- [MSW.theorem_7_2](MSW.lean#L135) gives the least $k$ with $(J:t^k)=(J:t^{k+1})$. It treats both the homogeneous ideal $I=(p_a-At^a,p_b-Bt^b,p_c-Ct^c)$ and $I^\circ=I:(XYZ)^\infty$. The [saturation](MSW/Stabilize.lean) uses membership of $f(XYZ)^n$ in $I$ for some $n$.
 
 | Degrees modulo 3 | $\mu$ | Index of $I^\circ$ |
 | --- | --- | --- |
@@ -40,7 +67,7 @@ OpenAI Codex developed the Lean proofs for Zhuoheng Wu's *Common zeros of three 
 
 ## Reproduce the verification
 
-Use a checkout of this repository with [elan](https://github.com/leanprover/elan) on the path. Keep the sibling [CKW Lean project](../../ckw-power-sums/lean/) in place. The [Lake configuration](lakefile.toml) imports its field, unit and zero lemmas. The proof does not assume the CKW conjecture. The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to version 4.37.0.
+Use a checkout of this repository with [elan](https://github.com/leanprover/elan) on the path. Keep the sibling [CKW Lean project](../../ckw-power-sums/lean/) in place. The [Lake configuration](lakefile.toml) imports its field, unit, valuation and zero lemmas. The proof does not assume the CKW conjecture. The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to version 4.37.0.
 
 From the repository root, run
 
@@ -50,9 +77,9 @@ lake exe cache get MSW
 sh verify.sh --external
 ```
 
-- [verify.sh](verify.sh) scans the sources for proof placeholders and unchecked declarations, builds `MSW`, runs [Check.lean](Check.lean) with warnings treated as errors and replays all MSW modules with `leanchecker`.
+- [verify.sh](verify.sh) scans the sources for proof placeholders and unchecked declarations, builds `MSW`, runs [Check.lean](Check.lean) and [CheckCorollary63.lean](CheckCorollary63.lean) with warnings treated as errors and replays all MSW modules with `leanchecker`.
 - [Check.lean](Check.lean) tests both forms of the projective classification, the integer bound, sharpness and both Section 7 theorems. The signed tests use mathlib's `IsOfFinOrder`. The Section 7 tests expand the generic quantifier, the affine equations, saturation and the ideal quotients. It requires the axiom list for each proof to be exactly `propext`, `Classical.choice` and `Quot.sound`.
-- With `--external`, the script also exports all seven declarations and their dependencies, checks the export with `leanchecker-paranoid` and [Nanoda](nanoda.json), and checks that all seven theorem names occur in Nanoda's output. The exported statements are in `.lake/msw.types`. Run `sh verify.sh` to skip the export and external checks.
+- With `--external`, the script also exports all eleven declarations and their dependencies, checks the export with `leanchecker-paranoid` and [Nanoda](nanoda.json), and checks that all eleven theorem names occur in Nanoda's output. The exported statements are in `.lake/msw.types`. Run `sh verify.sh` to skip the export and external checks.
 
 The [GitHub Actions workflow](../../.github/workflows/msw-lean.yml) runs the full verification on changes to either Lean project or the workflow. The [checksums](SHA256SUMS) cover the project sources and verification files.
 

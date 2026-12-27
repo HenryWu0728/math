@@ -1,0 +1,25 @@
+{
+  "export_file_path": ".lake/corollary63.ndjson",
+  "num_threads": 2,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "MSW.corollary_6_3",
+    "MSW.corollary_6_3_i",
+    "MSW.corollary_6_3_ii",
+    "MSW.no_distinct_tangent_lift"
+  ],
+  "pp_output_path": ".lake/corollary63.types",
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  },
+  "print_success_message": true
+}

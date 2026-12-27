@@ -16,7 +16,7 @@ Let $p_j=X^j+Y^j+Z^j$ and let $\omega$ be a primitive cube root of unity. For $0
 | All three degrees are odd | $[1:-1:0]$, $[1:0:-1]$, $[0:1:-1]$ |
 | No degree is divisible by three | $[1:\omega:\omega^2]$, $[1:\omega^2:\omega]$ |
 
-Both rows can apply. The zero set is empty exactly when $6\mid abc$, recovering the [CKW regularity criterion](../ckw-power-sums/README.md). Corollary 6.3 answers Questions 8.2 and 8.4 of that paper.
+Both rows can apply. The zero set is empty exactly when $6\mid abc$, recovering the [CKW regularity criterion](../ckw-power-sums/README.md). [Corollary 6.3](lean/MSW/Corollary63.lean#L134) answers Questions 8.2 and 8.4 of that paper.
 
 ## Integer indices
 
@@ -40,7 +40,9 @@ The three roots of $T^3+T-1$ attain this bound at $n=1,11$. When all coordinate 
 
 [MSW.theorem_1_2](lean/MSW.lean) bounds the number of zeros over all integer indices. [MSW.sharpness](lean/MSW.lean) constructs three distinct nonzero roots of $T^3+T-1$, verifies the condition on their ratios and proves that the only integer zeros occur at $1$ and $11$.
 
-[MSW.theorem_7_1](lean/MSW.lean#L153) counts ordered affine solutions for general data. [MSW.theorem_7_2](lean/MSW.lean#L163) identifies the first stabilization of each ideal quotient chain. The [joint result](lean/MSW.lean#L142) gives the additive degree identity and tests every power of $t$ on one nonempty Zariski open set. For $(1,5,7)$ the [statement tests](lean/Check.lean#L99) derive degree 18 and indices 1 and 5.
+[MSW.corollary_6_3](lean/MSW/Corollary63.lean#L134) rules out the exceptional odd-degree solutions at three. For degrees prime to three, a common unit zero must be the two primitive cube roots. They reduce to $(1,1)$, with common tangent line $X+Y=2$. The [standalone checks](lean/CheckCorollary63.lean) also verify that no residue point with three distinct tangent lines can lift.
+
+[MSW.theorem_7_1](lean/MSW.lean#L125) counts ordered affine solutions for general data. [MSW.theorem_7_2](lean/MSW.lean#L135) identifies the first stabilization of each ideal quotient chain. The [joint result](lean/MSW.lean#L114) gives the additive degree identity and tests every power of $t$ on one nonempty Zariski open set. For $(1,5,7)$ the [statement tests](lean/Check.lean#L99) derive degree 18 and indices 1 and 5.
 
 The [verification guide](lean/README.md) maps the proof to the source files and gives the commands used by [GitHub Actions](../.github/workflows/msw-lean.yml) to build the project, audit its axioms and replay the proof with Lean and Nanoda.
 
@@ -73,4 +75,4 @@ The finite experiments illustrate the argument. The proof in the paper applies t
 
 ## Review status
 
-OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proofs of Theorems 1.1, 1.2, 7.1 and 7.2, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).
+OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proofs of Theorems 1.1, 1.2, 7.1 and 7.2 and Corollary 6.3, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).
