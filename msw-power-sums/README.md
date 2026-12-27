@@ -38,7 +38,9 @@ The three roots of $T^3+T-1$ attain this bound at $n=1,11$. When all coordinate 
 
 [MSW.conjecture12](lean/MSW.lean) proves both directions of Theorem 1.1 for arbitrary positive degrees under the stated hypotheses. It lists all five possible classes explicitly. [Check.lean](lean/Check.lean) tests this statement and the equivalent formulation with an existentially quantified cube root.
 
-[MSW.theorem_1_2](lean/MSW.lean) bounds the number of zeros over all integer indices. [MSW.sharpness](lean/MSW.lean) constructs three distinct nonzero roots of $T^3+T-1$, verifies the condition on their ratios and proves that the only integer zeros occur at $1$ and $11$. Section 7 remains outside the formalization.
+[MSW.theorem_1_2](lean/MSW.lean) bounds the number of zeros over all integer indices. [MSW.sharpness](lean/MSW.lean) constructs three distinct nonzero roots of $T^3+T-1$, verifies the condition on their ratios and proves that the only integer zeros occur at $1$ and $11$.
+
+[MSW.theorem_7_1](lean/MSW.lean#L153) counts ordered affine solutions for general data. [MSW.theorem_7_2](lean/MSW.lean#L163) identifies the first stabilization of each ideal quotient chain. The [joint result](lean/MSW.lean#L142) gives the additive degree identity and tests every power of $t$ on one nonempty Zariski open set. For $(1,5,7)$ the [statement tests](lean/Check.lean#L99) derive degree 18 and indices 1 and 5.
 
 The [verification guide](lean/README.md) maps the proof to the source files and gives the commands used by [GitHub Actions](../.github/workflows/msw-lean.yml) to build the project, audit its axioms and replay the proof with Lean and Nanoda.
 
@@ -71,4 +73,4 @@ The finite experiments illustrate the argument. The proof in the paper applies t
 
 ## Review status
 
-OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proofs of Theorems 1.1 and 1.2, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).
+OpenAI Codex developed the arguments, performed the computations and prepared the manuscript. A separate Codex session reviewed the proof and independently checked the calculations. The manuscript has not undergone external peer review. Codex also developed the Lean proofs of Theorems 1.1, 1.2, 7.1 and 7.2, reusing auxiliary lemmas from the [CKW Lean project](../ckw-power-sums/lean/README.md).

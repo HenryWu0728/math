@@ -14,7 +14,10 @@
     "MSW.conjecture12",
     "MSW.classification",
     "MSW.theorem_1_2",
-    "MSW.sharpness"
+    "MSW.sharpness",
+    "MSW.recovery",
+    "MSW.theorem_7_1",
+    "MSW.theorem_7_2"
   ],
   "pp_output_path": ".lake/msw.types",
   "pp_options": {

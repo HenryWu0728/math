@@ -3,6 +3,7 @@ module
 public import MSW.ZMixed
 public import MSW.SignedDescent
 public import MSW.SignedSharp
+public import MSW.SectionSeven
 
 @[expose] public section
 
@@ -13,6 +14,8 @@ Melánová–Sturmfels–Winter, Conjecture 12. The projective classification is
 stated for nonzero homogeneous representatives. A single choice of ω with
 ω³ = 1 and ω ≠ 1 specifies the two possible full-support classes. Theorem 1.2 counts zeros over all
 integer indices. Its sharpness witness is the root triple of T³ + T − 1.
+Theorems 7.1 and 7.2 give the generic degree and the exact stabilization
+indices before and after saturation by the coordinate product.
 -/
 
 noncomputable section
@@ -133,5 +136,36 @@ theorem sharpness :
       {n : ℤ | x^n+y^n+z^n=0} = {1,11} ∧ {n : ℤ | x^n+y^n+z^n=0}.encard = 2 := by
   obtain ⟨x,y,z,hx,hy,hz,xy,xz,yz,fx,fy,fz,nt,e⟩ := signed_sharp noExceptions no_signed_exceptions
   exact ⟨x,y,z,hx,hy,hz,xy,xz,yz,fx,fy,fz,nt,e,by rw [e,Set.encard_pair (by decide : (1:ℤ) ≠ 11)]⟩
+
+/-- The same nonempty principal open set gives the count of ordered
+affine inverse images and both complete ideal quotient chains. -/
+theorem recovery (ha : 0<a) (hab : a<b) (hbc : b<c) (hg : (a.gcd b).gcd c=1) :
+    Generically fun A B C =>
+      (fiber a b c A B C).Finite ∧
+      a*b*c = (fiber a b c A B C).ncard + coordinateLoss a b c + 2 * mu a b c ∧
+      (∀ k, stable (torusIdeal a b c A B C) k ↔ cubeIndex a b c ≤ k) ∧
+      (∀ k, stable (homogeneousIdeal a b c A B C) k ↔ globalIndex a b c ≤ k) := by
+  obtain ⟨ω,hw,hn⟩ := Recovery.primitive_cube
+  exact section_seven (ω:=ω) ⟨ha,hab,hbc,hw,hn,conjecture12 ha hab hbc hg ω hw hn⟩
+
+/-- Theorem 7.1. The generic degree counts ordered complex triples.
+The extended cardinality also asserts finiteness of the fiber. -/
+theorem theorem_7_1 (ha : 0<a) (hab : a<b) (hbc : b<c) (hg : (a.gcd b).gcd c=1) :
+    Generically fun A B C =>
+      (fiber a b c A B C).encard = ↑(a*b*c - coordinateLoss a b c - 2 * mu a b c) := by
+  refine (recovery ha hab hbc hg).mono ?_
+  rintro A B C ⟨hf,h,_,_⟩
+  rw [← hf.cast_ncard_eq,ENat.natCast_inj]
+  omega
+
+/-- Theorem 7.2. Exact first stabilization of the ideal quotient by t
+after saturation by XYZ and for the original homogeneous ideal. -/
+theorem theorem_7_2 (ha : 0<a) (hab : a<b) (hbc : b<c) (hg : (a.gcd b).gcd c=1) :
+    Generically fun A B C =>
+      IsLeast {k : ℕ | stable (torusIdeal a b c A B C) k} (cubeIndex a b c) ∧
+      IsLeast {k : ℕ | stable (homogeneousIdeal a b c A B C) k} (globalIndex a b c) := by
+  refine (recovery ha hab hbc hg).mono ?_
+  rintro A B C ⟨_,_,hs,hi⟩
+  exact ⟨least_stable hs,least_stable hi⟩
 
 end MSW

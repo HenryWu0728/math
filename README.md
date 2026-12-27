@@ -6,7 +6,7 @@ Seven AI-assisted research projects initiated by Zhuoheng Wu. Each project guide
 
 | Project and guide | Area | Verification scope |
 | --- | --- | --- |
-| [Common zeros of three power sums · MSW 12](msw-power-sums/README.md) | Number theory and algebraic geometry | [Lean 4 proofs of Theorems 1.1 and 1.2](msw-power-sums/lean/MSW.lean) · [Preprint](msw-power-sums/common-zeros.pdf) · [TeX](msw-power-sums/common-zeros.tex) · [ZIP](msw-power-sums/msw-hexagon-source.zip) · [Exact checks](msw-power-sums/README.md#reproduction) |
+| [Common zeros of three power sums · MSW 12](msw-power-sums/README.md) | Number theory and algebraic geometry | [Lean 4 proofs of Theorems 1.1, 1.2, 7.1 and 7.2](msw-power-sums/lean/MSW.lean) · [Preprint](msw-power-sums/common-zeros.pdf) · [TeX](msw-power-sums/common-zeros.tex) · [ZIP](msw-power-sums/msw-hexagon-source.zip) · [Exact checks](msw-power-sums/README.md#reproduction) |
 | [Three power sums · CKW 2.10](ckw-power-sums/README.md) | Commutative algebra and number theory | [Lean 4 proofs of Theorems 1.1 and 6.1](ckw-power-sums/lean/CKW.lean) · [Preprint](ckw-power-sums/three-power-sums.pdf) · [TeX](ckw-power-sums/three-power-sums.tex) · [ZIP](ckw-power-sums/ckw-hexagon-source.zip) · [Exact checks](ckw-power-sums/computations/README.md) |
 | <a id="integral-pythagoras-numbers-and-root-discriminants"></a>[Integral Pythagoras numbers](integral-pythagoras/README.md) | Algebraic number theory | Written proofs and [finite checks](integral-pythagoras/README.md#reproduction) |
 | <a id="a-polylogarithmic-bound-for-convex-wigner-integrals-in-four-dimensions"></a>[Flandrin-type inequalities](flandrin-wigner/README.md) | Harmonic analysis | Written proof |
@@ -30,7 +30,7 @@ OpenAI Codex contributed substantially to the mathematical arguments, writing, s
 [![Trace Index Lean](https://github.com/HenryWu0728/math/actions/workflows/trace-lean.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/trace-lean.yml)
 [![Integral Pythagoras checks](https://github.com/HenryWu0728/math/actions/workflows/pythagoras.yml/badge.svg?branch=main)](https://github.com/HenryWu0728/math/actions/workflows/pythagoras.yml)
 
-The [MSW workflow](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml) verifies Conjecture 12 and the sharp bound of two zero indices over $\mathbb Z$. It checks four statements, audits their axioms and replays the proofs with Lean and Nanoda. See the [proof guide](msw-power-sums/lean/README.md).
+The [MSW workflow](https://github.com/HenryWu0728/math/actions/workflows/msw-lean.yml) verifies Conjecture 12, the sharp bound of two zero indices over $\mathbb Z$, the generic degree and both stabilization indices. It checks seven declarations, audits their axioms and replays the proofs with Lean and Nanoda. See the [proof guide](msw-power-sums/lean/README.md).
 
 The [CKW workflow](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml) checks the original conjecture, the sharp valuation bound and both equality constructions. It tests the statements and axiom dependencies, replays the proofs with Lean and checks the export with Nanoda. See the [local reproduction guide](ckw-power-sums/lean/README.md).
 
@@ -72,6 +72,7 @@ The public PDFs were built with TeX Live 2026. TeX versions, fonts and timestamp
 <details>
 <summary>Manuscript revisions and earlier editions</summary>
 
+- [27 December 2026 · Generic degree and stabilization](msw-power-sums/lean/MSW.lean#L142) adds the Lean proofs of MSW Theorems 7.1 and 7.2. Both conclusions hold on the same nonempty Zariski open set.
 - [27 December 2026 · Common zeros of three power sums](msw-power-sums/lean/README.md) adds a Lean proof of Theorem 1.2. The [sharpness example](msw-power-sums/lean/MSW/SignedSharp.lean) has exactly two integer zero indices, $1$ and $11$.
 - [26 December 2026 · Common zeros of three power sums](msw-power-sums/README.md) classifies all common projective zeros for primitive triples of degrees, proving Melánová–Sturmfels–Winter Conjecture 12. The paper also gives a sharp bound for integer indices and corrects the global index in the generic degree formula of Conjecture 14.
 - [17 December 2026 · Regular sequences of three power sums](ckw-power-sums/README.md) is now a 16-page preprint. Sections 7 and 8 add an exact bound for each triple with distinct degree valuations and restrictions on common projective zeros. The [earlier edition](https://github.com/HenryWu0728/math/blob/573a6b3334cfbee8eedb51e7ca2e6b75f90e60fc/ckw-power-sums/three-power-sums.pdf) remains available. The [Lean formalization](ckw-power-sums/lean/README.md) proves both formulations of the conjecture and [Theorem 6.1](ckw-power-sums/lean/CKW.lean#L35-L47), including equality for every spacing.
