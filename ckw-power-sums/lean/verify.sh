@@ -8,19 +8,37 @@ if [ -x .lake/lean-4.37.0-darwin_aarch64/bin/lean ]; then
   export PATH
 fi
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
+# The downstream section imports the later MSW classification. Use the
+# MSW workspace to build both libraries with a single mathlib installation.
+msw=../../msw-power-sums/lean
+if [ ! -f "$msw/MSW.lean" ]; then msw=../research/msw/lean; fi
+test -f "$msw/MSW.lean" || { echo "Missing the sibling MSW project" >&2; exit 1; }
+if grep -nE '(^|[^[:alnum:]_])(sorry|admit|sorryAx|axiom|native_decide|implemented_by|unsafe)([^[:alnum:]_]|$)' \
+    CKW.lean CKW/*.lean SectionEight.lean Check.lean "$msw"/MSW.lean "$msw"/MSW/*.lean; then
+  echo "Unexpected proof placeholder, axiom or unchecked implementation" >&2
+  exit 1
+fi
 lean --version
-lake build CKW
-lake env lean -DwarningAsError=true Check.lean
-lake env leanchecker -v CKW
+(cd "$msw" && lake build CKW MSW)
+LEAN_PATH=$(cd "$msw" && lake env printenv LEAN_PATH)
+export LEAN_PATH
+lean -DwarningAsError=true -o .lake/build/lib/lean/SectionEight.olean SectionEight.lean
+lean -DwarningAsError=true Check.lean
+leanchecker -v CKW
+leanchecker -v SectionEight
 
 if [ "${1:-}" = "--external" ]; then
   set -- CKW.ckw CKW.ckw_zeros CKW.theorem_6_1 CKW.bound CKW.sharpness \
-    CKW.Sharp.at_zero CKW.Sharp.at_positive CKW.normal
-  lake env leanexport CKW -- "$@" > .lake/ckw.ndjson
-  lake env leanchecker-paranoid --from-export .lake/ckw.ndjson
+    CKW.Sharp.at_zero CKW.Sharp.at_positive CKW.normal \
+    CKW.theorem_7_1 CKW.Profile.finite_test CKW.Profile.max_upper CKW.Profile.realize \
+    CKW.profile_sharpness CKW.theorem_8_1 CKW.odd_classification \
+    CKW.proposition_8_3 CKW.units_cyclotomic
+  leanexport SectionEight -- "$@" > .lake/ckw.ndjson
+  leanchecker-paranoid --from-export .lake/ckw.ndjson
   : > .lake/ckw.types
-  lake env nanoda_bin nanoda.json
+  nanoda_bin nanoda.json
   for name do
-    grep -F "theorem $name " .lake/ckw.types
+    # Polymorphic declarations have a universe suffix in Nanoda's output.
+    grep -F -e "theorem $name " -e "theorem $name.{" .lake/ckw.types
   done
 fi

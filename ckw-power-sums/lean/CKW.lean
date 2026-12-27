@@ -2,6 +2,7 @@ module
 
 public import CKW.Necessary
 public import CKW.Sharpness
+public import CKW.ProfileMax
 @[expose] public section
 
 /-!
@@ -45,5 +46,20 @@ theorem theorem_6_1 :
       min (v3 (S x y a)) (min (v3 (S x y b)) (v3 (S x y c))) =
         ↑(max (5 / 3 : ℝ) (1 + (s : ℝ)))) :=
   ⟨fun _ _ _ ↦ bound, sharpness⟩
+
+open Profile in
+/-- Theorem 7.1. The exact finite maximum and equality for every pair of gaps. -/
+theorem theorem_7_1 :
+    (∀ m d e k r : ℕ, ¬3∣m → ¬3∣d → ¬3∣e → 0<k → 0<r →
+      (pairs m d e (k-1) r).Finite ∧ (candidates m d e (k-1) r).Finite ∧
+      let B := sSup (values m (d*3^k) (e*3^(k+r)))
+      IsGreatest (values m (d*3^k) (e*3^(k+r))) B ∧
+      IsGreatest (candidates m d e (k-1) r) B ∧ B ≤ ↑(1 + 1/(3*(3:ℝ)^r) : ℝ)) ∧
+    (∀ k r : ℕ, 0<k → 0<r →
+      ∃ d e : ℕ, e = 3*3^r-1 ∧ d = 1+3^r*e ∧ ¬3∣d ∧ ¬3∣e ∧
+        Nat.gcd (Nat.gcd 1 (d*3^k)) (e*3^(k+r)) = 1 ∧ 6 ∣ 1*(d*3^k)*(e*3^(k+r)) ∧
+        vIndex 1 = 0 ∧ vIndex (d*3^k) = k ∧ vIndex (e*3^(k+r)) = k+r ∧
+        IsGreatest (values 1 (d*3^k) (e*3^(k+r))) ↑(1 + 1/(3*(3:ℝ)^r) : ℝ)) :=
+  ⟨fun _ _ _ _ _ ↦ formula, profile_sharpness⟩
 
 end CKW

@@ -18,16 +18,17 @@ def Place.Adjust (D : Place R k) : Prop :=
 open Polynomial IsLocalRing
 
 omit [PerfectRing k 3] in
-theorem Place.adjust_complete (D : Place R k) [IsLocalRing R]
-    [IsAdicComplete (maximalIdeal R) R] : D.Adjust := by
-  intro x y m s hx hy hm hz
+theorem Place.adjust_at (D : Place R k) [IsLocalRing R]
+    [IsAdicComplete (maximalIdeal R) R] {n : ℕ} (hn : 0 < n)
+    (hx : D.rd x ≠ 0) (hy : D.rd y ≠ 0) (hm : ¬3 ∣ m)
+    (hz : D.Lo (S x y m) n) : ∃ Y, Base D x Y m ∧ D.tr n Y = D.tr n y := by
   let f : Polynomial R := X^m + Polynomial.C (1+x^m)
   have hmem (a : R) : a ∈ maximalIdeal R ↔ D.rd a = 0 := by
     rw [mem_maximalIdeal,mem_nonunits_iff,← D.un,not_ne_iff]
   have h0 : f.eval y ∈ maximalIdeal R := by
     rw [hmem]
     have e : f.eval y=S x y m := by simp [f,S,add_comm]
-    rw [e];exact hz.red (by have := D.deeper s;omega)
+    rw [e];exact hz.red hn
   have hu : IsUnit (f.derivative.eval y) := by
     rw [← D.un]
     simp only [f,derivative_add,derivative_X_pow,derivative_C,add_zero,eval_mul,eval_natCast,eval_pow,
@@ -47,6 +48,12 @@ theorem Place.adjust_complete (D : Place R k) [IsLocalRing R]
   apply hunit.dvd_mul_left.mp
   rw [geom_sum₂_mul,show Y^m-y^m= -S x y m by unfold S at *;linear_combination hS]
   exact hz.neg
+
+omit [PerfectRing k 3] in
+theorem Place.adjust_complete (D : Place R k) [IsLocalRing R]
+    [IsAdicComplete (maximalIdeal R) R] : D.Adjust := by
+  intro x y m s
+  exact D.adjust_at (by have := D.deeper s;omega)
 
 omit [CharP k 3] [PerfectRing k 3] in
 lemma Place.change_y {Y : R} {n : ℕ} (hy : D.tr n Y=D.tr n y)

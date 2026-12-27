@@ -7,7 +7,7 @@ This project formalizes [Conca, Krattenthaler and Watanabe, Conjecture 2.10](htt
 
 ## The sharp bound for approximate zeros
 
-[`CKW.theorem_6_1`](CKW.lean#L35-L47) proves Theorem 6.1, including equality for every spacing. Write $S_n=1+x^n+y^n$ for units $x,y$ in $\overline{\mathbb Q}_3$. The valuation in [Bound](CKW/Bound.lean) satisfies $v(3)=1$ and $v(0)=+\infty$. On nonzero elements it is the quotient of the logarithms of the norms of the element and of $3$.
+[`CKW.theorem_6_1`](CKW.lean#L36-L48) proves Theorem 6.1, including equality for every spacing. Write $S_n=1+x^n+y^n$ for units $x,y$ in $\overline{\mathbb Q}_3$. The valuation in [Bound](CKW/Bound.lean) satisfies $v(3)=1$ and $v(0)=+\infty$. On nonzero elements it is the quotient of the logarithms of the norms of the element and of $3$.
 
 For $I=\{a,b,c\}$ with $0<a<b<c$, write $n=3^{r_n}d_n$ with $3\nmid d_n$. [Indices](CKW/Indices.lean) defines `Mixed` to mean that the three $r_n$ are not all equal. The spacing $s(I)$ is the maximum of $0$ and the values $v_3(d_j-d_i)$ over $i<j$ in $I$ with $r_i=r_j$. Under `Mixed`, [`CKW.bound`](CKW/Bound.lean#L129) proves
 
@@ -22,24 +22,44 @@ This bound needs no gcd or parity hypothesis. [`CKW.sharpness`](CKW/Sharpness.le
 | [`CKW.Sharp.at_zero`](CKW/Sharpness.lean#L34) | $3,8,33$ | $S_8=0$ | $5/3$ |
 | [`CKW.Sharp.at_positive`](CKW/Sharpness.lean#L51) | $1,6,3(2+3^s)$ for $s\ge 1$ | $S_1=S_6=0$ | $1+s$ |
 
-[Check.lean](Check.lean) checks both CKW formulations, the bound, equality at each spacing, the two families and the valuation normalization. Its specifications spell out the power sums, the spacing and the valuation without project definitions. Eight guards check the exact outputs of `#print axioms`.
+## Exact optimum for distinct degree valuations
+
+[`CKW.theorem_7_1`](CKW.lean#L52) takes the normalized degrees $m, d3^k, e3^{k+r}$ with $3\nmid mde$ and $k,r>0$, in order of valuation. Write $B$ for the supremum of the minimum of the three valuations of the sums over all unit pairs. Lean proves
+
+$
+ B=\max\left(\{1\}\cup\left\{1+\frac{1}{3h(d)}:(\xi,\eta)\in\mathcal P\right\}\right)
+ \le 1+\frac{1}{3\cdot 3^r}.
+$
+
+* [Profile](CKW/Profile.lean) defines the orders, leading coefficients and constants from Sections 2 and 7. `Entry` is the retention criterion for $\mathcal P$ with $l=k-1$. [ProfileEntry](CKW/ProfileEntry.lean) proves that only the digits $1,2$ need to be tested for each prime-to-three part. [ProfileFinite](CKW/ProfileFinite.lean) proves finiteness of the residue pairs by elimination. This is a proof of the finite criterion. The file does not implement an enumerator.
+* [ProfileD](CKW/ProfileD.lean) proves both local inequalities using integer depths. [ProfileBridge](CKW/ProfileBridge.lean) compares these depths with the logarithmic valuation. [ProfileUpper](CKW/ProfileUpper.lean) assigns a candidate upper bound to every pair of units. [ProfileLift](CKW/ProfileLift.lean) and [ProfileRealize](CKW/ProfileRealize.lean) construct units meeting each candidate lower bound.
+* [ProfileMax](CKW/ProfileMax.lean) proves that $B$ is a greatest element of **both** the attainable values and the finite candidate set. The case $\mathcal P=\varnothing$ has optimum $1$. [ProfileFamily](CKW/ProfileFamily.lean) and [`CKW.profile_sharpness`](CKW/ProfileMax.lean#L93) give equality for every $k,r$ with $m=1$, $e=3^{r+1}-1$, $d=1+3^r e$. The formal statement checks the gaps, gcd and divisibility by six.
+
+## Projective zeros in Section 8
+
+[SectionEight](SectionEight.lean) imports the CKW library and the subsequent MSW classification. This is a separate final module so the dependency order is CKW, MSW, then SectionEight. The regular-sequence theorem and Sections 6–7 are independent of MSW.
+
+* [`CKW.theorem_8_1`](SectionEight.lean#L38) proves the necessary valuation pattern and the description of the three boundary classes if the pattern fails. [`CKW.odd_classification`](SectionEight.lean#L24) proves that the boundary classes exhaust the zeros even if the pattern holds. Thus the full-support hypothesis in the first implication is impossible.
+* [`CKW.proposition_8_3`](SectionEight.lean#L131) includes all three possible residue coincidences. [`CKW.units_cyclotomic`](SectionEight.lean#L98) proves the stronger statement for nonzero coordinates in any field of characteristic zero. The proof transfers two polynomial identities from the complex classification by the Nullstellensatz over the rationals. It needs neither the residue coincidence nor the condition on divisibility by three.
+
+The Section 8 proofs use these later results in place of the manuscript's local arguments. [Check.lean](Check.lean) expands the valuations and power sums, checks both equality families in Section 6, verifies the example $B(\{1,72,75\})=10/9$ and checks the Section 8 conclusions against their original hypotheses. Seventeen guards check the exact outputs of `#print axioms`.
 
 ## Reproduce the checks
 
-Use Lean 4.37.0 with the toolchain and Lake manifest in this directory. The mathlib revision is `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. From this directory, in a shell with the pinned Lean tools available, run
+Use Lean 4.37.0 with the toolchain and Lake manifest in this directory. The mathlib revision is `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Keep both proof projects in the repository. From `ckw-power-sums/lean` with the pinned tools available, run
 
 ```sh
-lake exe cache get CKW
+(cd ../../msw-power-sums/lean && lake exe cache get CKW MSW)
 sh verify.sh
 ```
 
-The cache command is only for a first setup. The script builds the proof, checks the expanded specifications and replays the project's declarations with `leanchecker`. For an additional check of the complete proof dependency graph, use
+The cache command is only for a first setup. The MSW Lake workspace builds both libraries against the same revision of mathlib. To build only the original conjecture and Sections 6–7, run `lake build CKW` here. The script builds the proof, checks the expanded specifications and replays the project's declarations with `leanchecker`. For an additional check of the complete proof dependency graph, use
 
 ```sh
 sh verify.sh --external
 ```
 
-This mode requires `leanexport`, `leanchecker-paranoid` and `nanoda_bin`. It exports the eight declarations and their dependencies to `.lake/ckw.ndjson`, checks that file from an empty kernel environment and runs the external Nanoda checker with [nanoda.json](nanoda.json). The configuration rejects any axiom outside the three listed below. Nanoda writes the theorem types to `.lake/ckw.types`. Allow about 425 MiB for the export in addition to the Lean toolchain, dependencies and build products.
+This mode requires `leanexport`, `leanchecker-paranoid` and `nanoda_bin`. It exports the 17 declarations and their dependencies to `.lake/ckw.ndjson`, checks that file from an empty kernel environment and runs the external Nanoda checker with [nanoda.json](nanoda.json). The configuration rejects any axiom outside the three listed below. Nanoda writes the theorem types to `.lake/ckw.types`. Allow about 540 MiB for the export in addition to the Lean toolchain, dependencies and build products.
 
 The [verification record](VERIFICATION.md) identifies the tested versions, the scope of each check and the archived output.
 
@@ -60,4 +80,4 @@ The [verification record](VERIFICATION.md) identifies the tested versions, the s
 * At spacing zero, [Endpoint](CKW/Endpoint.lean) chooses $i^2=-1$ and $t^3=3(i-t)$. The finite representatives $(1+i)(1+t)^8$ and $(1-i)(4-t)^8$ give the required congruences modulo $(9,3t^2)$. [Eighth](CKW/Eighth.lean) selects square roots three times to obtain $x^8=1+t$ and $y^8=1-3-t$ in the prescribed classes modulo $3$. The cubes are unchanged modulo $9$, so $S_3$ and $S_{33}$ still have valuation at least $5/3$, while $S_8=0$.
 * [Sharpness](CKW/Sharpness.lean) checks the indices and uses the upper bound to turn the lower estimates into equality. The upper bound is proved before either construction.
 
-All eight exported declarations depend exactly on `propext`, `Classical.choice` and `Quot.sound`.
+All 17 exported declarations depend exactly on `propext`, `Classical.choice` and `Quot.sound`.

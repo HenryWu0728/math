@@ -105,6 +105,309 @@ theorem CKW.Sharp.at_positive (s : Nat) (hs : LT.lt (OfNat.ofNat 0) s) :
 
 theorem CKW.normal : Eq (CKW.v3 (OfNat.ofNat 3)) (OfNat.ofNat 1) := _
 
+theorem CKW.theorem_7_1 :
+  And
+    (forall {m d e k r : Nat},
+    Not (Dvd.dvd (OfNat.ofNat 3) m) → Not (Dvd.dvd (OfNat.ofNat 3) d) → Not
+        (Dvd.dvd (OfNat.ofNat 3) e) →
+    LT.lt (OfNat.ofNat 0) k → LT.lt (OfNat.ofNat 0) r → And
+      (Set.Finite (CKW.Profile.pairs m d e (HSub.hSub k (OfNat.ofNat 1)) r))
+      (And (Set.Finite (CKW.Profile.candidates m d e (HSub.hSub k (OfNat.ofNat 1)) r))
+        (let B : WithTop Real :=
+          SupSet.sSup
+            (CKW.Profile.values m (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k))
+              (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r))));
+        And
+          (IsGreatest
+            (CKW.Profile.values m (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k))
+              (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r)))) B)
+          (And (IsGreatest (CKW.Profile.candidates m d e (HSub.hSub k (OfNat.ofNat 1)) r) B)
+            (LE.le B
+              (WithTop.some
+                (HAdd.hAdd (OfNat.ofNat 1)
+                  (HDiv.hDiv (OfNat.ofNat 1)
+                    (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 3) r))))))))))
+    (forall (k r : Nat),
+    LT.lt (OfNat.ofNat 0) k → LT.lt (OfNat.ofNat 0) r → Exists
+      (fun (d : Nat) =>
+      Exists
+        (fun (e : Nat) =>
+        And
+          (Eq e
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 3) r)) (OfNat.ofNat 1)))
+          (And (Eq d (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HPow.hPow (OfNat.ofNat 3) r) e)))
+            (And (Not (Dvd.dvd (OfNat.ofNat 3) d))
+              (And (Not (Dvd.dvd (OfNat.ofNat 3) e))
+                (And
+                  (Eq
+                    (Nat.gcd (Nat.gcd (OfNat.ofNat 1) (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k)))
+                      (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r)))) (OfNat.ofNat 1))
+                  (And
+                    (Dvd.dvd (OfNat.ofNat 6)
+                      (HMul.hMul
+                        (HMul.hMul (OfNat.ofNat 1) (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k)))
+                        (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r)))))
+                    (And (Eq (CKW.vIndex (OfNat.ofNat 1)) (OfNat.ofNat 0))
+                      (And (Eq (CKW.vIndex (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k))) k)
+                        (And
+                          (Eq (CKW.vIndex (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r))))
+                            (HAdd.hAdd k r))
+                          (IsGreatest
+                            (CKW.Profile.values (OfNat.ofNat 1)
+                              (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k))
+                              (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r))))
+                            (WithTop.some
+                              (HAdd.hAdd (OfNat.ofNat 1)
+                                (HDiv.hDiv (OfNat.ofNat 1)
+                                  (HMul.hMul (OfNat.ofNat 3)
+                                    (HPow.hPow (OfNat.ofNat 3) r))))))))))))))))) :=
+  _
+
+theorem CKW.Profile.finite_test.{u_1} :
+  forall {k : Type u_1} [inst._@.CKW.ProfileEntry.4269793688._hygCtx._hyg.4 : Field k] {x y z : k}
+    {m d e l r h : Nat}
+    [inst._@.CKW.ProfileEntry.4269793688._hygCtx._hyg.41 : CharP k (OfNat.ofNat 3)],
+  Not (Dvd.dvd (OfNat.ofNat 3) m) → Not (Dvd.dvd (OfNat.ofNat 3) d) → Not
+      (Dvd.dvd (OfNat.ofNat 3) e) →
+  Iff (CKW.Profile.Entry m d e l r x y h z)
+    (And (Ne d m)
+      (And (Ne e m)
+        (And (Ne x (OfNat.ofNat 0))
+          (And (Ne y (OfNat.ofNat 0))
+            (And
+              (Eq (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow x m)) (HPow.hPow y m))
+                (OfNat.ofNat 0))
+              (And
+                (Eq (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow x d)) (HPow.hPow y d))
+                  (OfNat.ofNat 0))
+                (And
+                  (Eq (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow x e)) (HPow.hPow y e))
+                    (OfNat.ofNat 0))
+                  (let a : Nat := CKW.vIndex (HAdd.hAdd (HSub.hSub d m) (HSub.hSub m d));
+                  let b : Nat := CKW.vIndex (HAdd.hAdd (HSub.hSub e m) (HSub.hSub m e));
+                  Exists
+                    (fun (u : Nat) =>
+                    Exists
+                      (fun (v : Nat) =>
+                      And (Or (Eq u (OfNat.ofNat 1)) (Eq u (OfNat.ofNat 2)))
+                        (And (Or (Eq v (OfNat.ofNat 1)) (Eq v (OfNat.ofNat 2)))
+                          (And (CKW.Profile.Digit m d a u)
+                            (And (CKW.Profile.Digit m e b v)
+                              (And (Eq h (CKW.Profile.order m d a x))
+                                (And
+                                  (Eq h
+                                    (HMul.hMul (HPow.hPow (OfNat.ofNat 3) r)
+                                      (CKW.Profile.order m e b x)))
+                                  (And (Eq z (CKW.Profile.constant m d a u l x y))
+                                    (Eq z
+                                      (CKW.Profile.constant m e b v (HAdd.hAdd l r) x
+                                        y)))))))))))))))))) :=
+  _
+
+theorem CKW.Profile.max_upper :
+  forall {m d e l r : Nat},
+  Not (Dvd.dvd (OfNat.ofNat 3) m) → Not (Dvd.dvd (OfNat.ofNat 3) d) → Not
+      (Dvd.dvd (OfNat.ofNat 3) e) →
+  LT.lt (OfNat.ofNat 0) r → (forall (x y : CKW.K₃),
+  Eq (NNNorm.nnNorm x) (OfNat.ofNat 1) → Eq (NNNorm.nnNorm y) (OfNat.ofNat 1) → Or
+    (LE.le (CKW.Profile.score m d e l r x y) (OfNat.ofNat 1))
+    (Exists
+      (fun (ξ : CKW.Profile.F) =>
+      Exists
+        (fun (η : CKW.Profile.F) =>
+        Exists
+          (fun (h : Nat) =>
+          Exists
+            (fun (z : CKW.Profile.F) =>
+            And (CKW.Profile.Entry m d e l r ξ η h z)
+              (LE.le (CKW.Profile.score m d e l r x y) (CKW.Profile.level h)))))))) :=
+  _
+
+theorem CKW.Profile.realize :
+  forall {m d e l r h : Nat} {ξ η z : CKW.Profile.F},
+  Not (Dvd.dvd (OfNat.ofNat 3) m) → Not (Dvd.dvd (OfNat.ofNat 3) d) → Not
+      (Dvd.dvd (OfNat.ofNat 3) e) →
+  LT.lt (OfNat.ofNat 0) r → CKW.Profile.Entry m d e l r ξ η h z → Exists
+    (fun (x : CKW.K₃) =>
+    Exists
+      (fun (y : CKW.K₃) =>
+      And (Eq (NNNorm.nnNorm x) (OfNat.ofNat 1))
+        (And (Eq (NNNorm.nnNorm y) (OfNat.ofNat 1))
+          (LE.le
+            (WithTop.some
+              (HAdd.hAdd (OfNat.ofNat 1)
+                (HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) (Nat.cast h)))))
+            (Min.min (CKW.v3 (CKW.S x y m))
+              (Min.min
+                (CKW.v3
+                  (CKW.S x y
+                    (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd l (OfNat.ofNat 1))))))
+                (CKW.v3
+                  (CKW.S x y
+                    (HMul.hMul e
+                      (HPow.hPow (OfNat.ofNat 3)
+                        (HAdd.hAdd (HAdd.hAdd l r) (OfNat.ofNat 1)))))))))))) :=
+  _
+
+theorem CKW.profile_sharpness (k r : Nat) (hk : LT.lt (OfNat.ofNat 0) k)
+  (hr : LT.lt (OfNat.ofNat 0) r) :
+  Exists
+    (fun (d : Nat) =>
+    Exists
+      (fun (e : Nat) =>
+      And
+        (Eq e (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 3) r)) (OfNat.ofNat 1)))
+        (And (Eq d (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (HPow.hPow (OfNat.ofNat 3) r) e)))
+          (And (Not (Dvd.dvd (OfNat.ofNat 3) d))
+            (And (Not (Dvd.dvd (OfNat.ofNat 3) e))
+              (And
+                (Eq
+                  (Nat.gcd (Nat.gcd (OfNat.ofNat 1) (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k)))
+                    (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r)))) (OfNat.ofNat 1))
+                (And
+                  (Dvd.dvd (OfNat.ofNat 6)
+                    (HMul.hMul
+                      (HMul.hMul (OfNat.ofNat 1) (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k)))
+                      (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r)))))
+                  (And (Eq (CKW.vIndex (OfNat.ofNat 1)) (OfNat.ofNat 0))
+                    (And (Eq (CKW.vIndex (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k))) k)
+                      (And
+                        (Eq (CKW.vIndex (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r))))
+                          (HAdd.hAdd k r))
+                        (IsGreatest
+                          (CKW.Profile.values (OfNat.ofNat 1)
+                            (HMul.hMul d (HPow.hPow (OfNat.ofNat 3) k))
+                            (HMul.hMul e (HPow.hPow (OfNat.ofNat 3) (HAdd.hAdd k r))))
+                          (WithTop.some
+                            (HAdd.hAdd (OfNat.ofNat 1)
+                              (HDiv.hDiv (OfNat.ofNat 1)
+                                (HMul.hMul (OfNat.ofNat 3)
+                                  (HPow.hPow (OfNat.ofNat 3) r)))))))))))))))) :=
+  _
+
+theorem CKW.theorem_8_1 :
+  forall {m n p : Nat},
+  LT.lt (OfNat.ofNat 0) m → LT.lt m n → LT.lt n p → Eq (Nat.gcd (Nat.gcd m n) p)
+      (OfNat.ofNat 1) →
+  Odd m → Odd n → Odd p → Dvd.dvd (OfNat.ofNat 3) (HMul.hMul (HMul.hMul m n) p) → And
+    (Exists
+        (fun (x : Complex) =>
+        Exists
+          (fun (y : Complex) =>
+          Exists
+            (fun (z : Complex) =>
+            And (Ne x (OfNat.ofNat 0))
+              (And (Ne y (OfNat.ofNat 0))
+                (And (Ne z (OfNat.ofNat 0))
+                  (And
+                    (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x m) (HPow.hPow y m)) (HPow.hPow z m))
+                      (OfNat.ofNat 0))
+                    (And
+                      (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x n) (HPow.hPow y n)) (HPow.hPow z n))
+                        (OfNat.ofNat 0))
+                      (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x p) (HPow.hPow y p)) (HPow.hPow z p))
+                        (OfNat.ofNat 0))))))))) →
+    Exists
+      (fun (k : Nat) =>
+      Exists
+        (fun (r : Nat) =>
+        And (LT.lt (OfNat.ofNat 0) k)
+          (And (LT.lt (OfNat.ofNat 0) r)
+            (And (Dvd.dvd (OfNat.ofNat 3) r)
+              (And (Eq (CKW.vIndex m) (OfNat.ofNat 0))
+                (And (Eq (CKW.vIndex n) k) (Eq (CKW.vIndex p) (HAdd.hAdd k r)))))))))
+    (Not
+        (Exists
+          (fun (k : Nat) =>
+          Exists
+            (fun (r : Nat) =>
+            And (LT.lt (OfNat.ofNat 0) k)
+              (And (LT.lt (OfNat.ofNat 0) r)
+                (And (Dvd.dvd (OfNat.ofNat 3) r)
+                  (And (Eq (CKW.vIndex m) (OfNat.ofNat 0))
+                    (And (Eq (CKW.vIndex n) k) (Eq (CKW.vIndex p) (HAdd.hAdd k r))))))))) →
+    (forall (x y z : Complex),
+    Or (Ne x (OfNat.ofNat 0)) (Or (Ne y (OfNat.ofNat 0)) (Ne z (OfNat.ofNat 0))) → Iff
+      (And
+        (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x m) (HPow.hPow y m)) (HPow.hPow z m)) (OfNat.ofNat 0))
+        (And
+          (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x n) (HPow.hPow y n)) (HPow.hPow z n))
+            (OfNat.ofNat 0))
+          (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x p) (HPow.hPow y p)) (HPow.hPow z p))
+            (OfNat.ofNat 0))))
+      (Or (And (Eq x (OfNat.ofNat 0)) (Eq (HAdd.hAdd y z) (OfNat.ofNat 0)))
+        (Or (And (Eq y (OfNat.ofNat 0)) (Eq (HAdd.hAdd x z) (OfNat.ofNat 0)))
+          (And (Eq z (OfNat.ofNat 0)) (Eq (HAdd.hAdd x y) (OfNat.ofNat 0))))))) :=
+  _
+
+theorem CKW.odd_classification :
+  forall {m n p : Nat},
+  LT.lt (OfNat.ofNat 0) m → LT.lt m n → LT.lt n p → Eq (Nat.gcd (Nat.gcd m n) p)
+      (OfNat.ofNat 1) →
+  Odd m → Odd n → Odd p → Dvd.dvd (OfNat.ofNat 3) (HMul.hMul (HMul.hMul m n) p) → (forall (x
+      y z :
+      Complex),
+  Or (Ne x (OfNat.ofNat 0)) (Or (Ne y (OfNat.ofNat 0)) (Ne z (OfNat.ofNat 0))) → Iff
+    (And
+      (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x m) (HPow.hPow y m)) (HPow.hPow z m)) (OfNat.ofNat 0))
+      (And
+        (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x n) (HPow.hPow y n)) (HPow.hPow z n)) (OfNat.ofNat 0))
+        (Eq (HAdd.hAdd (HAdd.hAdd (HPow.hPow x p) (HPow.hPow y p)) (HPow.hPow z p))
+          (OfNat.ofNat 0))))
+    (Or (And (Eq x (OfNat.ofNat 0)) (Eq (HAdd.hAdd y z) (OfNat.ofNat 0)))
+      (Or (And (Eq y (OfNat.ofNat 0)) (Eq (HAdd.hAdd x z) (OfNat.ofNat 0)))
+        (And (Eq z (OfNat.ofNat 0)) (Eq (HAdd.hAdd x y) (OfNat.ofNat 0)))))) :=
+  _
+
+theorem CKW.proposition_8_3 :
+  forall {a b c : Nat},
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt b c → Eq (Nat.gcd (Nat.gcd a b) c)
+      (OfNat.ofNat 1) →
+  Not (Dvd.dvd (OfNat.ofNat 3) (HMul.hMul (HMul.hMul a b) c)) → (forall {x y :
+      Subtype (fun (x : CKW.K₃) => Membership.mem CKW.Profile.O x)},
+  Ne (DFunLike.coe CKW.Profile.rd x) (OfNat.ofNat 0) → Ne (DFunLike.coe CKW.Profile.rd y)
+      (OfNat.ofNat 0) →
+  Eq (CKW.S x y a) (OfNat.ofNat 0) → Eq (CKW.S x y b) (OfNat.ofNat 0) → Eq (CKW.S x y c)
+      (OfNat.ofNat 0) →
+  Or
+      (Eq
+        (Prod.mk (HPow.hPow (DFunLike.coe CKW.Profile.rd x) a)
+          (HPow.hPow (DFunLike.coe CKW.Profile.rd y) a))
+        (Prod.mk (HPow.hPow (DFunLike.coe CKW.Profile.rd x) b)
+          (HPow.hPow (DFunLike.coe CKW.Profile.rd y) b)))
+      (Or
+        (Eq
+          (Prod.mk (HPow.hPow (DFunLike.coe CKW.Profile.rd x) a)
+            (HPow.hPow (DFunLike.coe CKW.Profile.rd y) a))
+          (Prod.mk (HPow.hPow (DFunLike.coe CKW.Profile.rd x) c)
+            (HPow.hPow (DFunLike.coe CKW.Profile.rd y) c)))
+        (Eq
+          (Prod.mk (HPow.hPow (DFunLike.coe CKW.Profile.rd x) b)
+            (HPow.hPow (DFunLike.coe CKW.Profile.rd y) b))
+          (Prod.mk (HPow.hPow (DFunLike.coe CKW.Profile.rd x) c)
+            (HPow.hPow (DFunLike.coe CKW.Profile.rd y) c)))) →
+  And (Eq (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 1))
+    (And (Ne x (OfNat.ofNat 1))
+      (And (Eq y (HPow.hPow x (OfNat.ofNat 2)))
+        (And (Eq (HPow.hPow y (OfNat.ofNat 3)) (OfNat.ofNat 1))
+          (And (Ne y (OfNat.ofNat 1)) (Ne x y)))))) :=
+  _
+
+theorem CKW.units_cyclotomic.{u_1} :
+  forall {a b c : Nat} {K : Type u_1} [inst._@.SectionEight.1906534813._hygCtx._hyg.21 : Field K]
+    [inst._@.SectionEight.1906534813._hygCtx._hyg.24 : CharZero K],
+  LT.lt (OfNat.ofNat 0) a → LT.lt a b → LT.lt b c → Eq (Nat.gcd (Nat.gcd a b) c)
+      (OfNat.ofNat 1) →
+  (forall {x y : K},
+  Ne x (OfNat.ofNat 0) → Ne y (OfNat.ofNat 0) → Eq (CKW.S x y a) (OfNat.ofNat 0) → Eq
+      (CKW.S x y b) (OfNat.ofNat 0) →
+  Eq (CKW.S x y c) (OfNat.ofNat 0) → And (Eq (HPow.hPow x (OfNat.ofNat 3)) (OfNat.ofNat 1))
+    (And (Ne x (OfNat.ofNat 1))
+      (And (Eq y (HPow.hPow x (OfNat.ofNat 2)))
+        (And (Eq (HPow.hPow y (OfNat.ofNat 3)) (OfNat.ofNat 1))
+          (And (Ne y (OfNat.ofNat 1)) (Ne x y)))))) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

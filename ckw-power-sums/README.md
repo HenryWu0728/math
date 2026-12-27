@@ -23,11 +23,11 @@ The key observation is local. If $x,y$ are units in $\overline{\mathbb Q}_3$ and
 - **Theorem 8.1.** For positive odd degrees $m<n<p$ of gcd one with $3\mid mnp$, a common projective zero with no zero coordinate requires degree valuations $(0,k,k+r)$ in that order, with $k,r\ge1$ and $3\mid r$.
 - **Proposition 8.3.** If all three degrees are prime to $3$ and have gcd one, a common zero at units with two coincident residue pairs must be the pair of primitive cube roots of unity.
 
-Section 8 leaves two cases of [Melánová, Sturmfels and Winter, Conjecture 12](https://arxiv.org/pdf/2106.13981#page=6) as Questions 8.2 and 8.4. The subsequent paper [Common zeros of three power sums](../msw-power-sums/README.md) proves the classification and answers both questions in Corollary 6.3. The results in Sections 7–8 are outside the current Lean verification.
+Section 8 leaves two cases of [Melánová, Sturmfels and Winter, Conjecture 12](https://arxiv.org/pdf/2106.13981#page=6) as Questions 8.2 and 8.4. The subsequent paper [Common zeros of three power sums](../msw-power-sums/README.md) proves the classification and answers both questions in Corollary 6.3. The Lean proofs of both Section 8 statements use this later classification.
 
 ## Lean formalization
 
-The [Lean development](lean/CKW.lean) proves Theorems 1.1 and 6.1. It uses finite polynomial expansions for the local argument.
+The [CKW library](lean/CKW.lean) proves Theorems 1.1, 6.1 and 7.1 using finite polynomial expansions for the local argument. The [Section 8 module](lean/SectionEight.lean) follows both CKW and MSW in the build order. The two statements are proved as consequences of MSW, without replaying the paper's local proof of Section 8.
 
 For Theorem 6.1, write $S_n=1+x^n+y^n$ for $3$-adic units $x,y$ in $\overline{\mathbb Q}_3$, with $v(3)=1$. For $I=\{a,b,c\}$ write $n=3^{r_n}d_n$ with $3\nmid d_n$. Assume the $r_n$ are not all equal. Let $s$ be the maximum of $0$ and the $v_3(d_j-d_i)$ for $i<j$ with $r_i=r_j$. Then
 
@@ -39,21 +39,26 @@ This holds for all $0<a<b<c$ satisfying the valuation hypothesis. For every inte
 
 | Declaration | Statement |
 | --- | --- |
-| [`CKW.ckw`](lean/CKW.lean#L17-L21) | Theorem 1.1, using mathlib’s `RingTheory.Sequence.IsRegular` |
-| [`CKW.ckw_zeros`](lean/CKW.lean#L24-L33) | The origin is the only common complex zero if and only if $6\mid abc$ |
-| [`CKW.theorem_6_1`](lean/CKW.lean#L35-L47) | The sharp bound and existence of equality for every spacing |
+| [`CKW.ckw`](lean/CKW.lean#L18-L22) | Theorem 1.1, using mathlib’s `RingTheory.Sequence.IsRegular` |
+| [`CKW.ckw_zeros`](lean/CKW.lean#L25-L34) | The origin is the only common complex zero if and only if $6\mid abc$ |
+| [`CKW.theorem_6_1`](lean/CKW.lean#L36-L48) | The sharp bound and existence of equality for every spacing |
 | [`CKW.bound`](lean/CKW/Bound.lean#L129) | The upper bound without coprimality or parity assumptions |
 | [`CKW.sharpness`](lean/CKW/Sharpness.lean#L81) | Equality with both arithmetic conditions |
 | [`CKW.Sharp.at_zero`](lean/CKW/Sharpness.lean#L34) | $I=\{3,8,33\}$, $S_8=0$ and minimum $5/3$ |
 | [`CKW.Sharp.at_positive`](lean/CKW/Sharpness.lean#L51) | $I=\{1,6,3(2+3^s)\}$ for $s\ge 1$, $S_1=S_6=0$ and minimum $1+s$ |
+| [`CKW.theorem_7_1`](lean/CKW.lean#L52) | The attained supremum, the exact finite maximum and the uniform bound |
+| [`CKW.Profile.finite_test`](lean/CKW/ProfileEntry.lean) | The residue test uses two possible nonzero ternary digits per index |
+| [`CKW.profile_sharpness`](lean/CKW/ProfileMax.lean#L93) | Explicit degrees attaining equality for every pair of positive gaps |
+| [`CKW.theorem_8_1`](lean/SectionEight.lean#L38) | Both implications of Theorem 8.1, with the three projective boundary classes |
+| [`CKW.proposition_8_3`](lean/SectionEight.lean#L131) | The two primitive cube roots for any of the three possible residue coincidences |
 
-[Check.lean](lean/Check.lean) expands the power sums, valuation and spacing. It guards eight declarations against changes to their axiom dependencies. Each uses only `propext`, `Classical.choice` and `Quot.sound`. The independent Nanoda checker verified all 61,586 declarations in the exported dependency graph.
+[Check.lean](lean/Check.lean) expands the power sums, valuation and spacing. It checks the optimum $10/9$ for $1,72,75$ and guards 17 declarations against changes to their axiom dependencies. Each uses only `propext`, `Classical.choice` and `Quot.sound`. The independent Nanoda checker verified all 65,630 declarations in the exported dependency graph.
 
-[GitHub Actions](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml) runs the full verification on pushes and pull requests that change the Lean project or its workflow. You can also start a run manually. To reproduce it with Lean 4.37.0, run these commands from the repository root.
+[GitHub Actions](https://github.com/HenryWu0728/math/actions/workflows/ckw-lean.yml) runs the full verification on pushes and pull requests that change either power-sum Lean project or the CKW workflow. You can also start a run manually. To reproduce it with Lean 4.37.0, run these commands from the repository root.
 
 ```sh
+(cd msw-power-sums/lean && lake exe cache get CKW MSW)
 cd ckw-power-sums/lean
-lake exe cache get CKW
 sh verify.sh --external
 ```
 
