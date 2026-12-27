@@ -5,8 +5,12 @@ cd "$(dirname "$0")"
 # A local toolchain is optional. Otherwise let elan use lean-toolchain.
 if [ -x .lake/lean-4.37.0-darwin_aarch64/bin/lean ]; then
   PATH="$PWD/.lake/lean-4.37.0-darwin_aarch64/bin:$PATH"
-  export PATH
 fi
+# Elan exposes lean and lake on PATH, but auxiliary checkers such as
+# leanexport are shipped in the toolchain bin directory without proxies.
+prefix=$(lean --print-prefix)
+PATH="$prefix/bin:$PATH"
+export PATH
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
 # The downstream section imports the later MSW classification. Use the
 # MSW workspace to build both libraries with a single mathlib installation.
