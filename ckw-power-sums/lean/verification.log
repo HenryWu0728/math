@@ -1,5 +1,16 @@
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Build completed successfully (7064 jobs).
+✔ [7062/7068] Built CKW.LocalIndices (2.6s)
+✔ [7064/7068] Built CKW.Theorem12 (819ms)
+✔ [7066/7068] Built CKW (890ms)
+Build completed successfully (7068 jobs).
+CKW.theorem_1_2 {a b c : ℕ} {x y : CKW.K₃} (hx : CKW.v3 x = 0) (hy : CKW.v3 y = 0) (ap : 0 < a) (bp : 0 < b)
+  (cp : 0 < c) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (za : CKW.S x y a = 0) (zb : CKW.S x y b = 0)
+  (zc : CKW.S x y c = 0) : CKW.v3 ↑a = CKW.v3 ↑b ∧ CKW.v3 ↑b = CKW.v3 ↑c
+CKW.equal_unit_indices {a b c : ℕ} {x y : CKW.K₃} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (ap : 0 < a) (bp : 0 < b) (cp : 0 < c)
+  (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (za : CKW.S x y a = 0) (zb : CKW.S x y b = 0) (zc : CKW.S x y c = 0) :
+  CKW.vIndex a = CKW.vIndex b ∧ CKW.vIndex b = CKW.vIndex c
+'CKW.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CKW.equal_unit_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
 def CKW.powerSum.{u_1} : (k : Type u_1) → [inst : CommRing k] → ℕ → CKW.Poly k :=
 fun k [CommRing k] n => X 0 ^ n + X 1 ^ n + X 2 ^ n
 CKW.ckw {a b c : ℕ} (ap : 0 < a) (ab : a < b) (bc : b < c) (gcd : (a.gcd b).gcd c = 1) :
@@ -53,6 +64,7 @@ CKW.theorem_6_1 :
 replaying CKW
 replaying CKW.Pair
 replaying CKW.Units
+replaying CKW.Theorem12
 replaying CKW.Approx
 replaying CKW.ProfileDigit
 replaying CKW.ProfileD
@@ -66,6 +78,7 @@ replaying CKW.Regular
 replaying CKW.Multiple
 replaying CKW.Sufficient
 replaying CKW.Residue
+replaying CKW.LocalIndices
 replaying CKW.Break
 replaying CKW.ProfileDLevel
 replaying CKW.MainTerm
@@ -112,9 +125,11 @@ replaying CKW.Positive
 replaying CKW.Sharpness
 replaying SectionEight
 Lean default kernel accepts the solution
-Checked 65630 declarations with no errors
+Checked 65681 declarations with no errors
 theorem CKW.ckw :
 theorem CKW.ckw_zeros :
+theorem CKW.theorem_1_2 :
+theorem CKW.equal_unit_indices :
 theorem CKW.theorem_6_1 :
 theorem CKW.bound :
 theorem CKW.sharpness (s : Nat) :

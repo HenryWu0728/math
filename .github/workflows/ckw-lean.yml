@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   verify:
-    name: Verify CKW and Sections 6–8 with Lean and Nanoda
+    name: Verify CKW Theorems 1.1, 1.2 and Sections 6–8 with Lean and Nanoda
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     defaults:
@@ -41,5 +41,5 @@ jobs:
       - name: Fetch mathlib for both proof libraries
         working-directory: msw-power-sums/lean
         run: lake exe cache get CKW MSW
-      - name: Check CKW, both sharp bounds, Section 8 and axiom dependencies
+      - name: Check CKW, standalone Theorem 1.2, both sharp bounds, Section 8 and axiom dependencies
         run: sh verify.sh --external

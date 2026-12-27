@@ -13,6 +13,8 @@
   "pp_declars": [
     "CKW.ckw",
     "CKW.ckw_zeros",
+    "CKW.theorem_1_2",
+    "CKW.equal_unit_indices",
     "CKW.theorem_6_1",
     "CKW.bound",
     "CKW.sharpness",

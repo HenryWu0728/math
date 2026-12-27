@@ -22,6 +22,26 @@ theorem CKW.ckw_zeros :
     (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul (HMul.hMul a b) c)) :=
   _
 
+theorem CKW.theorem_1_2 :
+  forall {a b c : Nat} {x y : CKW.K₃},
+  Eq (CKW.v3 x) (OfNat.ofNat 0) → Eq (CKW.v3 y) (OfNat.ofNat 0) → LT.lt (OfNat.ofNat 0) a →
+  LT.lt (OfNat.ofNat 0) b → LT.lt (OfNat.ofNat 0) c → Ne a b → Ne a c → Ne b c → Eq
+      (CKW.S x y a) (OfNat.ofNat 0) →
+  Eq (CKW.S x y b) (OfNat.ofNat 0) → Eq (CKW.S x y c) (OfNat.ofNat 0) → And
+    (Eq (CKW.v3 (Nat.cast a)) (CKW.v3 (Nat.cast b)))
+    (Eq (CKW.v3 (Nat.cast b)) (CKW.v3 (Nat.cast c))) :=
+  _
+
+theorem CKW.equal_unit_indices :
+  forall {a b c : Nat} {x y : CKW.K₃},
+  Eq (Norm.norm x) (OfNat.ofNat 1) → Eq (Norm.norm y) (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0)
+      a →
+  LT.lt (OfNat.ofNat 0) b → LT.lt (OfNat.ofNat 0) c → Ne a b → Ne a c → Ne b c → Eq
+      (CKW.S x y a) (OfNat.ofNat 0) →
+  Eq (CKW.S x y b) (OfNat.ofNat 0) → Eq (CKW.S x y c) (OfNat.ofNat 0) → And
+    (Eq (CKW.vIndex a) (CKW.vIndex b)) (Eq (CKW.vIndex b) (CKW.vIndex c)) :=
+  _
+
 theorem CKW.theorem_6_1 :
   And
     (forall (a b c : Nat),

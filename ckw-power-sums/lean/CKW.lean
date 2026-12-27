@@ -1,6 +1,6 @@
 module
-
 public import CKW.Necessary
+public import CKW.Theorem12
 public import CKW.Sharpness
 public import CKW.ProfileMax
 @[expose] public section

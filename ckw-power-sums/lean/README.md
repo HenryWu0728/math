@@ -5,6 +5,30 @@ This project formalizes [Conca, Krattenthaler and Watanabe, Conjecture 2.10](htt
 * [`CKW.ckw`](CKW.lean) proves that $[p_a,p_b,p_c]$ is a regular sequence in $\mathbb C[X_0,X_1,X_2]$ if and only if $6\mid abc$. The statement uses mathlib's `RingTheory.Sequence.IsRegular` on the polynomial ring as a module over itself.
 * [`CKW.ckw_zeros`](CKW.lean) proves the same equivalence with the condition that every common complex zero equals the origin.
 
+## Theorem 1.2 on its own
+
+For units $x,y$ in $\overline{\mathbb Q}_3$ and three distinct positive integers $a,b,c$, suppose $1+x^n+y^n=0$ at all three indices. Then $v_3(a)=v_3(b)=v_3(c)$. There is no ordering, gcd or parity hypothesis.
+
+* [`CKW.theorem_1_2`](CKW/Theorem12.lean#L76) uses the same normalized additive valuation for coordinates and indices. [`CKW.equal_unit_indices`](CKW/Theorem12.lean#L52) takes norm-one coordinates and concludes equality of the multiplicities of three. The lemmas `v3_zero_iff` and `v3_natCast` relate the two statements.
+* [LocalIndices](CKW/LocalIndices.lean) cubes both coordinates whenever all three indices are divisible by three. Once a degree is prime to three, [`Base.close`](CKW/Local.lean#L162) rules out a multiple of three among the other degrees. [Theorem12](CKW/Theorem12.lean) applies this argument in a finite extension containing the two units. It uses the field construction in [ProfileBridge](CKW/ProfileBridge.lean). The argument does not invoke the bounds for approximate zeros or the MSW classification.
+
+To check only Theorem 1.2, run the following from this directory. The [standalone test](CheckLocal.lean) imports only `CKW.Theorem12` and expands both statements.
+
+```sh
+lake exe cache get CKW.Theorem12
+lake build CKW.Theorem12
+lake env lean -DwarningAsError=true CheckLocal.lean
+```
+
+To replay only these two declarations and their dependencies from an empty environment, continue with
+
+```sh
+lake env leanexport CKW.Theorem12 -- CKW.theorem_1_2 CKW.equal_unit_indices > .lake/local12.ndjson
+lake env leanchecker-paranoid --from-export .lake/local12.ndjson
+: > .lake/local12.types
+lake env nanoda_bin nanoda-local.json
+```
+
 ## The sharp bound for approximate zeros
 
 [`CKW.theorem_6_1`](CKW.lean#L36-L48) proves Theorem 6.1, including equality for every spacing. Write $S_n=1+x^n+y^n$ for units $x,y$ in $\overline{\mathbb Q}_3$. The valuation in [Bound](CKW/Bound.lean) satisfies $v(3)=1$ and $v(0)=+\infty$. On nonzero elements it is the quotient of the logarithms of the norms of the element and of $3$.
@@ -42,7 +66,7 @@ $
 * [`CKW.theorem_8_1`](SectionEight.lean#L38) proves the necessary valuation pattern and the description of the three boundary classes if the pattern fails. [`CKW.odd_classification`](SectionEight.lean#L24) proves that the boundary classes exhaust the zeros even if the pattern holds. Thus the full-support hypothesis in the first implication is impossible.
 * [`CKW.proposition_8_3`](SectionEight.lean#L131) includes all three possible residue coincidences. [`CKW.units_cyclotomic`](SectionEight.lean#L98) proves the stronger statement for nonzero coordinates in any field of characteristic zero. The proof transfers two polynomial identities from the complex classification by the Nullstellensatz over the rationals. It needs neither the residue coincidence nor the condition on divisibility by three.
 
-The Section 8 proofs use these later results in place of the manuscript's local arguments. [Check.lean](Check.lean) expands the valuations and power sums, checks both equality families in Section 6, verifies the example $B(\{1,72,75\})=10/9$ and checks the Section 8 conclusions against their original hypotheses. Seventeen guards check the exact outputs of `#print axioms`.
+The Section 8 proofs use these later results in place of the manuscript's local arguments. [Check.lean](Check.lean) expands the valuations and power sums, checks both equality families in Section 6, verifies the example $B(\{1,72,75\})=10/9$ and checks the Section 8 conclusions against their original hypotheses. Together with [CheckLocal.lean](CheckLocal.lean), nineteen guards check the exact outputs of `#print axioms`.
 
 ## Reproduce the checks
 
@@ -59,7 +83,7 @@ The cache command is only for a first setup. The MSW Lake workspace builds both 
 sh verify.sh --external
 ```
 
-This mode requires `leanexport`, `leanchecker-paranoid` and `nanoda_bin`. It exports the 17 declarations and their dependencies to `.lake/ckw.ndjson`, checks that file from an empty kernel environment and runs the external Nanoda checker with [nanoda.json](nanoda.json). The configuration rejects any axiom outside the three listed below. Nanoda writes the theorem types to `.lake/ckw.types`. Allow about 540 MiB for the export in addition to the Lean toolchain, dependencies and build products.
+This mode requires `leanexport`, `leanchecker-paranoid` and `nanoda_bin`. It exports the 19 declarations and their dependencies to `.lake/ckw.ndjson`, checks that file from an empty kernel environment and runs the external Nanoda checker with [nanoda.json](nanoda.json). The configuration rejects any axiom outside the three listed below. Nanoda writes the theorem types to `.lake/ckw.types`. Allow about 540 MiB for the export in addition to the Lean toolchain, dependencies and build products.
 
 The [verification record](VERIFICATION.md) identifies the tested versions, the scope of each check and the archived output.
 
@@ -80,4 +104,4 @@ The [verification record](VERIFICATION.md) identifies the tested versions, the s
 * At spacing zero, [Endpoint](CKW/Endpoint.lean) chooses $i^2=-1$ and $t^3=3(i-t)$. The finite representatives $(1+i)(1+t)^8$ and $(1-i)(4-t)^8$ give the required congruences modulo $(9,3t^2)$. [Eighth](CKW/Eighth.lean) selects square roots three times to obtain $x^8=1+t$ and $y^8=1-3-t$ in the prescribed classes modulo $3$. The cubes are unchanged modulo $9$, so $S_3$ and $S_{33}$ still have valuation at least $5/3$, while $S_8=0$.
 * [Sharpness](CKW/Sharpness.lean) checks the indices and uses the upper bound to turn the lower estimates into equality. The upper bound is proved before either construction.
 
-All 17 exported declarations depend exactly on `propext`, `Classical.choice` and `Quot.sound`.
+All 19 exported declarations depend exactly on `propext`, `Classical.choice` and `Quot.sound`.
